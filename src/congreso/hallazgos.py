@@ -67,7 +67,7 @@ def det_quorum(ctx):
     v = ctx["vot"]
     v = v[(v["total_si"] > v["total_no"]) & v["resultado"].fillna("").str.startswith("Rechaz")]
     return [Hallazgo("quorum_no_alcanzado",
-                     f"Tuvo más Sí ({int(r['total_si'])}) que No ({int(r['total_no'])}) y aun así se rechazó: "
+                     f"Tuvo más votos a favor ({int(r['total_si'])}) que en contra ({int(r['total_no'])}) y aun así se rechazó: "
                      f"{_nombre_proy(ctx, r['boletin'], r['descripcion'])}",
                      f"No alcanzó el quórum requerido ({r['quorum']})", 0.85, _bol_link(r["boletin"]),
                      f"quorum-{r['votacion_id']}") for _, r in v.head(2).iterrows()]
@@ -87,7 +87,7 @@ def det_bloque_dividido(ctx):
             continue
         out.append(Hallazgo(
             "bloque_dividido",
-            f"{A.bloque_corto(r['bloque'])} se dividió: {int(r['Si'])} votaron Sí y {int(r['No'])} No en "
+            f"{A.bloque_corto(r['bloque'])} se dividió: {int(r['Si'])} votaron a favor y {int(r['No'])} en contra en "
             f"{_nombre_proy(ctx, r['boletin'], r['descripcion'], 55)}",
             "Cohesión del bloque en esa votación: " + f"{r['rice']:.2f}", 0.6 + 0.35 * (1 - r["rice"] / 0.5),
             _bol_link(r["boletin"]), f"div-{r['votacion_id']}-{r['bloque']}"))

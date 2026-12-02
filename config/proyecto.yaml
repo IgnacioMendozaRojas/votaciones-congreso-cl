@@ -1,7 +1,7 @@
 # Configuración editable del proyecto.
 
 # Nombre de la cuenta para la firma de las historias de Instagram
-cuenta_ig: "@tu_cuenta"
+cuenta_ig: "@civicocl"
 
 # Renombrar o agrupar siglas de partidos (alias de la API -> etiqueta a mostrar).
 # Ejemplo: agrupar independientes, o unir partidos que se fusionaron.

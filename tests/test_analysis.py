@@ -2,7 +2,7 @@ import pandas as pd
 
 from congreso import analysis as A
 from congreso import hallazgos as H
-from congreso import sitio, stories
+from congreso import contenido, sitio
 from tests.demo_data import generar
 
 
@@ -27,18 +27,12 @@ def test_pipeline_demo(tmp_path):
 
 
 def test_clasificacion_real():
-    assert A.clasificar_partido("Partido Republicano de Chile")[:2] == ("Republicanos", "Cambio por Chile")
+    assert A.clasificar_partido("Partido Republicano de Chile")[:2] == ("Republicano", "Cambio por Chile")
     assert A.clasificar_partido("Unión Demócrata Independiente")[:2] == ("UDI", "Chile Grande y Unido")
     assert A.clasificar_partido("Partido Comunista de Chile")[:2] == ("PC", "Unidad por Chile")
     assert A.clasificar_partido("Partido de la Gente")[1] == "Partido de la Gente"
     assert A.tema_de("18189-14") == "Vivienda" and A.tema_de("1-99").startswith("Otro")
     assert A.normalizar_pacto("Cambio Por Chile") == "Cambio por Chile"
-
-
-def test_historias_semanales(tmp_path):
-    generar(tmp_path / "d", n_vot=200)
-    imgs = stories.generar_semana(tmp_path / "d", tmp_path / "s", marca="PRUEBA")
-    assert len(imgs) >= 8  # con datos de prueba escasos algunas se omiten a propósito
 
 
 def test_hallazgos(tmp_path):
@@ -62,3 +56,18 @@ def test_sitio(tmp_path):
     assert list((s / "proyecto").glob("*.html")) and list((s / "partido").glob("*.html"))
     dia = next((s / "dia").glob("*.html")).read_text(encoding="utf-8")
     assert "Trabajo y costo" in dia and "Votaciones en Sala" in dia
+
+
+def test_paquete_contenido(tmp_path):
+    generar(tmp_path / "d", n_vot=200)
+    st = sitio.Sitio(tmp_path / "d", tmp_path / "site", marca="PRUEBA")
+    st.generar(semanal=True)
+    d = next((tmp_path / "site" / "contenido").iterdir())
+    import json
+    paq = json.loads((d / "paquete.json").read_text(encoding="utf-8"))
+    pilares = {p["pilar"] for p in paq["piezas"]}
+    assert {"La votación de la semana", "Ojo al dato"} <= pilares
+    p1 = next(p for p in paq["piezas"] if p["id"] == "P1")
+    assert {"a_favor", "en_contra", "abstencion", "ausente_o_no_voto"} <= set(p1["cifras"])
+    assert (d / "P1_votacion_por_partido.csv").exists() and (d / "paquete.md").exists()
+    assert all(p.get("advertencias") for p in paq["piezas"])

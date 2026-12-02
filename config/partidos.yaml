@@ -10,7 +10,7 @@
 # dentro de un pacto, el pacto que aparece en su biografía (perfil) tiene prioridad.
 
 partidos:
-  - {patron: "republicano",              corto: "Republicanos", bloque: "Cambio por Chile"}
+  - {patron: "republicano",              corto: "Republicano" , bloque: "Cambio por Chile"}
   - {patron: "nacional libertario",      corto: "PNL",          bloque: "Cambio por Chile"}
   - {patron: "social cristiano",         corto: "PSC",          bloque: "Cambio por Chile"}
   - {patron: "renovacion nacional",      corto: "RN",           bloque: "Chile Grande y Unido"}

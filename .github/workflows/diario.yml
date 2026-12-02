@@ -12,8 +12,8 @@ on:
         description: "votaciones,asistencia,perfiles,senado,gastos  (o 'todas')"
         required: false
         default: "votaciones,asistencia,perfiles,senado"
-      historias:
-        description: "Generar el paquete semanal de historias IG ahora (si no, solo los lunes)"
+      paquete:
+        description: "Generar el paquete de contenido semanal ahora (si no, solo los lunes)"
         type: boolean
         default: false
 
@@ -52,18 +52,17 @@ jobs:
 
       - name: Generar sitio (resumen, detalle, fichas, hallazgos)
         env:
-          FORZAR_IG: ${{ github.event.inputs.historias }}
+          FORZAR_PAQUETE: ${{ github.event.inputs.paquete }}
         run: |
-          # Recuperar páginas históricas (días, semanas, historias) guardadas en archivo/
+          # Recuperar páginas históricas (días, semanas, paquetes) guardadas en archivo/
           mkdir -p site archivo
           cp -r archivo/. site/ 2>/dev/null || true
           ARGS="--out site"
-          if [ "$(TZ=America/Santiago date +%u)" = "1" ] || [ "$FORZAR_IG" = "true" ]; then ARGS="$ARGS --semanal"; fi
+          if [ "$(TZ=America/Santiago date +%u)" = "1" ] || [ "$FORZAR_PAQUETE" = "true" ]; then ARGS="$ARGS --semanal"; fi
           PYTHONPATH=src python -m congreso.sitio $ARGS
-          # Guardar de vuelta lo histórico; las imágenes solo 8 semanas
+          # Guardar de vuelta lo histórico (días, semanas y paquetes de contenido)
           rm -rf archivo && mkdir -p archivo
-          for d in dia semana img; do [ -d site/$d ] && cp -r site/$d archivo/; done
-          find archivo/img -mindepth 1 -maxdepth 1 -type d -mtime +56 -exec rm -rf {} + 2>/dev/null || true
+          for d in dia semana contenido; do [ -d site/$d ] && cp -r site/$d archivo/; done
 
       - name: Guardar datos, hallazgos y archivo en el repo
         run: |
@@ -73,13 +72,13 @@ jobs:
           git diff --cached --quiet || git commit -m "Datos y reporte $(date -u +%F)"
           git push
 
-      - name: Historias de Instagram (artefacto descargable)
-        if: hashFiles('site/img/**') != ''
+      - name: Paquete de contenido (artefacto descargable)
+        if: hashFiles('site/contenido/**') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: historias-ig-${{ github.run_id }}
-          path: site/img/
-          retention-days: 60
+          name: paquete-contenido-${{ github.run_id }}
+          path: site/contenido/
+          retention-days: 90
 
       - uses: actions/upload-pages-artifact@v3
         with:

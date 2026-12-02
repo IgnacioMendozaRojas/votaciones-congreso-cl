@@ -1,4 +1,6 @@
-# Votaciones del Congreso de Chile 🇨🇱
+# Cívico · Votaciones del Congreso de Chile 🇨🇱
+
+*Lo que se vota te toca.* Motor de datos de [@civicocl](https://instagram.com/civicocl).
 
 Observatorio automático del Congreso. **Cada mañana** descarga todo lo nuevo, actualiza los datos (CSV versionados en el repo), detecta los **hallazgos** más interesantes y publica un sitio en GitHub Pages con tres niveles:
 
@@ -6,25 +8,25 @@ Observatorio automático del Congreso. **Cada mañana** descarga todo lo nuevo, 
 2. **Detalle**: página del día (votaciones, personas, partidos y bloques, temas/edad/zona, proyectos, trabajo y costo) y resumen semanal.
 3. **Fichas**: un reporte por proyecto, una ficha por diputado/a y una por partido, enlazadas entre sí.
 
-**Los lunes** genera además el paquete semanal de **12 historias de Instagram** (descargable en Actions → Artifacts y visible en la página de la semana).
+**Los lunes** genera además el **paquete de contenido semanal** para Instagram (`contenido/AAAA-MM-DD/`): piezas por pilar de la marca Cívico con titulares, textos por lámina, cifras exactas, CSV para cada gráfico, fuente, caption y lo que hay que verificar. El diseño de las piezas se hace fuera de este repo, con la identidad de marca de Cívico; el sitio web sí usa esa identidad (papel, tinta, cobre, pizarra; Fraunces + IBM Plex).
 
 ## Qué puedes analizar
 Toda métrica se puede cortar por **parlamentario, partido, bloque, rango etario, zona, región, sexo o tema** (argumento `grupo=`).
 
-| Pregunta | Función (`congreso.analysis`) | Historia |
+| Pregunta | Función (`congreso.analysis`) | Dónde aparece |
 |---|---|---|
-| ¿Qué se votó hoy y qué tan reñido fue? | `votaciones_del_dia` | 01, 02 |
-| ¿Quién vota más Sí / más No? | `perfil_voto(df, "parlamentario", solo_disputadas=True)` | 03, 04 |
+| ¿Qué se votó hoy y qué tan reñido fue? | `votaciones_del_dia` | portada, detalle |
+| ¿Quién vota más Sí / más No? | `perfil_voto(df, "parlamentario", solo_disputadas=True)` | detalle · personas |
 | ¿Quién se desmarca de su partido? | `disciplina` | boletín |
-| ¿Qué partidos votan en bloque? | `cohesion(df, "partido")` | 05 |
-| ¿Qué bloques votan juntos? | `acuerdo(df, "bloque")` | 06 |
-| ¿Dónde está cada uno según sus votos? | `mapa_ideologico` | 07 |
-| ¿Qué temas apoya cada bloque? | `tema_por_grupo(df, "bloque")` | 08 |
+| ¿Qué partidos votan en bloque? | `cohesion(df, "partido")` | detalle · partidos |
+| ¿Qué bloques votan juntos? | `acuerdo(df, "bloque")` | detalle · partidos |
+| ¿Dónde está cada uno según sus votos? | `mapa_ideologico` | fichas |
+| ¿Qué temas apoya cada bloque? | `tema_por_grupo(df, "bloque")` | detalle · temas |
 | ¿Apoyan más los proyectos del Gobierno o de parlamentarios? | `iniciativa_por_grupo` | boletín |
-| ¿Quién falta más? (justificado o no) | `asistencia` | 09 |
-| ¿Dónde se atascan los proyectos? | `cuellos_de_botella`, `estancados` | 10 |
-| ¿Votan distinto por edad o zona? | `perfil_voto(df, "rango_edad")`, `"zona"` | 11 |
-| Gasto frente a trabajo (mociones, participación, asistencia) | `productividad` | 12 |
+| ¿Quién falta más? (justificado o no) | `asistencia` | detalle · personas |
+| ¿Dónde se atascan los proyectos? | `cuellos_de_botella`, `estancados` | detalle · proyectos |
+| ¿Votan distinto por edad o zona? | `perfil_voto(df, "rango_edad")`, `"zona"` | detalle · temas |
+| Gasto frente a trabajo (mociones, participación, asistencia) | `productividad` | detalle · costo, fichas |
 | ¿Qué proyectos mirar primero? | `relevancia` (índice proxy, explicado) | boletín |
 | Senado | `cargar_senado` → mismas funciones | boletín |
 
@@ -59,7 +61,7 @@ Para agregar un detector, escribe una función `det_x(ctx)` y súmala a `DETECTO
 3. **Settings → Pages → Source: GitHub Actions.**
 4. **Actions → "Actualización diaria y boletín" → Run workflow** con `anno = 2026` y `fuentes = todas`, para la primera descarga completa (puede tardar 1–2 h).
 5. Desde ahí corre solo:
-   - Todos los días a las 07:15 de Chile: datos, hallazgos y sitio en `https://<usuario>.github.io/<repo>/`. Los lunes, también las historias de IG (o cuando marques "historias" al lanzarlo a mano).
+   - Todos los días a las 07:15 de Chile: datos, hallazgos y sitio en `https://<usuario>.github.io/<repo>/`. Los lunes, también el paquete de contenido (o cuando marques "paquete" al lanzarlo a mano). El paquete queda en `archivo/contenido/` y en Actions → Artifacts.
    - El día 15 de cada mes: gastos operacionales.
 
 Local:
@@ -67,7 +69,7 @@ Local:
 pip install -r requirements.txt
 export PYTHONPATH=src
 python -m congreso.update --fuentes todas         # descarga
-python -m congreso.sitio --out site               # sitio completo (agrega --semanal para las historias IG)
+python -m congreso.sitio --out site               # sitio completo (agrega --semanal para el paquete de contenido)
 python tests/demo_data.py /tmp/demo && python -m congreso.sitio --data /tmp/demo --out /tmp/site --marca "DATOS DE PRUEBA" --semanal
 ```
 

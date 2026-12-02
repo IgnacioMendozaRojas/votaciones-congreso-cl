@@ -1,13 +1,13 @@
 """Genera el sitio completo (GitHub Pages) con tres niveles: resumen → detalle → fichas.
 
     python -m congreso.sitio --out site                       # todos los días
-    python -m congreso.sitio --out site --semanal             # además, paquete de historias IG de la semana
+    python -m congreso.sitio --out site --semanal             # además, paquete de contenido semanal (contenido/)
     python -m congreso.sitio --data /tmp/demo --out /tmp/site --marca "DATOS DE PRUEBA"
 
 Estructura:
     index.html                 HOY: cifras, claves del día y de la semana
     dia/AAAA-MM-DD.html        detalle del día (votaciones, personas, partidos, temas, proyectos, costo)
-    semana/AAAA-MM-DD.html     resumen de la semana que termina ese día (+ historias IG si se generaron)
+    semana/AAAA-MM-DD.html     resumen de la semana que termina ese día (+ paquete de contenido si se generó)
     proyecto/<boletín>.html    reporte por proyecto
     diputado/<id>.html         ficha por diputado/a
     partido/<slug>.html        ficha por partido
@@ -40,7 +40,6 @@ class Sitio:
         self.rec = self.df[self.df["fecha"] >= self.f - pd.Timedelta(days=VENTANA)]
         self.vot = A.marcar_disputadas(self.df.drop_duplicates("votacion_id"))
         self.dim = A.parlamentarios(data)
-        W.BLOQUES[:] = sorted(set(self.dim["bloque"].dropna())) if not self.dim.empty else []
         self.proy = A.relevancia(A.proyectos_enriquecidos(data))
         proys = store.read("proyectos", data)
         self.nombres = dict(zip(proys.get("boletin", []), proys.get("nombre", [])))
@@ -49,11 +48,11 @@ class Sitio:
         self.disc = A.disciplina(self.df) if not self.df.empty else pd.DataFrame()
 
     # ------------------------------------------------------------------ util
-    def escribir(self, rel: str, titulo: str, cuerpo: str, sub: str = ""):
+    def escribir(self, rel: str, titulo: str, cuerpo: str, sub: str = "", ante: str = ""):
         prof = "../" * rel.count("/")
         p = self.out / rel
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(W.pagina(titulo, cuerpo, prof, self.marca, sub), encoding="utf-8")
+        p.write_text(W.pagina(titulo, cuerpo, prof, self.marca, sub, ante), encoding="utf-8")
         return p
 
     def hallazgos(self, desde, etq):
@@ -134,7 +133,7 @@ class Sitio:
                                                          "participacion": "Particip."},
                                                     {"bloque": W.f_bloque, "partido": W.f_partido(prof), "pct_si": W.f_pct, "pct_no": W.f_pct,
                                                      "participacion": W.f_pct, "miembros": W.f_int,
-                                                     "cohesion": lambda v, r: f'<td>{W.hbar(v, 1, "#2f7fd8", f"{v:.2f}", 90)}</td>' if pd.notna(v) else "<td></td>"},
+                                                     "cohesion": lambda v, r: f'<td>{W.hbar(v, 1, f"{v:.2f}", 90)}</td>' if pd.notna(v) else "<td></td>"},
                                                     30))
         m = A.acuerdo(base, "bloque")
         if not m.empty and len(m) > 1:
@@ -149,14 +148,14 @@ class Sitio:
         t = A.tema_por_grupo(base, "bloque", min_votaciones=5)
         out = ['<p class="nota">% de votos Sí de cada bloque en votaciones disputadas, por tema. Azul = mayoría Sí, rojo = mayoría No.</p>']
         if not t.empty:
-            orden = [b for b in G_orden(t.columns)]
+            orden = [b for b in W.orden_bloques(t.columns)]
             t = t[orden]
             th = "".join(f"<th>{W.f_bloque(c)}</th>" for c in t.columns)
             filas = "".join(f"<tr><td>{W.e(i)}</td>" + "".join(W.calor(t.loc[i, c]) for c in t.columns) + "</tr>" for i in t.index)
             out.append(f'<div class="tabla"><table><tr><th>Tema</th>{th}</tr>{filas}</table></div>')
         ini = A.iniciativa_por_grupo(base, "bloque")
         if not ini.empty:
-            ini = ini[[c for c in G_orden(ini.columns)]]
+            ini = ini[[c for c in W.orden_bloques(ini.columns)]]
             th = "".join(f"<th>{W.f_bloque(c)}</th>" for c in ini.columns)
             filas = "".join(f"<tr><td>{W.e(i)}</td>" + "".join(W.calor(ini.loc[i, c]) for c in ini.columns) + "</tr>" for i in ini.index)
             out.append(f'<h3>Proyectos del Gobierno (mensaje) vs. de parlamentarios (moción)</h3>'
@@ -179,7 +178,7 @@ volumen de votaciones, disputa, autores de varios bloques). No mide impacto real
 <h3>Más relevantes</h3>{W.tabla(p, {"boletin": "Boletín", "nombre": "Proyecto", "tema": "Tema", "tipo_iniciativa": "Iniciativa", "n_votaciones": "Votaciones", "relevancia": "Relevancia"}, fm, 10)}
 <h3>Dónde se atascan (días desde ingreso hasta la primera votación en Sala)</h3>
 {W.tabla(cb, {"tema": "Tema", "proyectos": "Proyectos", "mediana_dias_a_sala": "Mediana", "p75_dias_a_sala": "p75", "pct_publicados": "% ya es ley"},
-         {"mediana_dias_a_sala": lambda v, r: f'<td>{W.hbar(v, mx, "#2f7fd8", f"{v:.0f} días", 140)}</td>' if pd.notna(v) else "<td></td>",
+         {"mediana_dias_a_sala": lambda v, r: f'<td>{W.hbar(v, mx, f"{v:.0f} días", 140)}</td>' if pd.notna(v) else "<td></td>",
           "p75_dias_a_sala": W.f_int, "pct_publicados": W.f_pct, "proyectos": W.f_int}, 20)}
 <h3>Estancados (sin votarse hace más de 120 días y sin publicarse)</h3>
 {W.tabla(est, {"boletin": "Boletín", "nombre": "Proyecto", "tema": "Tema", "dias_desde_ultima_votacion": "Días sin votarse"}, {**fm, "dias_desde_ultima_votacion": W.f_int}, 10)}"""
@@ -216,19 +215,21 @@ El gasto operacional financia oficina distrital, traslados y difusión; compára
 <h2 id="temas">4. Temas, edad y territorio</h2>{self.sec_temas(self.rec)}
 <h2 id="proyectos">5. Proyectos</h2>{self.sec_proyectos(prof)}
 <h2 id="costo">6. Trabajo y costo</h2>{self.sec_costo(prof)}"""
-        return self.escribir(f"dia/{self.dstr}.html", f"Detalle del {fecha_larga(self.f)}", cuerpo,
+        return self.escribir(f"dia/{self.dstr}.html", f"Detalle del {fecha_larga(self.f)}", cuerpo, ante="DETALLE · CÁMARA · DÍA", sub=
                              f'Votaciones del día y contexto de los últimos {VENTANA} días · <a href="../semana/{self.dstr}.html">Ver la semana</a>')
 
-    def pagina_semana(self, claves_sem, imgs=None):
+    def pagina_semana(self, claves_sem, paquete=None):
         prof = "../"
         desde = self.f - pd.Timedelta(days=6)
         v = self._vot_periodo(desde)
         base = self.df[self.df["fecha"] >= desde]
         avanzan = self.proy[(self.proy["ultima_votacion"] >= desde)].sort_values("relevancia", ascending=False) if not self.proy.empty else self.proy
         gal = ""
-        if imgs:
-            gal = '<h2 id="ig">Historias de Instagram de la semana</h2><div class="dos" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">' + "".join(
-                f'<a href="{prof}{p}"><img src="{prof}{p}" style="width:100%;border-radius:8px" loading="lazy"></a>' for p in imgs) + "</div>"
+        if paquete:
+            gal = (f'<h2 id="contenido">Paquete de contenido de la semana</h2><p>{len(paquete["piezas"])} piezas propuestas para Instagram, '
+                   f'con textos, cifras, fuentes y datos para los gráficos: <a href="{prof}contenido/{self.dstr}/paquete.md">paquete.md</a> · '
+                   f'<a href="{prof}contenido/{self.dstr}/paquete.json">paquete.json</a></p>' + W.tabla(
+                       pd.DataFrame(paquete["piezas"]), {"id": "Pieza", "pilar": "Pilar", "titular": "Titular"}, max_filas=20))
         cuerpo = f"""{self._kpis_periodo(v, desde)}
 <h2>Claves de la semana</h2>{W.claves(claves_sem, prof)}
 <h2>Proyectos que se votaron</h2>{W.tabla(avanzan, {"boletin": "Boletín", "nombre": "Proyecto", "tema": "Tema", "n_votaciones": "Votaciones (total)", "relevancia": "Relevancia"},
@@ -236,7 +237,7 @@ El gasto operacional financia oficina distrital, traslados y difusión; compára
 <h2>Votaciones más reñidas</h2>{self._tabla_votaciones(v.sort_values("margen"), prof, 15)}
 <h2>Partidos y bloques esta semana</h2>{self.sec_partidos(prof, base)}
 {gal}"""
-        return self.escribir(f"semana/{self.dstr}.html", f"Semana del {fecha_larga(desde)} al {fecha_larga(self.f)}", cuerpo)
+        return self.escribir(f"semana/{self.dstr}.html", f"Semana del {fecha_larga(desde)} al {fecha_larga(self.f)}", cuerpo, ante="RESUMEN · CÁMARA · SEMANA")
 
     def pagina_proyecto(self, b):
         prof = "../"
@@ -278,7 +279,8 @@ El gasto operacional financia oficina distrital, traslados y difusión; compára
 <h2>Autores</h2>
 {W.tabla(autores, {"parlamentario": "Diputado/a", "partido": "Partido", "bloque": "Bloque"}, {"parlamentario": W.f_dip(prof), "partido": W.f_partido(prof), "bloque": W.f_bloque}, 30,
          vacio="Sin autores diputados (mensaje del Ejecutivo o moción del Senado).")}"""
-        return self.escribir(f"proyecto/{b}.html", str(self.nombres.get(b) or f"Boletín {b}")[:160], cuerpo, f"Boletín {W.e(b)}")
+        return self.escribir(f"proyecto/{b}.html", str(self.nombres.get(b) or f"Boletín {b}")[:160], cuerpo,
+                             ante=f"PROYECTO · BOLETÍN {b} · {A.tema_de(b).upper()}")
 
     def pagina_diputado(self, fila):
         prof = "../"
@@ -324,7 +326,7 @@ El gasto operacional financia oficina distrital, traslados y difusión; compára
             W.e(fila.get("bancada") or "")] if x)
         fmv = {"fecha": lambda x, r: x.strftime("%d-%m-%Y"), "boletin": W.f_bol(prof),
                "proyecto": lambda x, r: W.e(str(x)[:80])}
-        fmv["opcion"] = lambda x, r: f'<span class="dot" style="background:{W.VOTO_COL.get(x, "#999")}"></span>{W.e({"Si": "Sí", "Abstencion": "Abstención"}.get(x, x))}'
+        fmv["opcion"] = lambda x, r: W.punto_voto(x)
         cuerpo = f"""<p>{info}</p>{W.kpis(k)}
 <h3>Comparado con su partido y la Cámara</h3>
 {W.tabla(comp, {"m": "", "yo": "Este diputado/a", "partido": "Su partido", "camara": "Cámara"}, {"yo": W.f_pct, "partido": W.f_pct, "camara": W.f_pct})}
@@ -336,7 +338,8 @@ El gasto operacional financia oficina distrital, traslados y difusión; compára
           "primera_votacion": lambda x, r: "Sí" if pd.notna(x) else "No", "publicado": lambda x, r: "Sí" if x is True else "No"}, 50, vacio="Sin mociones registradas.")}
 <h2>Últimas votaciones</h2>
 {W.tabla(recientes, {"fecha": "Fecha", "boletin": "Boletín", "proyecto": "Proyecto", "opcion": "Su voto", "resultado": "Resultado"}, fmv, 25)}"""
-        return self.escribir(f"diputado/{did}.html", str(fila.get("nombre") or fila.get("parlamentario")), cuerpo)
+        return self.escribir(f"diputado/{did}.html", str(fila.get("nombre") or fila.get("parlamentario")), cuerpo,
+                             ante="¿Y MI DIPUTADO? · FICHA" + (f' · DISTRITO {int(fila["distrito"])}' if pd.notna(fila.get("distrito")) else ""))
 
     def pagina_partido(self, partido, miembros):
         prof = "../"
@@ -360,15 +363,15 @@ El gasto operacional financia oficina distrital, traslados y difusión; compára
          (W.pct(pr["participacion"].mean()), "participación promedio"), (W.pct(pr["asistencia"].mean()) if "asistencia" in pr else "–", "asistencia promedio"),
          (W.num(pr["mociones"].sum()) if "mociones" in pr else "–", "mociones firmadas")])}
 <div class="dos"><div><h3>Con quién vota (últimos {VENTANA} días)</h3>
-{W.tabla(fila_ac, {"otro": "Partido", "acuerdo": "% coincidencia"}, {"otro": W.f_partido(prof), "acuerdo": lambda v, r: f'<td>{W.hbar(v, 1, "#2f7fd8", W.pct(v), 120)}</td>'}, 20)}</div>
+{W.tabla(fila_ac, {"otro": "Partido", "acuerdo": "% coincidencia"}, {"otro": W.f_partido(prof), "acuerdo": lambda v, r: f'<td>{W.hbar(v, 1, W.pct(v), 120)}</td>'}, 20)}</div>
 <div><h3>Cohesión mes a mes</h3>
-{W.tabla(mensual, {"mes": "Mes", "rice": "Cohesión"}, {"rice": lambda v, r: f'<td>{W.hbar(v, 1, "#2f7fd8", f"{v:.2f}", 120)}</td>'}, 24)}
+{W.tabla(mensual, {"mes": "Mes", "rice": "Cohesión"}, {"rice": lambda v, r: f'<td>{W.hbar(v, 1, f"{v:.2f}", 120)}</td>'}, 24)}
 <h3>% Sí por tema</h3>{W.tabla(tm, {"tema": "Tema", "pct_si": "% Sí"}, {"pct_si": lambda x, r: W.calor(x)}, 20)}</div></div>
 <h2>Integrantes</h2>
 {W.tabla(pr.sort_values("participacion", ascending=False), {"parlamentario": "Diputado/a", "distrito": "Distrito", "participacion": "Particip.", "asistencia": "Asistencia", "pct_no": "% No", "mociones": "Mociones", "gasto_mensual_prom": "Gasto op. mensual"},
          {"parlamentario": W.f_dip(prof), "participacion": W.f_pct, "asistencia": W.f_pct, "pct_no": W.f_pct, "distrito": W.f_int,
           "gasto_mensual_prom": lambda v, r: f'<td class="n">${W.num(v)}</td>' if pd.notna(v) else "<td></td>"}, 80)}"""
-        return self.escribir(f"partido/{W.slug(partido)}.html", partido, cuerpo, "Ficha de partido")
+        return self.escribir(f"partido/{W.slug(partido)}.html", partido, cuerpo, ante="PARTIDO · FICHA")
 
     # ------------------------------------------------------------------ índices
     def indices(self):
@@ -432,13 +435,12 @@ transversalidad de autores). Sirve para priorizar qué mirar; no mide impacto.</
         H.guardar(claves_dia + claves_sem, self.data)
         imgs = []
         if semanal:
-            from . import stories as S
-            rutas = S.generar_semana(self.data, self.out / "img", self.dstr, self.marca)
-            imgs = [str(p.relative_to(self.out)) for p in rutas]
+            from . import contenido as C
+            self.paquete = C.generar(self, claves_sem)
         self.pagina_dia(claves_dia)
         sem_existente = (self.out / "semana" / f"{self.dstr}.html").exists()
         if semanal or not sem_existente:
-            self.pagina_semana(claves_sem, imgs)
+            self.pagina_semana(claves_sem, getattr(self, "paquete", None))
         # fichas
         recientes = self.proy[self.proy["ultima_votacion"] >= self.f - pd.Timedelta(days=30)]["boletin"] if not self.proy.empty else []
         objetivo = list(dict.fromkeys(list(recientes) + list(self.proy["boletin"].head(max_proyectos)) if not self.proy.empty else []))
@@ -454,7 +456,7 @@ transversalidad de autores). Sirve para priorizar qué mirar; no mide impacto.</
         self.metodo()
         # portada
         v = self._vot_periodo(self.f)
-        portada = f"""<p class="sub">Último día con votaciones en Sala: {fecha_larga(self.f)}</p>
+        portada = f"""<p class="sub">Qué se votó, quién votó qué y cómo te afecta. Último día con votaciones en Sala: {fecha_larga(self.f)}.</p>
 {self._kpis_periodo(v, self.f)}
 <h2>Claves del día</h2>{W.claves(claves_dia)}
 <p><a href="dia/{self.dstr}.html">Ver el detalle completo del día →</a></p>
@@ -464,7 +466,7 @@ transversalidad de autores). Sirve para priorizar qué mirar; no mide impacto.</
 {W.tabla(self.proy[self.proy["ultima_votacion"] >= self.f - pd.Timedelta(days=30)] if not self.proy.empty else self.proy,
          {"boletin": "Boletín", "nombre": "Proyecto", "tema": "Tema", "n_votaciones": "Votaciones", "relevancia": "Relevancia"},
          {"boletin": W.f_bol(""), "nombre": lambda x, r: W.e(str(x)[:90])}, 8)}"""
-        self.escribir("index.html", "El Congreso hoy", portada)
+        self.escribir("index.html", "Lo que se vota te toca", portada, ante=f"HOY · CÁMARA · {fecha_larga(self.f).upper()}")
         self.archivo()
         # datos descargables
         dd = self.out / "datos" / self.dstr
@@ -476,13 +478,7 @@ transversalidad de autores). Sirve para priorizar qué mirar; no mide impacto.</
 
 
 def fecha_larga(f) -> str:
-    from .graficos import fecha_es
-    return fecha_es(pd.Timestamp(f))
-
-
-def G_orden(cols):
-    from .graficos import colores_bloque
-    return [b for b in colores_bloque(cols) if b in set(cols)]
+    return W.fecha_es(f)
 
 
 def main():
@@ -491,7 +487,7 @@ def main():
     ap.add_argument("--out", type=Path, default=Path("site"))
     ap.add_argument("--fecha")
     ap.add_argument("--marca", default=None)
-    ap.add_argument("--semanal", action="store_true", help="Generar además el paquete de historias IG de la semana")
+    ap.add_argument("--semanal", action="store_true", help="Generar además el paquete de contenido semanal para Instagram")
     a = ap.parse_args()
     print(Sitio(a.data, a.out, a.fecha, a.marca).generar(semanal=a.semanal))
 
