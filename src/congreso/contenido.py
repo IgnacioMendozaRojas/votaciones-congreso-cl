@@ -104,9 +104,9 @@ def pieza_votacion_semana(s, desde, dirp):
         {"n": 2, "rol": "qué se votó", "texto": f"La Cámara votó el proyecto «{nom}» (boletín {b})."
          + (f" En simple: {simple}." if simple else "")},
         {"n": 3, "rol": "el resultado", "texto": f"{int(r['total_si'])} a favor, {int(r['total_no'])} en contra, "
-         f"{int(r['total_abstencion'])} abstenciones y {aus} ausentes o sin votar. Resultado: {res.lower()}."
+         f"{int(r['total_abstencion'])} abstenciones y {aus} que no votaron. Resultado: {res.lower()}."
          + (f" Necesitaba un quórum especial ({quorum})." if especial else ""),
-         "grafico": "barra de votación o hemiciclo con los 4 estados"},
+         "grafico": "barra de votación o hemiciclo con los 4 estados en escala neutra (componentes BarraVotacion / Hemiciclo del sistema de diseño)"},
         {"n": 4, "rol": "quién votó qué", "texto": "Así votó cada partido.", "datos": "P1_votacion_por_partido.csv",
          "grafico": "una barra por partido (a favor · en contra · abstención · ausente), mismo orden y escala para todos"},
         {"n": 5, "rol": "qué sigue", "texto": "El proyecto sigue su tramitación. Revisa en qué va en la ficha oficial.",
@@ -214,6 +214,7 @@ def pieza_mi_diputado(s, voto_clave, dirp):
         "cifras": {"distrito": distrito, "region": region, "diputados": len(m)},
         "datos": ["P3_distrito.csv"], "fuente": ["camara.cl (votaciones, asistencia, fichas)"],
         "advertencias": ["Mismo formato y escala para todos los diputados del distrito (regla de imparcialidad).",
+                         "Si se destaca a un diputado, usar 'foco' (rosa) solo para él; el resto en la escala neutra.",
                          "Sin fotos de parlamentarios: nombre, partido y distrito en texto.",
                          "Una ausencia puede estar justificada (licencia, misión oficial): no presentarla como falta sin ese matiz."],
     }
@@ -288,7 +289,10 @@ def generar(s, claves_sem) -> dict:
         "version": 1, "semana_desde": str(desde.date()), "semana_hasta": s.dstr, "cuenta": A.config().get("cuenta_ig"),
         "ritmo_sugerido": "1 carrusel 'La votación de la semana' + 1 pieza extra (Ojo al dato o Explicado simple) + historias 3–4 días",
         "reglas": ["Hechos primero, opinión nunca", "Cifras concretas, no adjetivos", "Fuente visible en la pieza",
-                   "Votos completos: a favor, en contra, abstención, ausente", "Mismo formato para todos los sectores",
+                   "Votos completos: a favor, en contra, abstención, no votó", "Mismo formato para todos los sectores",
+                   "Votos y sectores en escala neutra de grises (a favor = mayor contraste), siempre rotulados",
+                   "El único tono en un gráfico es 'foco' (rosa), para UNA persona o ítem, nunca un sector",
+                   "Oxblood solo en bloques (portadas, chips, resaltador), nunca dentro de los datos",
                    "Máx. ~40 palabras por lámina", "Cerrar con una pregunta"],
         "piezas": piezas,
     }

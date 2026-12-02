@@ -1,11 +1,13 @@
-"""Piezas HTML del sitio con la identidad de Cívico (@civicocl).
+"""Piezas HTML del sitio con la identidad de Cívico (@civicocl), v2 "Oxblood nocturno".
 
-Identidad (manual de marca Cívico v1):
-- Temas: papel (claro) y tinta (oscuro), según el dispositivo.
-- Votos: a favor = pizarra · en contra = cobre · abstención = gris cálido · ausente = punto vacío.
-  Se distinguen por luminosidad y siempre van con número y palabra.
-- Sin rojo/azul ni colores por partido o bloque (imparcialidad): los bloques van como etiquetas neutras.
-- Fraunces (titulares) · IBM Plex Sans (texto) · IBM Plex Mono (cifras y antetítulos).
+Identidad (sistema de diseño Cívico v2, 2-dic-2026):
+- Temas: noche (principal, oscuro) y marfil (claro, lectura larga), según el dispositivo.
+- Oxblood (#7C2230) solo en BLOQUES (chips, cifras destacadas, resaltador), nunca como texto.
+- Rosa viejo = acento: enlaces y `foco` (lo ÚNICO con tono en un gráfico, para destacar una persona o ítem).
+- Votos en escala NEUTRA de grises cálidos, por luminosidad y siempre rotulados:
+  a favor = mayor contraste · en contra = gris medio · abstención = gris bajo · no votó = vacío con contorno.
+- Sin rojo/azul ni colores de partidos o bloques (imparcialidad).
+- Fraunces 600 (titulares y nombre) · IBM Plex Sans (texto) · IBM Plex Mono (cifras y antetítulos).
 Todo es HTML/CSS estático, sin JavaScript ni imágenes.
 """
 from __future__ import annotations
@@ -18,14 +20,16 @@ import pandas as pd
 
 from . import analysis as A
 
-# Tokens de marca (tema papel / tema tinta)
+# Tokens de marca v2 (tema noche / tema marfil)
 TOK = {
-    "papel": ("#F4F0E8", "#14171C"), "papel2": ("#EAE4D8", "#1E232A"), "linea": ("#D6CFC1", "#2E343C"),
-    "tinta": ("#14171C", "#F4F0E8"), "tinta2": ("#5A5F66", "#A3A7AD"), "cobre": ("#AA4A23", "#E07A4A"),
-    "cobre_suave": ("#F1DCCD", "#3A2418"), "pizarra": ("#1F5C63", "#5FB3B5"), "abst": ("#8F887C", "#7A766E"),
+    "fondo": ("#1A1416", "#EFE7DC"), "fondo2": ("#2A2124", "#E3D9CB"), "linea": ("#3A2F32", "#CFC3B3"),
+    "texto": ("#EFE7DC", "#1A1416"), "texto2": ("#B3A79F", "#5E5450"),
+    "oxblood_suave": ("#3A1C22", "#E8CFCF"), "rosa": ("#D47A84", "#A8434F"), "escano": ("#D47A84", "#7C2230"),
+    "favor": ("#EFE7DC", "#1A1416"), "contra": ("#A39893", "#6A605D"), "abst": ("#6E6461", "#8C8079"),
+    "sector2": ("#C8BAB3", "#4A4142"), "sector3": ("#9F948F", "#6E6461"),
 }
 VOTO_VAR = {"Si": "var(--favor)", "No": "var(--contra)", "Abstencion": "var(--abst)", "No vota": "transparent"}
-VOTO_ETQ = {"Si": "A favor", "No": "En contra", "Abstencion": "Abstención", "No vota": "Ausente / no votó"}
+VOTO_ETQ = {"Si": "A favor", "No": "En contra", "Abstencion": "Abstención", "No vota": "No votó"}
 URL_VOTACION = "https://www.camara.cl/legislacion/sala_sesiones/votacion_detalle.aspx?prmIdVotacion={}"
 URL_TRAMITACION = "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini={}"
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
@@ -37,62 +41,60 @@ FUENTES = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel
 
 
 def _vars(i: int) -> str:
-    t = {k: v[i] for k, v in TOK.items()}
-    return (f"--papel:{t['papel']};--papel2:{t['papel2']};--linea:{t['linea']};--tinta:{t['tinta']};--tinta2:{t['tinta2']};"
-            f"--cobre:{t['cobre']};--cobre-suave:{t['cobre_suave']};--pizarra:{t['pizarra']};"
-            f"--favor:{t['pizarra']};--contra:{t['cobre']};--abst:{t['abst']};--resaltador:#F2C230")
+    return ";".join(f"--{k.replace('_', '-')}:{v[i]}" for k, v in TOK.items()) + ";--oxblood:#7C2230;--en-oxblood:#EFE7DC"
 
 
 CSS = f"""
 :root{{{_vars(0)}}}
-@media (prefers-color-scheme:dark){{:root{{{_vars(1)}}}}}
+@media (prefers-color-scheme:light){{:root{{{_vars(1)}}}}}
 *{{box-sizing:border-box}}
-body{{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}}
+body{{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}}
 main{{max-width:1060px;margin:auto;padding:18px 20px 80px}}
-a{{color:var(--pizarra);text-underline-offset:2px}}
-.top{{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--linea)}}
-.logo{{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.7rem;color:var(--tinta);text-decoration:none;letter-spacing:-.01em;line-height:1}}
-.logo .i{{position:relative;display:inline-block}}
-.logo .i b{{position:absolute;left:50%;top:-.42em;transform:translateX(-50%);color:var(--cobre);font-size:.62em;font-weight:600}}
-.lema{{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.08em;color:var(--tinta2);margin-left:10px;text-transform:uppercase}}
-.top nav a{{margin-left:14px;color:var(--tinta2);text-decoration:none;font-size:.9rem}}.top nav a:hover{{color:var(--cobre)}}
-.ante{{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta2);margin:28px 0 0}}
-h1{{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2.4rem;line-height:1.08;letter-spacing:-.015em;margin:.15em 0 .2em}}
-h2{{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.55rem;letter-spacing:-.01em;margin-top:2em;padding-top:.6em;border-top:2px solid var(--tinta)}}
+a{{color:var(--rosa);text-underline-offset:2px}}
+.top{{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--linea)}}
+.logo{{display:inline-flex;align-items:flex-end;gap:9px;color:var(--texto);text-decoration:none}}
+.logo .iso{{display:block}}
+.logo span{{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.65rem;line-height:.9;letter-spacing:-.01em}}
+.lema{{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.08em;color:var(--texto2);margin-left:12px;text-transform:uppercase}}
+.top nav a{{margin-left:14px;color:var(--texto2);text-decoration:none;font-size:.9rem}}.top nav a:hover{{color:var(--rosa)}}
+.ante{{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--texto2);margin:28px 0 0}}
+h1{{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2.5rem;line-height:1.08;letter-spacing:-.015em;margin:.15em 0 .25em}}
+h2{{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.55rem;letter-spacing:-.01em;margin-top:2em;padding-top:.6em;border-top:2px solid var(--texto)}}
 h3{{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.2rem;margin:1.4em 0 .3em}}
-.sub{{color:var(--tinta2);margin:0}}
+.res{{background:var(--oxblood);color:var(--en-oxblood);border-radius:4px;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+.sub{{color:var(--texto2);margin:0}}
 .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}}
-.kpi{{background:var(--papel2);border-radius:12px;padding:14px 16px}}
+.kpi{{background:var(--fondo2);border-radius:12px;padding:14px 16px}}
 .kpi b{{display:block;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.9rem;line-height:1.1;letter-spacing:-.02em}}
-.kpi span{{color:var(--tinta2);font-size:.85rem}}
+.kpi span{{color:var(--texto2);font-size:.85rem}}
 .claves{{list-style:none;padding:0;margin:10px 0;counter-reset:c}}
 .claves li{{counter-increment:c;padding:12px 0 12px 46px;border-bottom:1px solid var(--linea);position:relative}}
-.claves li:before{{content:counter(c);position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:999px;background:var(--cobre);
-  color:#fff;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem}}
-.claves .det{{display:block;color:var(--tinta2);font-size:.85rem}}
-.nota{{color:var(--tinta2);font-size:.86rem}}
+.claves li:before{{content:counter(c);position:absolute;left:0;top:11px;width:30px;height:30px;border-radius:4px;background:var(--oxblood);
+  color:var(--en-oxblood);display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.85rem}}
+.claves .det{{display:block;color:var(--texto2);font-size:.85rem}}
+.nota{{color:var(--texto2);font-size:.86rem}}
 .tabla{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0}}
 th,td{{padding:7px 8px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:middle}}
-th{{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta2);white-space:nowrap}}
+th{{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--texto2);white-space:nowrap}}
 td.n{{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.84rem}}
 .dos{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}}
 .bar{{display:flex;height:14px;border-radius:4px;overflow:hidden;min-width:120px;gap:2px}}
 .bar i{{display:block;height:100%}}.bar i.aus{{box-shadow:inset 0 0 0 1.5px var(--linea);border-radius:3px}}
-.leyenda{{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--tinta2);margin:6px 0}}
+.leyenda{{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--texto2);margin:6px 0}}
 .leyenda i{{display:inline-block;width:11px;height:11px;border-radius:999px;margin-right:5px;vertical-align:-1px}}
-.leyenda i.aus{{box-shadow:inset 0 0 0 1.5px var(--tinta2)}}
-.hbar{{display:flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:.82rem}}.hbar i{{display:block;height:12px;border-radius:4px;background:var(--pizarra)}}
-.chip{{display:inline-block;font-size:.74rem;padding:1px 8px;border-radius:4px;background:var(--cobre-suave);color:var(--tinta);white-space:nowrap}}
+.leyenda i.aus{{box-shadow:inset 0 0 0 1.5px var(--texto2)}}
+.hbar{{display:flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:.82rem}}.hbar i{{display:block;height:12px;border-radius:4px;background:var(--sector2)}}
+.chip{{display:inline-block;font-size:.74rem;padding:1px 8px;border-radius:4px;background:var(--oxblood-suave);color:var(--texto);white-space:nowrap}}
 .bloque{{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.04em;padding:1px 7px;border:1px solid var(--linea);border-radius:4px;white-space:nowrap}}
 .voto{{display:inline-block;width:10px;height:10px;border-radius:999px;margin-right:6px;vertical-align:-1px}}
 td.calor{{text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.8rem;width:88px;min-width:70px}}
 .grid-links{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px;font-size:.9rem}}
-.aviso{{background:var(--resaltador);color:#14171C;padding:3px 8px;border-radius:4px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em;margin-left:10px}}
-footer{{margin-top:3em;color:var(--tinta2);font-size:.8rem;border-top:1px solid var(--linea);padding-top:10px;font-family:"IBM Plex Mono",monospace}}
+.aviso{{background:var(--oxblood);color:var(--en-oxblood);padding:3px 8px;border-radius:4px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.06em;margin-left:10px}}
+footer{{margin-top:3em;color:var(--texto2);font-size:.8rem;border-top:1px solid var(--linea);padding-top:10px;font-family:"IBM Plex Mono",monospace}}
 section{{scroll-margin-top:20px}}
 """
 
-LOGO = '<span>c</span><span class="i">ı<b>✓</b></span><span>vico</span>'
+LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="44" height="22" aria-hidden="true" class="iso"><path fill="currentColor" d="M152.265 100.000A52.26548672566372 52.26548672566372 0 0 0 148.246 79.899L138.980 84.362A42.0 42.0 0 0 1 142.000 100.000Z"></path><path fill="currentColor" d="M145.796 74.813A52.26548672566372 52.26548672566372 0 0 0 134.747 60.957L128.334 68.997A42.0 42.0 0 0 1 136.530 79.275Z"></path><path fill="currentColor" d="M130.332 57.437A52.26548672566372 52.26548672566372 0 0 0 114.365 49.747L112.077 59.774A42.0 42.0 0 0 1 123.920 65.477Z"></path><path fill="currentColor" d="M108.861 48.491A52.26548672566372 52.26548672566372 0 0 0 91.139 48.491L93.427 58.517A42.0 42.0 0 0 1 106.573 58.517Z"></path><path fill="currentColor" d="M85.635 49.747A52.26548672566372 52.26548672566372 0 0 0 69.668 57.437L76.080 65.477A42.0 42.0 0 0 1 87.923 59.774Z"></path><path fill="currentColor" d="M65.253 60.957A52.26548672566372 52.26548672566372 0 0 0 54.204 74.813L63.470 79.275A42.0 42.0 0 0 1 71.666 68.997Z"></path><path fill="currentColor" d="M51.754 79.899A52.26548672566372 52.26548672566372 0 0 0 47.735 100.000L58.000 100.000A42.0 42.0 0 0 1 61.020 84.362Z"></path><path fill="currentColor" d="M168.177 100.000A68.17699115044248 68.17699115044248 0 0 0 162.598 72.988L153.339 77.446A57.91150442477876 57.91150442477876 0 0 1 157.912 100.000Z"></path><path fill="currentColor" d="M160.148 67.901A68.17699115044248 68.17699115044248 0 0 0 144.678 48.503L138.271 56.537A57.91150442477876 57.91150442477876 0 0 1 150.890 72.360Z"></path><path fill="currentColor" d="M140.264 44.983A68.17699115044248 68.17699115044248 0 0 0 117.910 34.218L115.623 44.236A57.91150442477876 57.91150442477876 0 0 1 133.857 53.017Z"></path><path fill="currentColor" d="M112.406 32.961A68.17699115044248 68.17699115044248 0 0 0 87.594 32.961L89.881 42.979A57.91150442477876 57.91150442477876 0 0 1 110.119 42.979Z"></path><path fill="currentColor" d="M82.090 34.218A68.17699115044248 68.17699115044248 0 0 0 59.736 44.983L66.143 53.017A57.91150442477876 57.91150442477876 0 0 1 84.377 44.236Z"></path><path fill="currentColor" d="M55.322 48.503A68.17699115044248 68.17699115044248 0 0 0 39.852 67.901L49.110 72.360A57.91150442477876 57.91150442477876 0 0 1 61.729 56.537Z"></path><path fill="currentColor" d="M37.402 72.988A68.17699115044248 68.17699115044248 0 0 0 31.823 100.000L42.088 100.000A57.91150442477876 57.91150442477876 0 0 1 46.661 77.446Z"></path><path fill="currentColor" d="M184.088 100.000A84.08849557522124 84.08849557522124 0 0 0 176.943 66.079L167.688 70.536A73.82300884955752 73.82300884955752 0 0 1 173.823 100.000Z"></path><path fill="currentColor" d="M174.494 60.992A84.08849557522124 84.08849557522124 0 0 0 154.606 36.054L148.201 44.085A73.82300884955752 73.82300884955752 0 0 1 165.239 65.449Z"></path><path fill="currentColor" d="M150.192 32.534A84.08849557522124 84.08849557522124 0 0 0 121.453 18.694L119.167 28.709A73.82300884955752 73.82300884955752 0 0 1 143.787 40.565Z"></path><path fill="currentColor" d="M115.949 17.438A84.08849557522124 84.08849557522124 0 0 0 84.051 17.438L86.337 27.452A73.82300884955752 73.82300884955752 0 0 1 113.663 27.452Z"></path><path fill="currentColor" d="M78.547 18.694A84.08849557522124 84.08849557522124 0 0 0 49.808 32.534L56.213 40.565A73.82300884955752 73.82300884955752 0 0 1 80.833 28.709Z"></path><path fill="currentColor" d="M45.394 36.054A84.08849557522124 84.08849557522124 0 0 0 25.506 60.992L34.761 65.449A73.82300884955752 73.82300884955752 0 0 1 51.799 44.085Z"></path><path fill="currentColor" d="M23.057 66.079A84.08849557522124 84.08849557522124 0 0 0 15.912 100.000L26.177 100.000A73.82300884955752 73.82300884955752 0 0 1 32.312 70.536Z"></path><path fill="currentColor" d="M200.000 100.000A100.0 100.0 0 0 0 191.286 59.172L182.033 63.628A89.73451327433628 89.73451327433628 0 0 1 189.735 100.000Z"></path><path fill="currentColor" d="M188.836 54.085A100.0 100.0 0 0 0 164.531 23.608L158.128 31.638A89.73451327433628 89.73451327433628 0 0 1 179.583 58.541Z"></path><path fill="var(--escano)" d="M160.117 20.088A100.0 100.0 0 0 0 124.995 3.174L122.710 13.187A89.73451327433628 89.73451327433628 0 0 1 153.714 28.117Z"></path><path fill="currentColor" d="M119.491 1.918A100.0 100.0 0 0 0 80.509 1.918L82.794 11.930A89.73451327433628 89.73451327433628 0 0 1 117.206 11.930Z"></path><path fill="currentColor" d="M75.005 3.174A100.0 100.0 0 0 0 39.883 20.088L46.286 28.117A89.73451327433628 89.73451327433628 0 0 1 77.290 13.187Z"></path><path fill="currentColor" d="M35.469 23.608A100.0 100.0 0 0 0 11.164 54.085L20.417 58.541A89.73451327433628 89.73451327433628 0 0 1 41.872 31.638Z"></path><path fill="currentColor" d="M8.714 59.172A100.0 100.0 0 0 0 0.000 100.000L10.265 100.000A89.73451327433628 89.73451327433628 0 0 1 17.967 63.628Z"></path></svg><span>Cívico</span>'
 
 
 def e(x) -> str:
@@ -130,6 +132,7 @@ def orden_bloques(cols) -> list:
 def pagina(titulo: str, cuerpo: str, prof: str = "", marca: str | None = None, sub: str = "", ante: str = "") -> str:
     """prof = prefijo para volver a la raíz ('' en la raíz, '../' en subcarpetas). ante = antetítulo Mono."""
     cuenta = A.config().get("cuenta_ig", "@civicocl")
+    titulo_html = e(titulo).replace("te toca", '<span class="res">te toca</span>', 1)
     aviso = f'<span class="aviso">{e(marca)} · DATOS SIMULADOS</span>' if marca else ""
     nav = "".join(f'<a href="{prof}{u}">{t}</a>' for u, t in [
         ("index.html", "Hoy"), ("hallazgos.html", "Hallazgos"), ("proyectos.html", "Proyectos"),
@@ -138,9 +141,9 @@ def pagina(titulo: str, cuerpo: str, prof: str = "", marca: str | None = None, s
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(titulo)} · Cívico</title>
 <meta name="description" content="El Congreso, en simple. Qué se votó, quién votó qué y cómo te afecta.">
 {FUENTES}<style>{CSS}</style></head><body><main>
-<div class="top"><div><a class="logo" href="{prof}index.html" aria-label="cívico">{LOGO}</a><span class="lema">El Congreso, en simple</span>{aviso}</div><nav>{nav}</nav></div>
+<div class="top"><div><a class="logo" href="{prof}index.html" aria-label="Cívico">{LOGO}</a><span class="lema">El Congreso, en simple</span>{aviso}</div><nav>{nav}</nav></div>
 {f'<p class="ante">{e(ante)}</p>' if ante else '<p class="ante">&nbsp;</p>'}
-<h1>{e(titulo)}</h1>{f'<p class="sub">{sub}</p>' if sub else ''}
+<h1>{titulo_html}</h1>{f'<p class="sub">{sub}</p>' if sub else ''}
 {cuerpo}
 <footer>Fuente: camara.cl · senado.cl · datos abiertos · {e(cuenta)}<br>
 Generado automáticamente. Revisa la fuente oficial antes de citar una cifra · <a href="{prof}metodo.html">Método</a></footer></main></body></html>"""
@@ -190,22 +193,18 @@ def hbar(valor, maximo, texto=None, ancho=160) -> str:
     return f'<div class="hbar"><i style="width:{w:.0f}px"></i><span>{texto or e(valor)}</span></div>'
 
 
-def _mezcla(a, b, t):
-    a, b = [int(a[i:i + 2], 16) for i in (1, 3, 5)], [int(b[i:i + 2], 16) for i in (1, 3, 5)]
-    return "#" + "".join(f"{int(a[i] + (b[i] - a[i]) * t):02x}" for i in range(3))
-
-
 def calor(v, divergente=True) -> str:
-    """Celda coloreada. Divergente: en contra (cobre) ← 50% gris → a favor (pizarra). Secuencial: gris → pizarra."""
+    """Celda con escala NEUTRA por luminosidad (regla de marca: sin tonos en los datos).
+
+    El valor siempre va escrito. Más alto = más cerca del color de mayor contraste (`--favor`).
+    `divergente` se mantiene por compatibilidad: ambas escalas son la misma rampa neutra.
+    """
     if v is None or pd.isna(v):
         return "<td></td>"
-    gris, piz, cob = "#8F887C", "#1F5C63", "#AA4A23"
-    if divergente:
-        t = max(-1, min(1, (v - 0.5) * 2))
-        col = _mezcla(gris, piz if t >= 0 else cob, abs(t))
-    else:
-        col = _mezcla("#B9B2A6", piz, max(0, min(1, v)))
-    return f'<td class="calor" style="background:{col};color:#fff">{v * 100:.0f}%</td>'
+    p = int(round(max(0, min(1, v)) * 100))
+    txt = "var(--fondo)" if p >= 55 else "var(--texto)"
+    return (f'<td class="calor" style="background:color-mix(in srgb, var(--favor) {p}%, var(--fondo2));color:{txt}">'
+            f"{v * 100:.0f}%</td>")
 
 
 def tabla(df: pd.DataFrame, cols: dict, fmt: dict | None = None, max_filas: int = 20,

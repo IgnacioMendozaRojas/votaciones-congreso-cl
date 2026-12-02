@@ -8,7 +8,7 @@ Observatorio automático del Congreso. **Cada mañana** descarga todo lo nuevo, 
 2. **Detalle**: página del día (votaciones, personas, partidos y bloques, temas/edad/zona, proyectos, trabajo y costo) y resumen semanal.
 3. **Fichas**: un reporte por proyecto, una ficha por diputado/a y una por partido, enlazadas entre sí.
 
-**Los lunes** genera además el **paquete de contenido semanal** para Instagram (`contenido/AAAA-MM-DD/`): piezas por pilar de la marca Cívico con titulares, textos por lámina, cifras exactas, CSV para cada gráfico, fuente, caption y lo que hay que verificar. El diseño de las piezas se hace fuera de este repo, con la identidad de marca de Cívico; el sitio web sí usa esa identidad (papel, tinta, cobre, pizarra; Fraunces + IBM Plex).
+**Los lunes** genera además el **paquete de contenido semanal** para Instagram (`contenido/AAAA-MM-DD/`): piezas por pilar de la marca Cívico con titulares, textos por lámina, cifras exactas, CSV para cada gráfico, fuente, caption y lo que hay que verificar. El diseño de las piezas se hace fuera de este repo, con la identidad de marca de Cívico; el sitio web sí usa esa identidad v2 "Oxblood nocturno" (noche/marfil, oxblood en bloques, rosa como acento y foco, votos en escala neutra de grises; Fraunces + IBM Plex; isotipo del hemiciclo en `assets/`).
 
 ## Qué puedes analizar
 Toda métrica se puede cortar por **parlamentario, partido, bloque, rango etario, zona, región, sexo o tema** (argumento `grupo=`).

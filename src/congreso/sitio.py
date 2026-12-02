@@ -146,7 +146,7 @@ class Sitio:
 
     def sec_temas(self, base):
         t = A.tema_por_grupo(base, "bloque", min_votaciones=5)
-        out = ['<p class="nota">% de votos Sí de cada bloque en votaciones disputadas, por tema. Azul = mayoría Sí, rojo = mayoría No.</p>']
+        out = ['<p class="nota">% de votos a favor de cada bloque en votaciones disputadas, por tema. Más contraste = más votos a favor; 50% = mitad y mitad.</p>']
         if not t.empty:
             orden = [b for b in W.orden_bloques(t.columns)]
             t = t[orden]
