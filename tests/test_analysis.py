@@ -1,7 +1,8 @@
 import pandas as pd
 
 from congreso import analysis as A
-from congreso import boletin, stories
+from congreso import hallazgos as H
+from congreso import sitio, stories
 from tests.demo_data import generar
 
 
@@ -34,11 +35,30 @@ def test_clasificacion_real():
     assert A.normalizar_pacto("Cambio Por Chile") == "Cambio por Chile"
 
 
-def test_historias_y_boletin(tmp_path):
+def test_historias_semanales(tmp_path):
+    generar(tmp_path / "d", n_vot=200)
+    imgs = stories.generar_semana(tmp_path / "d", tmp_path / "s", marca="PRUEBA")
+    assert len(imgs) >= 8  # con datos de prueba escasos algunas se omiten a propósito
+
+
+def test_hallazgos(tmp_path):
+    generar(tmp_path, n_vot=200)
+    df = A.cargar(tmp_path)
+    f = A.ultimo_dia_con_votaciones(df)
+    hs = H.detectar(H.contexto(tmp_path, df, f - pd.Timedelta(days=29), f, "mes"))
+    assert 1 <= len(hs) <= 5 and all(h.titulo for h in hs)
+    assert hs == sorted(hs, key=lambda h: h.puntaje, reverse=True)
+    H.guardar(hs, tmp_path)
+    assert len(H.historial(tmp_path)) == len(hs)
+
+
+def test_sitio(tmp_path):
     generar(tmp_path / "d", n_vot=150)
-    imgs = stories.generar(tmp_path / "d", tmp_path / "s", marca="PRUEBA")
-    assert len(imgs) >= 10
-    pag = boletin.generar(tmp_path / "d", tmp_path / "site", marca="PRUEBA")
-    html = pag.read_text(encoding="utf-8")
-    assert "El día en la Sala" in html and "Trabajo y costo" in html
-    assert (tmp_path / "site" / "index.html").exists()
+    sitio.Sitio(tmp_path / "d", tmp_path / "site", marca="PRUEBA").generar()
+    s = tmp_path / "site"
+    idx = (s / "index.html").read_text(encoding="utf-8")
+    assert "Claves del día" in idx and "Lo destacado de la semana" in idx
+    assert len(list((s / "diputado").glob("*.html"))) == 155
+    assert list((s / "proyecto").glob("*.html")) and list((s / "partido").glob("*.html"))
+    dia = next((s / "dia").glob("*.html")).read_text(encoding="utf-8")
+    assert "Trabajo y costo" in dia and "Votaciones en Sala" in dia

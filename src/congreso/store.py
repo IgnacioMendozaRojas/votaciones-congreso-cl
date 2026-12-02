@@ -29,6 +29,7 @@ KEYS = {
     "senado_votos": ["sen_votacion_id", "clave"],
     "senado_tramitacion": ["boletin"],
     "gastos": ["diputado_id", "anno", "mes", "concepto"],
+    "hallazgos": ["clave"],
 }
 
 

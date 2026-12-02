@@ -1,8 +1,8 @@
-name: Actualización diaria y boletín
+name: Actualización diaria y sitio
 
 on:
   schedule:
-    - cron: "15 10 * * *"   # 07:15 Chile (UTC-3): datos + boletín
+    - cron: "15 10 * * *"   # 07:15 Chile (UTC-3): datos + análisis + sitio
   workflow_dispatch:
     inputs:
       anno:
@@ -12,6 +12,10 @@ on:
         description: "votaciones,asistencia,perfiles,senado,gastos  (o 'todas')"
         required: false
         default: "votaciones,asistencia,perfiles,senado"
+      historias:
+        description: "Generar el paquete semanal de historias IG ahora (si no, solo los lunes)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +29,7 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,22 +50,36 @@ jobs:
           if [ -n "$ANNO" ]; then ARGS="$ARGS --anno $ANNO"; fi
           PYTHONPATH=src python -m congreso.update $ARGS
 
-      - name: Guardar datos en el repo
+      - name: Generar sitio (resumen, detalle, fichas, hallazgos)
+        env:
+          FORZAR_IG: ${{ github.event.inputs.historias }}
+        run: |
+          # Recuperar páginas históricas (días, semanas, historias) guardadas en archivo/
+          mkdir -p site archivo
+          cp -r archivo/. site/ 2>/dev/null || true
+          ARGS="--out site"
+          if [ "$(TZ=America/Santiago date +%u)" = "1" ] || [ "$FORZAR_IG" = "true" ]; then ARGS="$ARGS --semanal"; fi
+          PYTHONPATH=src python -m congreso.sitio $ARGS
+          # Guardar de vuelta lo histórico; las imágenes solo 8 semanas
+          rm -rf archivo && mkdir -p archivo
+          for d in dia semana img; do [ -d site/$d ] && cp -r site/$d archivo/; done
+          find archivo/img -mindepth 1 -maxdepth 1 -type d -mtime +56 -exec rm -rf {} + 2>/dev/null || true
+
+      - name: Guardar datos, hallazgos y archivo en el repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || git commit -m "Datos $(date -u +%F)"
+          git add data archivo
+          git diff --cached --quiet || git commit -m "Datos y reporte $(date -u +%F)"
           git push
 
-      - name: Generar boletín e historias
-        run: PYTHONPATH=src python -m congreso.boletin --out site
-
-      - uses: actions/upload-artifact@v4
+      - name: Historias de Instagram (artefacto descargable)
+        if: hashFiles('site/img/**') != ''
+        uses: actions/upload-artifact@v4
         with:
-          name: historias-${{ github.run_id }}
+          name: historias-ig-${{ github.run_id }}
           path: site/img/
-          retention-days: 30
+          retention-days: 60
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,6 +1,12 @@
 # Votaciones del Congreso de Chile 🇨🇱
 
-Observatorio automático del Congreso. Cada mañana descarga todo lo nuevo, actualiza los datos (CSV versionados en el repo), genera **12 historias de Instagram** y publica un **boletín diario** en GitHub Pages. El boletín cubre el día en la Sala, las personas, los partidos y bloques, los temas, los proyectos, y el trabajo frente al costo.
+Observatorio automático del Congreso. **Cada mañana** descarga todo lo nuevo, actualiza los datos (CSV versionados en el repo), detecta los **hallazgos** más interesantes y publica un sitio en GitHub Pages con tres niveles:
+
+1. **Resumen** (portada): cifras del día, 5 claves del día y 5 de la semana, escritas automáticamente.
+2. **Detalle**: página del día (votaciones, personas, partidos y bloques, temas/edad/zona, proyectos, trabajo y costo) y resumen semanal.
+3. **Fichas**: un reporte por proyecto, una ficha por diputado/a y una por partido, enlazadas entre sí.
+
+**Los lunes** genera además el paquete semanal de **12 historias de Instagram** (descargable en Actions → Artifacts y visible en la página de la semana).
 
 ## Qué puedes analizar
 Toda métrica se puede cortar por **parlamentario, partido, bloque, rango etario, zona, región, sexo o tema** (argumento `grupo=`).
@@ -34,6 +40,13 @@ Toda métrica se puede cortar por **parlamentario, partido, bloque, rango etario
 
 "Experimental" quiere decir que el formato se armó desde la documentación y no se pudo probar contra el servidor real al construir el repo. Si el primer run falla en esas fuentes, el log dice dónde, y el resto del pipeline sigue igual.
 
+## Hallazgos automáticos
+`congreso/hallazgos.py` corre detectores sobre el día y la semana y redacta frases listas para publicar:
+votaciones muy reñidas · más Sí que No pero rechazado por quórum · bloque dividido · alianzas inusuales entre bloques ·
+votos contra el propio partido · proyectos que llegan a Sala tras larga espera · nuevas leyes · proyectos del Ejecutivo rechazados ·
+caídas de asistencia · tema dominante. Se ordenan por un puntaje de interés (máx. 2 por tipo) y se guardan en `data/hallazgos.csv`.
+Para agregar un detector, escribe una función `det_x(ctx)` y súmala a `DETECTORES`.
+
 ## Configuración (`config/`)
 - `partidos.yaml`: nombre legible de cada partido y su bloque (pacto electoral 2025). Los colores siguen el orden fijo de los bloques.
 - `temas.yaml`: tema según el sufijo del boletín (ej. `-05` = Hacienda) y la dieta.
@@ -46,7 +59,7 @@ Toda métrica se puede cortar por **parlamentario, partido, bloque, rango etario
 3. **Settings → Pages → Source: GitHub Actions.**
 4. **Actions → "Actualización diaria y boletín" → Run workflow** con `anno = 2026` y `fuentes = todas`, para la primera descarga completa (puede tardar 1–2 h).
 5. Desde ahí corre solo:
-   - Todos los días a las 07:15 de Chile: datos, boletín e historias. El boletín queda en `https://<usuario>.github.io/<repo>/` y las historias en Artifacts.
+   - Todos los días a las 07:15 de Chile: datos, hallazgos y sitio en `https://<usuario>.github.io/<repo>/`. Los lunes, también las historias de IG (o cuando marques "historias" al lanzarlo a mano).
    - El día 15 de cada mes: gastos operacionales.
 
 Local:
@@ -54,8 +67,8 @@ Local:
 pip install -r requirements.txt
 export PYTHONPATH=src
 python -m congreso.update --fuentes todas         # descarga
-python -m congreso.boletin --out site             # boletín + historias
-python tests/demo_data.py /tmp/demo && python -m congreso.boletin --data /tmp/demo --out /tmp/site --marca "DATOS DE PRUEBA"
+python -m congreso.sitio --out site               # sitio completo (agrega --semanal para las historias IG)
+python tests/demo_data.py /tmp/demo && python -m congreso.sitio --data /tmp/demo --out /tmp/site --marca "DATOS DE PRUEBA" --semanal
 ```
 
 ## Criterio editorial

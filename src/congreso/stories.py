@@ -40,13 +40,21 @@ def _leyenda_bloques(fig, bloques, y):
 
 
 # ------------------------------------------------------------------ 1. resumen del día
+def _periodo(c):
+    v = A.marcar_disputadas(c["df"].drop_duplicates("votacion_id"))
+    return v[(v["fecha"] >= c["desde"]) & (v["fecha"] < c["fecha"] + pd.Timedelta(days=1))].sort_values("margen")
+
+
 def resumen_dia(c):
-    dia = A.votaciones_del_dia(c["df"], c["fecha"])
+    dia = _periodo(c)
     n = len(dia)
     aprob = dia["resultado"].fillna("").str.startswith("Aprob").mean() if n else 0
     disp = int(dia["disputada"].sum()) if n else 0
     concl = (f"{disp} de {n} votaciones dividieron a la Sala" if n else "No hubo votaciones en Sala")
-    fig = G.lienzo("Hoy en la Cámara", G.fecha_es(c["fecha"]), concl, c["marca"])
+    sem = c["desde"] < c["fecha"]
+    fig = G.lienzo("Esta semana en la Cámara" if sem else "Hoy en la Cámara",
+                   f"Del {G.fecha_es(c['desde'])} al {G.fecha_es(c['fecha'])}" if sem else G.fecha_es(c["fecha"]),
+                   concl, c["marca"])
     cifras = [(f"{n}", "votaciones en Sala"), (pct(aprob), "se aprobaron"),
               (pct(dia["unanime"].mean() if n else 0), "sin votos en contra\nni abstenciones"),
               (f"{disp}", "disputadas\n(la minoría sacó ≥10%)")]
@@ -64,7 +72,7 @@ def resumen_dia(c):
 
 # ------------------------------------------------------------------ 2. votación destacada
 def votacion_destacada(c):
-    dia = A.votaciones_del_dia(c["df"], c["fecha"])
+    dia = _periodo(c)
     if dia.empty:
         return None
     top = dia.iloc[0]
@@ -181,7 +189,8 @@ def acuerdo_bloques(c):
 
 # ------------------------------------------------------------------ 7. mapa
 def mapa(c):
-    pos = A.mapa_ideologico(c["rec"])
+    ndisp = len(A._ids_disputadas(c["rec"]))
+    pos = A.mapa_ideologico(c["rec"], min_votos=min(30, max(5, ndisp // 3)))
     if pos.empty:
         return None
     pos = pos[pos["partido"] != "Sin dato"]
@@ -215,7 +224,7 @@ def mapa(c):
 
 # ------------------------------------------------------------------ 8. temas × bloque
 def temas_bloques(c):
-    t = A.tema_por_grupo(c["rec"], "bloque", min_votaciones=8)
+    t = A.tema_por_grupo(c["rec"], "bloque", min_votaciones=4)
     if t.empty:
         return None
     orden = [b for b in G.colores_bloque(t.columns) if b in t.columns]
@@ -353,12 +362,12 @@ SEMANALES = [lambda c: ranking_voto(c, "No"), lambda c: ranking_voto(c, "Si"), c
              mapa, temas_bloques, asistencia, tiempos_tema, edad_zona, trabajo_gasto]
 
 
-def contexto(data: Path, fecha=None, out=Path("stories"), marca=None, dias=90) -> dict:
+def contexto(data: Path, fecha=None, out=Path("stories"), marca=None, dias=90, dias_periodo=1) -> dict:
     df = A.cargar(data)
-    f = pd.Timestamp(fecha) if fecha else A.ultimo_dia_con_votaciones(df)
+    f = pd.Timestamp(fecha).normalize() if fecha else A.ultimo_dia_con_votaciones(df)
     proys = store.read("proyectos", data)
-    return {"df": df, "data": data, "fecha": f, "marca": marca, "out": out / str(f.date()),
-            "rec": df[df["fecha"] >= f - pd.Timedelta(days=dias)], "etq": f"últimos {dias} días",
+    return {"df": df, "data": data, "fecha": f, "desde": f - pd.Timedelta(days=dias_periodo - 1), "marca": marca,
+            "out": out / str(f.date()), "rec": df[df["fecha"] >= f - pd.Timedelta(days=dias)], "etq": f"últimos {dias} días",
             "nombres": dict(zip(proys.get("boletin", []), proys.get("nombre", [])))}
 
 
@@ -377,15 +386,32 @@ def generar(data: Path = store.DATA, out: Path = Path("stories"), fecha: str | N
     return hechos
 
 
+def generar_semana(data: Path = store.DATA, out: Path = Path("stories"), fecha: str | None = None,
+                   marca: str | None = None) -> list[Path]:
+    """Paquete semanal para Instagram: resumen y votación destacada de los últimos 7 días;
+    rankings y mapas con los últimos 30 días (más estables que una sola semana)."""
+    c = contexto(data, fecha, out, marca, dias=30, dias_periodo=7)
+    hechos = []
+    for f in DIARIAS + SEMANALES:
+        try:
+            p = f(c)
+            if p:
+                hechos.append(p)
+        except Exception as e:
+            print(f"[aviso] historia {getattr(f, '__name__', f)} falló: {e}")
+    return hechos
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, default=store.DATA)
     ap.add_argument("--out", type=Path, default=Path("stories"))
     ap.add_argument("--fecha")
-    ap.add_argument("--solo", choices=["todas", "diarias"], default="todas")
+    ap.add_argument("--solo", choices=["todas", "diarias", "semana"], default="semana")
     ap.add_argument("--marca", default=None, help='Marca de agua, p. ej. "DATOS DE PRUEBA"')
     a = ap.parse_args()
-    for p in generar(a.data, a.out, a.fecha, a.solo, a.marca):
+    fn = (lambda: generar_semana(a.data, a.out, a.fecha, a.marca)) if a.solo == "semana" else (lambda: generar(a.data, a.out, a.fecha, a.solo, a.marca))
+    for p in fn():
         print(p)
 
 
