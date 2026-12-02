@@ -1,0 +1,29 @@
+# Tema de un proyecto según el sufijo de su boletín (ej. 18189-14 -> 14 = Vivienda).
+# El sufijo indica la comisión a la que se destinó el proyecto al ingresar.
+# Verificados con boletines reales: 01–15, 17, 18, 21, 24. Agrega los que falten
+# al verlos en los datos (los no mapeados aparecen como "Otro (código NN)").
+temas:
+  "01": Agricultura
+  "02": Defensa
+  "03": Economía
+  "04": Educación
+  "05": Hacienda
+  "06": Gobierno interior y regiones
+  "07": Constitución y justicia
+  "08": Minería y energía
+  "09": Obras públicas
+  "10": Relaciones exteriores
+  "11": Salud
+  "12": Medio ambiente
+  "13": Trabajo y previsión
+  "14": Vivienda
+  "15": Transportes
+  "17": Derechos humanos
+  "18": Familia
+  "21": Pesca
+  "24": Cultura
+
+# Remuneración (dieta) parlamentaria: igual para diputados y senadores.
+# Fuente: senado.cl/transparencia/dietas y camara.cl/transparencia/doc/dieta_actualizada.pdf
+# Valor 2026 citado en informe de The Clinic (mar-2026). VERIFICAR antes de publicar.
+dieta_bruta_mensual_clp: 7348983

@@ -167,3 +167,53 @@ def diputados(xml: bytes) -> tuple[list[dict], list[dict]]:
                 "hasta": _t(m, "FechaTermino"),
             })
     return dips, mils
+
+
+# ------------------------------------------------------------------ v2
+def proyecto_autores(xml: bytes) -> list[dict]:
+    """Autores (diputados) de un proyecto. Los mensajes del Ejecutivo no tienen autores."""
+    root = _root(xml)
+    p = root if root.tag == "ProyectoLey" else root.find(".//ProyectoLey")
+    if p is None:
+        return []
+    bol = _t(p, "NumeroBoletin")
+    out = []
+    for a in p.iter("ParlamentarioAutor"):
+        d = a.find("Diputado")
+        did = _int(_t(d, "Id")) if d is not None else _int(_t(a, "Id"))
+        if did is None:
+            did = _int(_t(a, ".//Id"))
+        out.append({"boletin": bol, "diputado_id": did, "orden": _int(_t(a, "Orden"))})
+    return [r for r in out if r["diputado_id"] is not None]
+
+
+def sesiones(xml: bytes) -> list[dict]:
+    """retornarSesionesXAnno -> sesiones de Sala."""
+    root = _root(xml)
+    return [{
+        "sesion_id": _int(_t(s, "Id")),
+        "numero": _int(_t(s, "Numero")),
+        "inicio": _t(s, "FechaInicio"),
+        "termino": _t(s, "FechaTermino"),
+        "tipo": _t(s, "Tipo"),
+        "estado": _t(s, "Estado"),
+    } for s in root.iter("Sesion")]
+
+
+def asistencia(xml: bytes) -> list[dict]:
+    """retornarSesionAsistencia -> una fila por diputado (asiste / no asiste + justificación)."""
+    root = _root(xml)
+    s = root if root.tag == "SesionSala" else root.find(".//SesionSala")
+    sid = _int(_t(s, "Id"))
+    out = []
+    for a in s.iter("Asistencia"):
+        d = a.find("Diputado")
+        j = a.find("Justificacion")
+        out.append({
+            "sesion_id": sid,
+            "diputado_id": _int(_t(d, "Id")),
+            "asiste": _v(a, "TipoAsistencia") == "1",
+            "justificacion": _t(j, "Nombre") if j is not None else None,
+            "rebaja_asistencia": (_t(j, "RebajaAsistencia") == "true") if j is not None else None,
+        })
+    return out

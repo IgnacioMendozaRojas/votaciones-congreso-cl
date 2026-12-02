@@ -1,0 +1,48 @@
+# Cómo mostrar cada partido y a qué bloque pertenece.
+#
+# La API entrega siglas y nombres que a veces son ambiguos (p. ej. "PC"), así que el
+# partido se reconoce por su NOMBRE completo (expresión regular, sin tildes, sin
+# mayúsculas). Se usa la primera regla que calce.
+#
+# "bloque" = pacto electoral con que se presentaron en las parlamentarias de nov. 2025,
+# según la composición publicada por la Cámara (camara.cl, 12-mar-2026). Es un dato
+# factual, no una etiqueta ideológica. Si un diputado fue electo como independiente
+# dentro de un pacto, el pacto que aparece en su biografía (perfil) tiene prioridad.
+
+partidos:
+  - {patron: "republicano",              corto: "Republicanos", bloque: "Cambio por Chile"}
+  - {patron: "nacional libertario",      corto: "PNL",          bloque: "Cambio por Chile"}
+  - {patron: "social cristiano",         corto: "PSC",          bloque: "Cambio por Chile"}
+  - {patron: "renovacion nacional",      corto: "RN",           bloque: "Chile Grande y Unido"}
+  - {patron: "union democrata indep",    corto: "UDI",          bloque: "Chile Grande y Unido"}
+  - {patron: "evolucion politica|evopoli", corto: "Evópoli",    bloque: "Chile Grande y Unido"}
+  - {patron: "^democratas",              corto: "Demócratas",   bloque: "Chile Grande y Unido"}
+  - {patron: "partido de la gente",      corto: "PDG",          bloque: "Partido de la Gente"}
+  - {patron: "socialista",               corto: "PS",           bloque: "Unidad por Chile"}
+  - {patron: "frente amplio",            corto: "FA",           bloque: "Unidad por Chile"}
+  - {patron: "comunista",                corto: "PC",           bloque: "Unidad por Chile"}
+  - {patron: "democrata cristian",       corto: "DC",           bloque: "Unidad por Chile"}
+  - {patron: "partido liberal",          corto: "PL",           bloque: "Unidad por Chile"}
+  - {patron: "por la democracia",        corto: "PPD",          bloque: "Unidad por Chile"}
+  - {patron: "radical",                  corto: "PR",           bloque: "Unidad por Chile"}
+  - {patron: "regionalista verde",       corto: "FRVS",         bloque: "Verdes, Regionalistas y Humanistas"}
+  - {patron: "humanista",                corto: "Humanistas",   bloque: "Verdes, Regionalistas y Humanistas"}
+  - {patron: "independiente",            corto: "Indep.",       bloque: null}
+
+# Orden fijo de bloques en los gráficos (y por lo tanto su color). No cambiar el orden
+# a la ligera: el color sigue al bloque, no a su posición en un ranking.
+bloques_orden:
+  - "Unidad por Chile"
+  - "Verdes, Regionalistas y Humanistas"
+  - "Partido de la Gente"
+  - "Chile Grande y Unido"
+  - "Cambio por Chile"
+  - "Sin bloque"
+
+bloques_corto:
+  "Unidad por Chile": "Unidad x Chile"
+  "Verdes, Regionalistas y Humanistas": "Verdes-Reg.-Hum."
+  "Partido de la Gente": "PDG"
+  "Chile Grande y Unido": "Chile Grande y U."
+  "Cambio por Chile": "Cambio x Chile"
+  "Sin bloque": "Sin bloque"

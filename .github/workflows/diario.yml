@@ -1,45 +1,50 @@
-name: Actualización diaria
+name: Actualización diaria y boletín
 
 on:
   schedule:
-    # 10:15 UTC = 07:15 en Chile (horario de verano, UTC-3). Corre después de las sesiones de la noche anterior.
-    - cron: "15 10 * * *"
+    - cron: "15 10 * * *"   # 07:15 Chile (UTC-3): datos + boletín
   workflow_dispatch:
     inputs:
       anno:
         description: "Año a descargar completo (backfill). Vacío = año actual"
         required: false
+      fuentes:
+        description: "votaciones,asistencia,perfiles,senado,gastos  (o 'todas')"
+        required: false
+        default: "votaciones,asistencia,perfiles,senado"
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
 
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-
       - run: pip install -r requirements.txt
 
       - name: Tests
         run: PYTHONPATH=src:. python -m pytest -q tests
 
-      - name: Descargar datos nuevos
+      - name: Descargar datos
+        env:
+          ANNO: ${{ github.event.inputs.anno }}
+          FUENTES: ${{ github.event.inputs.fuentes || 'votaciones,asistencia,perfiles,senado' }}
         run: |
-          if [ -n "${{ github.event.inputs.anno }}" ]; then
-            PYTHONPATH=src python -m congreso.update --anno "${{ github.event.inputs.anno }}"
-          else
-            PYTHONPATH=src python -m congreso.update
-          fi
-
-      - name: Generar historias
-        run: PYTHONPATH=src python -m congreso.stories --out stories
+          ARGS="--fuentes $FUENTES"
+          if [ -n "$ANNO" ]; then ARGS="$ARGS --anno $ANNO"; fi
+          PYTHONPATH=src python -m congreso.update $ARGS
 
       - name: Guardar datos en el repo
         run: |
@@ -49,9 +54,25 @@ jobs:
           git diff --cached --quiet || git commit -m "Datos $(date -u +%F)"
           git push
 
-      - name: Subir historias como artefacto descargable
-        uses: actions/upload-artifact@v4
+      - name: Generar boletín e historias
+        run: PYTHONPATH=src python -m congreso.boletin --out site
+
+      - uses: actions/upload-artifact@v4
         with:
           name: historias-${{ github.run_id }}
-          path: stories/
+          path: site/img/
           retention-days: 30
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicar:
+    needs: actualizar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

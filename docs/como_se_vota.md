@@ -57,3 +57,9 @@ El repo **no asigna a mano** "izquierda/derecha" a los partidos. Estima posicion
 - **Mapa ideológico (PCA)**: ubica a cada diputado en un eje según con quién coincide. El signo del eje es arbitrario; lo orientas tú en `config/proyecto.yaml`.
 
 Es el mismo principio que métodos académicos como W-NOMINATE. Para comparar, existe un dataset publicado de posiciones ideológicas de la Cámara 2002–2026 (Fábrega, *Data in Brief*, 2025).
+
+## Asistencia, gastos y dieta (para la sección "trabajo y costo")
+- **Asistencia**: la Cámara registra la asistencia a cada sesión de Sala y si la ausencia fue justificada (licencia médica, misión oficial, etc.). Una ausencia justificada no es lo mismo que "faltar".
+- **Dieta**: la remuneración es la misma para todos los diputados y senadores, y se publica en las secciones de transparencia de ambas cámaras.
+- **Asignaciones / gastos operacionales**: además de la dieta, cada parlamentario recibe recursos para oficina distrital, traslados, difusión, personal de apoyo y asesorías. Los fiscaliza el Consejo Resolutivo de Asignaciones Parlamentarias. La Cámara publica el gasto mensual de cada diputado con unos dos meses de desfase. Gastar más puede reflejar un distrito más grande o más lejano, así que compara dentro de la misma zona.
+- **Mociones**: un diputado puede firmar muchos proyectos (hasta 10 firmas por moción). La cifra más informativa es cuántos llegan a votarse en Sala y cuántos se convierten en ley.

@@ -13,6 +13,7 @@ import requests
 BASE = "https://opendata.camara.cl/camaradiputados/WServices"
 LEGISLATIVO = f"{BASE}/WSLegislativo.asmx"
 DIPUTADO = f"{BASE}/WSDiputado.asmx"
+SALA = f"{BASE}/WSSala.asmx"
 
 log = logging.getLogger(__name__)
 
@@ -63,3 +64,14 @@ class CamaraAPI:
 
     def diputados_periodo(self, periodo_id: int) -> bytes:
         return self._get(f"{DIPUTADO}/retornarDiputadosXPeriodo", prmPeriodoId=periodo_id)
+
+    # --- Sala: sesiones y asistencia ------------------------------------------
+    def sesiones_anno(self, anno: int) -> bytes:
+        return self._get(f"{SALA}/retornarSesionesXAnno", prmAnno=anno)
+
+    def sesion_asistencia(self, sesion_id: int) -> bytes:
+        return self._get(f"{SALA}/retornarSesionAsistencia", prmSesionId=sesion_id)
+
+    # --- genérico (para scrapers HTML) ----------------------------------------
+    def get_url(self, url: str, **params) -> bytes:
+        return self._get(url, **params)

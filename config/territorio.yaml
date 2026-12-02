@@ -1,0 +1,72 @@
+# Distritos de diputados (28) y circunscripciones senatoriales (16) -> región.
+distrito_region:
+  1: Arica y Parinacota
+  2: Tarapacá
+  3: Antofagasta
+  4: Atacama
+  5: Coquimbo
+  6: Valparaíso
+  7: Valparaíso
+  8: Metropolitana
+  9: Metropolitana
+  10: Metropolitana
+  11: Metropolitana
+  12: Metropolitana
+  13: Metropolitana
+  14: Metropolitana
+  15: O'Higgins
+  16: O'Higgins
+  17: Maule
+  18: Maule
+  19: Ñuble
+  20: Biobío
+  21: Biobío
+  22: Araucanía
+  23: Araucanía
+  24: Los Ríos
+  25: Los Lagos
+  26: Los Lagos
+  27: Aysén
+  28: Magallanes
+
+circunscripcion_region:
+  1: Arica y Parinacota
+  2: Tarapacá
+  3: Antofagasta
+  4: Atacama
+  5: Coquimbo
+  6: Valparaíso
+  7: Metropolitana
+  8: O'Higgins
+  9: Maule
+  10: Biobío
+  11: Araucanía
+  12: Los Ríos
+  13: Los Lagos
+  14: Aysén
+  15: Magallanes
+  16: Ñuble
+
+# Macrozonas (editable)
+region_zona:
+  Arica y Parinacota: Norte
+  Tarapacá: Norte
+  Antofagasta: Norte
+  Atacama: Norte
+  Coquimbo: Norte
+  Valparaíso: Centro
+  Metropolitana: RM
+  O'Higgins: Centro
+  Maule: Centro
+  Ñuble: Sur
+  Biobío: Sur
+  Araucanía: Sur
+  Los Ríos: Sur
+  Los Lagos: Sur
+  Aysén: Austral
+  Magallanes: Austral
+
+zonas_orden: [Norte, Centro, RM, Sur, Austral]
+
+# Rangos etarios (edad a la fecha de la votación / hoy)
+rangos_edad: [[18, 34, "18–34"], [35, 44, "35–44"], [45, 54, "45–54"], [55, 64, "55–64"], [65, 120, "65+"]]

@@ -21,6 +21,14 @@ KEYS = {
     "proyectos": ["boletin"],
     "diputados": ["diputado_id"],
     "militancias": ["diputado_id", "partido_id", "desde"],
+    "autores": ["boletin", "diputado_id"],
+    "sesiones": ["sesion_id"],
+    "perfiles": ["diputado_id"],
+    "senadores": ["clave"],
+    "senado_votaciones": ["sen_votacion_id"],
+    "senado_votos": ["sen_votacion_id", "clave"],
+    "senado_tramitacion": ["boletin"],
+    "gastos": ["diputado_id", "anno", "mes", "concepto"],
 }
 
 
@@ -73,3 +81,21 @@ def read_votos(data: Path = DATA, annos: list[int] | None = None) -> pd.DataFram
     if not files:
         return pd.DataFrame(columns=["votacion_id", "diputado_id", "opcion_valor", "opcion"])
     return pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+
+
+# --- tablas grandes particionadas por año (asistencia/<año>.csv, etc.) ------------
+def append_anual(carpeta: str, rows: list[dict], anno: int, claves: list[str], data: Path = DATA) -> None:
+    if not rows:
+        return
+    d = data / carpeta
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / f"{anno}.csv"
+    new = pd.DataFrame(rows)
+    if f.exists():
+        new = pd.concat([pd.read_csv(f), new]).drop_duplicates(claves, keep="last")
+    new.sort_values(claves).to_csv(f, index=False)
+
+
+def read_anual(carpeta: str, data: Path = DATA) -> pd.DataFrame:
+    files = sorted((data / carpeta).glob("*.csv"))
+    return pd.concat([pd.read_csv(f) for f in files], ignore_index=True) if files else pd.DataFrame()
