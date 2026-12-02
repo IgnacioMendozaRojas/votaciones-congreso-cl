@@ -1,0 +1,20 @@
+# Configuración editable del proyecto.
+
+# Nombre de la cuenta para la firma de las historias de Instagram
+cuenta_ig: "@tu_cuenta"
+
+# Renombrar o agrupar siglas de partidos (alias de la API -> etiqueta a mostrar).
+# Ejemplo: agrupar independientes, o unir partidos que se fusionaron.
+alias_partidos:
+  IND: "Indep."
+
+# El mapa ideológico se estima solo con los votos (PCA). El signo del eje es
+# arbitrario: elige un partido para fijar qué lado es el "positivo" (derecha del gráfico).
+# Déjalo vacío si no quieres orientarlo.
+orientacion_eje:
+  partido_lado_positivo: null
+
+# Etiquetas opcionales de los extremos del eje (déjalas vacías para un eje neutral).
+etiquetas_eje:
+  negativo: ""
+  positivo: ""

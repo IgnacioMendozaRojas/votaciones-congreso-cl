@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DiputadosPeriodoColeccion xmlns="http://opendata.camara.cl/camaradiputados/v1">
+  <DiputadoPeriodo>
+    <FechaInicio>2026-03-11T00:00:00</FechaInicio>
+    <FechaTermino xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
+    <Diputado>
+      <Id>915</Id><Nombre>Germán</Nombre><ApellidoPaterno>Verdugo</ApellidoPaterno><ApellidoMaterno>Soto</ApellidoMaterno>
+      <Sexo Valor="1">Masculino</Sexo>
+      <Militancias>
+        <Militancia><FechaInicio>2014-03-11T00:00:00</FechaInicio><FechaTermino>2018-03-10T00:00:00</FechaTermino>
+          <Partido><Id>RN</Id><Nombre>Renovación Nacional</Nombre><Alias>RN</Alias></Partido></Militancia>
+        <Militancia><FechaInicio>2026-03-11T00:00:00</FechaInicio><FechaTermino>2030-03-10T00:00:00</FechaTermino>
+          <Partido><Id>PNL</Id><Nombre>Partido Nacional Libertario</Nombre><Alias>PNL</Alias></Partido></Militancia>
+      </Militancias>
+    </Diputado>
+  </DiputadoPeriodo>
+</DiputadosPeriodoColeccion>

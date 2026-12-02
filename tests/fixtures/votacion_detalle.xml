@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Votacion xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://opendata.camara.cl/camaradiputados/v1">
+  <Id>91794</Id>
+  <Descripcion>Boletín N° 18189-14</Descripcion>
+  <Fecha>2026-12-01T13:12:21</Fecha>
+  <TotalSi>2</TotalSi>
+  <TotalNo>1</TotalNo>
+  <TotalAbstencion>0</TotalAbstencion>
+  <TotalDispensado>0</TotalDispensado>
+  <Quorum Valor="1">Quórum Simple</Quorum>
+  <Resultado Valor="1">Aprobado</Resultado>
+  <Tipo Valor="1">Proyecto de Ley</Tipo>
+  <Votos>
+    <Voto><Diputado><Id>803</Id><Nombre>René</Nombre><ApellidoPaterno>Alinco</ApellidoPaterno></Diputado><OpcionVoto Valor="1">Afirmativo</OpcionVoto></Voto>
+    <Voto><Diputado><Id>815</Id><Nombre>Sergio</Nombre><ApellidoPaterno>Bobadilla</ApellidoPaterno></Diputado><OpcionVoto Valor="4">No Vota</OpcionVoto></Voto>
+    <Voto><Diputado><Id>843</Id><Nombre>René Manuel</Nombre><ApellidoPaterno>García</ApellidoPaterno></Diputado><OpcionVoto Valor="0">En Contra</OpcionVoto></Voto>
+  </Votos>
+</Votacion>

@@ -1,0 +1,57 @@
+name: Actualización diaria
+
+on:
+  schedule:
+    # 10:15 UTC = 07:15 en Chile (horario de verano, UTC-3). Corre después de las sesiones de la noche anterior.
+    - cron: "15 10 * * *"
+  workflow_dispatch:
+    inputs:
+      anno:
+        description: "Año a descargar completo (backfill). Vacío = año actual"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Tests
+        run: PYTHONPATH=src:. python -m pytest -q tests
+
+      - name: Descargar datos nuevos
+        run: |
+          if [ -n "${{ github.event.inputs.anno }}" ]; then
+            PYTHONPATH=src python -m congreso.update --anno "${{ github.event.inputs.anno }}"
+          else
+            PYTHONPATH=src python -m congreso.update
+          fi
+
+      - name: Generar historias
+        run: PYTHONPATH=src python -m congreso.stories --out stories
+
+      - name: Guardar datos en el repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Datos $(date -u +%F)"
+          git push
+
+      - name: Subir historias como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: historias-${{ github.run_id }}
+          path: stories/
+          retention-days: 30
