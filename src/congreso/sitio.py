@@ -62,7 +62,7 @@ class Sitio:
 
     def _vot_periodo(self, desde):
         v = self.vot[(self.vot["fecha"] >= desde) & (self.vot["fecha"] < self.f + pd.Timedelta(days=1))].copy()
-        v["tema"] = v["boletin"].map(A.tema_de)
+        v["tema"] = v["boletin"].map(A.tema_de).where(v["boletin"].notna(), v["tipo"].fillna("Otros"))
         v["proyecto"] = v["boletin"].map(self.nombres).fillna(v["descripcion"].map(A.desc_legible))
         return v.sort_values("fecha")
 
