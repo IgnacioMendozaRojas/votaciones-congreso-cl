@@ -21,24 +21,24 @@
       "id": "P1",
       "pilar": "La votación de la semana",
       "formato": "carrusel 6 láminas",
-      "titular": "Rechazado 66 a 65",
+      "titular": "Aprobado 121 a 11",
       "laminas": [
         {
           "n": 1,
           "rol": "portada",
-          "antetitulo": "VOTACIÓN · CÁMARA · 2 DE DICIEMBRE DE 2026",
-          "titular": "Rechazado 66 a 65",
-          "bajada": "Sin boletín: Boletín nan"
+          "antetitulo": "VOTACIÓN · CÁMARA · 1 DE DICIEMBRE DE 2026",
+          "titular": "Aprobado 121 a 11",
+          "bajada": "Vivienda: Modifica la ley N° 20.898, con el objeto de ampliar el régimen excepcional de regularización de viviendas y…"
         },
         {
           "n": 2,
           "rol": "qué se votó",
-          "texto": "La Cámara votó el proyecto «Boletín nan» (boletín nan)."
+          "texto": "La Cámara votó el proyecto «Modifica la ley N° 20.898, con el objeto de ampliar el régimen excepcional de regularización de viviendas y…» (boletín 18189-14). En simple: tercer paso: la cámara de origen vota los cambios que hizo la otra."
         },
         {
           "n": 3,
           "rol": "el resultado",
-          "texto": "66 a favor, 65 en contra, 1 abstenciones y 23 que no votaron. Resultado: rechazado.",
+          "texto": "121 a favor, 11 en contra, 4 abstenciones y 19 que no votaron. Resultado: aprobado.",
           "grafico": "barra de votación o hemiciclo con los 4 estados en escala neutra (componentes BarraVotacion / Hemiciclo del sistema de diseño)"
         },
         {
@@ -60,30 +60,85 @@
           "texto": "¿Tú cómo habrías votado y por qué? Te leemos en los comentarios."
         }
       ],
-      "caption": "Rechazado 66 a 65: Boletín nan.\n\nVotaron a favor en mayoría: DC, FA, PC, PL, PPD, PR, PS, Humanistas, PDG, Indep.. En contra en mayoría: Evópoli, RN, UDI, PNL, Republicano, PCCH. Divididos: FRVS.\n\n¿Tú cómo habrías votado y por qué?\n\nFuente: camara.cl · 2 de diciembre de 2026\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "caption": "Aprobado 121 a 11: Modifica la ley N° 20.898, con el objeto de ampliar el régimen excepcional de regularización de viviendas y….\n\nVotaron a favor en mayoría: DC, Indep., PC, PL, PPD, PR, PS, Humanistas, PDG, Demócratas, Evópoli, RN, UDI, PNL, Republicano, PCCH. En contra en mayoría: FA. No votaron: FRVS.\n\n¿Tú cómo habrías votado y por qué?\n\nFuente: camara.cl · 1 de diciembre de 2026\n#CongresoChile #civicocl #DatosAbiertos #Chile",
       "cifras": {
-        "a_favor": 66,
-        "en_contra": 65,
-        "abstencion": 1,
-        "ausente_o_no_voto": 23,
-        "resultado": "Rechazado",
+        "a_favor": 121,
+        "en_contra": 11,
+        "abstencion": 4,
+        "ausente_o_no_voto": 19,
+        "resultado": "Aprobado",
         "quorum": "Quórum Simple",
-        "boletin": NaN,
-        "votacion_id": 91817,
-        "fecha": "2026-12-02"
+        "boletin": "18189-14",
+        "votacion_id": 91794,
+        "fecha": "2026-12-01"
       },
       "datos": [
         "P1_votacion_por_partido.csv"
       ],
       "fuente": [
-        "https://www.camara.cl/legislacion/sala_sesiones/votacion_detalle.aspx?prmIdVotacion=91817",
-        "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=nan"
+        "https://www.camara.cl/legislacion/sala_sesiones/votacion_detalle.aspx?prmIdVotacion=91794",
+        "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18189-14"
       ],
       "advertencias": [
         "El nombre del proyecto viene de la API: reescríbelo en lenguaje simple después de leer la ficha.",
         "Mostrar los 4 estados del voto (a favor, en contra, abstención, ausente) para todos los partidos.",
-        "Lámina 'qué sigue': confirmar el próximo paso en la tramitación oficial antes de publicar.",
-        "Partidos divididos: no atribuir una posición única a esos partidos."
+        "Lámina 'qué sigue': confirmar el próximo paso en la tramitación oficial antes de publicar."
+      ]
+    },
+    {
+      "id": "P2a",
+      "pilar": "Ojo al dato",
+      "formato": "post único",
+      "titular": "Rechazado por solo 1 voto: Proyecto de Resolución N° 154 (66–65)",
+      "cifra_protagonista": "1",
+      "contexto": "Proyecto de Resolución · 02-12",
+      "laminas": [
+        {
+          "n": 1,
+          "antetitulo": "OJO AL DATO · 2 DE DICIEMBRE DE 2026",
+          "cifra": "1",
+          "texto": "Rechazado por solo 1 voto: Proyecto de Resolución N° 154 (66–65)",
+          "nota": "Proyecto de Resolución · 02-12"
+        }
+      ],
+      "caption": "Rechazado por solo 1 voto: Proyecto de Resolución N° 154 (66–65).\n\nProyecto de Resolución · 02-12\n\n¿Te sorprende? Cuéntanos por qué.\n\nFuente: camara.cl\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "tipo_hallazgo": "votacion_renida",
+      "datos": [],
+      "fuente": [
+        "camara.cl",
+        "sitio: hallazgos.html"
+      ],
+      "advertencias": [
+        "Hallazgo automático: verifica la cifra en la fuente enlazada antes de publicar.",
+        "Dar contexto: un dato aislado puede sugerir más de lo que muestra."
+      ]
+    },
+    {
+      "id": "P2b",
+      "pilar": "Ojo al dato",
+      "formato": "post único",
+      "titular": "Más votos a favor (75) que en contra (69), y aun así se rechazó: Acusación constitucional",
+      "cifra_protagonista": "75",
+      "contexto": "Quórum simple: 75 a favor no superaron a 69 en contra + 9 abstenciones. En la práctica, la abstención pesó como un voto en contra.",
+      "laminas": [
+        {
+          "n": 1,
+          "antetitulo": "OJO AL DATO · 2 DE DICIEMBRE DE 2026",
+          "cifra": "75",
+          "texto": "Más votos a favor (75) que en contra (69), y aun así se rechazó: Acusación constitucional",
+          "nota": "Quórum simple: 75 a favor no superaron a 69 en contra + 9 abstenciones. En la práctica, la abstención pesó como un voto en contra."
+        }
+      ],
+      "caption": "Más votos a favor (75) que en contra (69), y aun así se rechazó: Acusación constitucional.\n\nQuórum simple: 75 a favor no superaron a 69 en contra + 9 abstenciones. En la práctica, la abstención pesó como un voto en contra.\n\n¿Te sorprende? Cuéntanos por qué.\n\nFuente: camara.cl\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "tipo_hallazgo": "mas_favor_pero_rechazado",
+      "datos": [],
+      "fuente": [
+        "camara.cl",
+        "sitio: hallazgos.html"
+      ],
+      "advertencias": [
+        "Hallazgo automático: verifica la cifra en la fuente enlazada antes de publicar.",
+        "Dar contexto: un dato aislado puede sugerir más de lo que muestra."
       ]
     },
     {
@@ -120,27 +175,74 @@
       ]
     },
     {
-      "id": "P4",
-      "pilar": "Explicado simple",
-      "formato": "carrusel",
-      "titular": "¿Qué es el proyecto de vivienda que se votó esta semana?",
+      "id": "P3",
+      "pilar": "¿Y mi diputado?",
+      "formato": "carrusel o historia",
+      "titular": "Distrito 22: así votan tus diputados",
       "laminas": [
         {
           "n": 1,
-          "antetitulo": "EXPLICADO SIMPLE · BOLETÍN 18189-14",
-          "titular": "Modifica la ley N° 20.898, con el objeto de ampliar el régimen excepcional de regularización de viviendas y…"
+          "antetitulo": "¿Y MI DIPUTADO? · DISTRITO 22",
+          "titular": "Distrito 22",
+          "bajada": "Araucanía. Angol, Collipulli, Curacautín, Ercilla, Galvarino, Lautaro, Lonquimay, Los Sauces, Lumaco, Melipeuco, Perquenco, Purén, Renaico, Traiguén, Victoria, Vilcún"
         },
         {
           "n": 2,
-          "texto": "Lo presentó 8 diputados (moción) de 4 bloques distintos. Tema: Vivienda."
+          "texto": "Son 4 diputados. Su participación en votaciones, asistencia y cuántas veces votaron distinto a su partido.",
+          "datos": "P3_distrito.csv",
+          "grafico": "tabla o barras, mismas métricas y escala para cada uno"
         },
         {
           "n": 3,
-          "texto": "Ingresó hace tiempo: tardó 126 días en llegar a votarse en la Sala."
+          "texto": "¿Cómo votó cada uno en la votación de la semana?",
+          "datos": "P3_distrito.csv (columna voto_en_votacion_de_la_semana)"
         },
         {
           "n": 4,
-          "texto": "Lleva 5 votaciones en la Sala. Estado: en tramitación.",
+          "texto": "¿Es tu distrito? Revisa la ficha completa de tus diputados en el link de la bio."
+        }
+      ],
+      "caption": "Distrito 22 (Araucanía): 4 diputados. Participación, asistencia y cómo votaron esta semana.\n\nCada semana revisamos un distrito distinto, con las mismas métricas para todos.\n\n¿Quieres que revisemos el tuyo?\n\nFuente: camara.cl\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "cifras": {
+        "distrito": 22,
+        "region": "Araucanía",
+        "diputados": 4
+      },
+      "datos": [
+        "P3_distrito.csv"
+      ],
+      "fuente": [
+        "camara.cl (votaciones, asistencia, fichas)"
+      ],
+      "advertencias": [
+        "Mismo formato y escala para todos los diputados del distrito (regla de imparcialidad).",
+        "Si se destaca a un diputado, usar 'foco' (rosa) solo para él; el resto en la escala neutra.",
+        "Sin fotos de parlamentarios: nombre, partido y distrito en texto.",
+        "Una ausencia puede estar justificada (licencia, misión oficial): no presentarla como falta sin ese matiz."
+      ]
+    },
+    {
+      "id": "P4",
+      "pilar": "Explicado simple",
+      "formato": "carrusel",
+      "titular": "¿Qué es el proyecto de transportes que se votó esta semana?",
+      "laminas": [
+        {
+          "n": 1,
+          "antetitulo": "EXPLICADO SIMPLE · BOLETÍN 16397-15",
+          "titular": "Modifica la ley N° 18.290, de Tránsito, para aumentar las sanciones por no usar sistemas de retención…"
+        },
+        {
+          "n": 2,
+          "texto": "Lo presentó 10 diputados (moción) de 2 bloques distintos. Tema: Transportes."
+        },
+        {
+          "n": 3,
+          "texto": "Ingresó hace tiempo: tardó 1023 días en llegar a votarse en la Sala."
+        },
+        {
+          "n": 4,
+          "texto": "Lleva 2 votaciones en la Sala. Estado: en tramitación.",
           "datos": "P4_votaciones_proyecto.csv"
         },
         {
@@ -149,11 +251,11 @@
           "texto": "[COMPLETAR leyendo el proyecto: qué cambia en la vida diaria y a quién afecta]"
         }
       ],
-      "caption": "Modifica la ley N° 20.898, con el objeto de ampliar el régimen excepcional de regularización de viviendas y…: qué es, quién lo presentó y en qué va.\n\n¿Qué otro proyecto quieres que expliquemos?\n\nFuente: camara.cl · senado.cl\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "caption": "Modifica la ley N° 18.290, de Tránsito, para aumentar las sanciones por no usar sistemas de retención…: qué es, quién lo presentó y en qué va.\n\n¿Qué otro proyecto quieres que expliquemos?\n\nFuente: camara.cl · senado.cl\n#CongresoChile #civicocl #DatosAbiertos #Chile",
       "cifras": {
-        "boletin": "18189-14",
-        "votaciones": 5,
-        "dias_a_sala": 126,
+        "boletin": "16397-15",
+        "votaciones": 2,
+        "dias_a_sala": 1023,
         "iniciativa": "Moción",
         "estado": "en tramitación"
       },
@@ -161,7 +263,7 @@
         "P4_votaciones_proyecto.csv"
       ],
       "fuente": [
-        "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18189-14",
+        "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=16397-15",
         "https://www.bcn.cl/leyfacil (si ya es ley)"
       ],
       "advertencias": [
@@ -176,12 +278,20 @@
       "titular": "¿Tú cómo habrías votado?",
       "encuestas": [
         {
-          "pregunta": "¿Tú cómo habrías votado? Sin boletín: Boletín nan",
+          "pregunta": "¿Tú cómo habrías votado? Vivienda: Modifica la ley N° 20.898, con el objeto de ampliar el régimen excepci",
           "opciones": [
             "A favor",
             "En contra"
           ],
-          "respuesta_real": "Rechazado 66–65"
+          "respuesta_real": "Aprobado 121–11"
+        },
+        {
+          "pregunta": "¿Lo sabías?",
+          "opciones": [
+            "Sí",
+            "No"
+          ],
+          "dato": "Rechazado por solo 1 voto: Proyecto de Resolución N° 154 (66–65)"
         }
       ],
       "datos": [],
