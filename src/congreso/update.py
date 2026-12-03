@@ -24,7 +24,7 @@ import logging
 import pandas as pd
 
 from . import camara_web, parse, store
-from .api import CamaraAPI
+from .api import CamaraAPI, SitioBloqueado
 from .senado import SenadoAPI
 
 log = logging.getLogger("congreso.update")
@@ -123,6 +123,10 @@ def _perfiles(api, data, res, forzar=False):
     for did in ids:
         try:
             filas.append(camara_web.perfil(api, int(did)))
+        except SitioBloqueado as e:
+            log.error("Perfiles: %s", e)
+            res["errores"].append(f"perfiles: {e}")
+            break
         except Exception as e:
             log.error("Perfil %s falló: %s", did, e)
     store.upsert("perfiles", filas, data)
@@ -132,7 +136,10 @@ def _perfiles(api, data, res, forzar=False):
 # ----------------------------------------------------------------------- senado
 def _senado(api, data, boletines, res):
     sen = SenadoAPI(api)
-    store.upsert("senadores", sen.senadores(), data)
+    try:
+        store.upsert("senadores", sen.senadores(), data)
+    except Exception as e:  # sin la lista igual se pueden bajar votaciones (los nombres vienen en cada voto)
+        log.error("Senado: lista de senadores falló: %s", e)
     for b in sorted(boletines):
         try:
             store.upsert("senado_tramitacion", [sen.tramitacion(b)], data)
@@ -140,6 +147,10 @@ def _senado(api, data, boletines, res):
             store.upsert("senado_votaciones", cab, data)
             store.upsert("senado_votos", votos, data)
             res["senado_boletines"] += 1
+        except SitioBloqueado as e:
+            log.error("Senado: %s", e)
+            res["errores"].append(f"senado: {e}")
+            return
         except Exception as e:
             log.error("Senado %s falló: %s", b, e)
 
@@ -157,6 +168,10 @@ def _gastos(api, data, meses, res):
             try:
                 store.upsert("gastos", camara_web.gastos_mes(api, int(did), p.year, p.month), data)
                 res["gastos_meses"] += 1
+            except SitioBloqueado as e:
+                log.error("Gastos: %s", e)
+                res["errores"].append(f"gastos: {e}")
+                return
             except Exception as e:
                 log.error("Gastos %s %s-%s falló: %s", did, p.year, p.month, e)
 
