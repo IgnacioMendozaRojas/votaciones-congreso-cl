@@ -16,7 +16,7 @@ partidos:
   - {patron: "renovacion nacional",      corto: "RN",           bloque: "Chile Grande y Unido"}
   - {patron: "union democrata indep",    corto: "UDI",          bloque: "Chile Grande y Unido"}
   - {patron: "evolucion politica|evopoli", corto: "Evópoli",    bloque: "Chile Grande y Unido"}
-  - {patron: "^democratas",              corto: "Demócratas",   bloque: "Chile Grande y Unido"}
+  - {patron: "democratas",               corto: "Demócratas",   bloque: "Chile Grande y Unido"}
   - {patron: "partido de la gente",      corto: "PDG",          bloque: "Partido de la Gente"}
   - {patron: "socialista",               corto: "PS",           bloque: "Unidad por Chile"}
   - {patron: "frente amplio",            corto: "FA",           bloque: "Unidad por Chile"}

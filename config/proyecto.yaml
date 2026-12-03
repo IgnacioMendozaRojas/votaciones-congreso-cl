@@ -18,3 +18,10 @@ orientacion_eje:
 etiquetas_eje:
   negativo: ""
   positivo: ""
+
+# Inicio del periodo legislativo que se analiza. Las votaciones anteriores (legislatura
+# 2022–2026) se conservan en data/ pero no entran en rankings, fichas ni hallazgos.
+periodo_desde: "2026-03-11"
+
+# Grupos que no son partidos: no se les calcula cohesión, acuerdo ni "votos contra su partido".
+no_partidos: ["Indep.", "Independientes", "Sin dato"]

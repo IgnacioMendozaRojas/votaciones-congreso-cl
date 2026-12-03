@@ -1,7 +1,8 @@
 # Tema de un proyecto según el sufijo de su boletín (ej. 18189-14 -> 14 = Vivienda).
 # El sufijo indica la comisión a la que se destinó el proyecto al ingresar.
-# Verificados con boletines reales: 01–15, 17, 18, 21, 24. Agrega los que falten
-# al verlos en los datos (los no mapeados aparecen como "Otro (código NN)").
+# Verificados con boletines reales y fuentes de la Cámara: 01–15, 17, 18, 21, 24, 25, 29, 31, 33.
+# Inferidos por el contenido de los proyectos (confirmar): 19, 22.
+# Sin mapear por contenido mixto: 34, 35, 37 (aparecen como "Otro (código NN)").
 temas:
   "01": Agricultura
   "02": Defensa
@@ -20,8 +21,14 @@ temas:
   "15": Transportes
   "17": Derechos humanos
   "18": Familia
+  "19": Ciencia y tecnología        # inferido
   "21": Pesca
+  "22": Probidad y transparencia    # inferido
   "24": Cultura
+  "25": Seguridad ciudadana
+  "29": Deportes
+  "31": Desarrollo social
+  "33": Recursos hídricos
 
 # Remuneración (dieta) parlamentaria: igual para diputados y senadores.
 # Fuente: senado.cl/transparencia/dietas y camara.cl/transparencia/doc/dieta_actualizada.pdf

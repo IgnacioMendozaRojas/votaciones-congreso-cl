@@ -35,6 +35,7 @@ class Sitio:
     def __init__(self, data: Path, out: Path, fecha=None, marca=None):
         self.data, self.out, self.marca = data, out, marca
         self.df = A.cargar(data)
+        self.df = self.df[self.df["fecha"] >= A.periodo_desde()]  # solo el periodo legislativo actual
         self.f = pd.Timestamp(fecha).normalize() if fecha else A.ultimo_dia_con_votaciones(self.df)
         self.dstr = str(self.f.date())
         self.rec = self.df[self.df["fecha"] >= self.f - pd.Timedelta(days=VENTANA)]
@@ -62,7 +63,7 @@ class Sitio:
     def _vot_periodo(self, desde):
         v = self.vot[(self.vot["fecha"] >= desde) & (self.vot["fecha"] < self.f + pd.Timedelta(days=1))].copy()
         v["tema"] = v["boletin"].map(A.tema_de)
-        v["proyecto"] = v["boletin"].map(self.nombres).fillna(v["descripcion"])
+        v["proyecto"] = v["boletin"].map(self.nombres).fillna(v["descripcion"].map(A.desc_legible))
         return v.sort_values("fecha")
 
     def _kpis_periodo(self, v, desde):

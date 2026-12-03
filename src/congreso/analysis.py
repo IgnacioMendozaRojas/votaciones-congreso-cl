@@ -74,6 +74,40 @@ def normalizar_pacto(pacto: str | None) -> str | None:
     return pacto.strip()
 
 
+PARTICULAS = {"de", "del", "la", "las", "los", "y", "van", "von", "da", "di"}
+
+
+def nombre_propio(s) -> str:
+    """'RENÉ MANUEL GARCÍA GARCÍA' -> 'René Manuel García García' (solo si viene todo en mayúsculas)."""
+    if not isinstance(s, str) or not s.isupper():
+        return s
+    return " ".join(w.lower() if w.lower() in PARTICULAS and i else w.capitalize() for i, w in enumerate(s.split()))
+
+
+def desc_legible(desc) -> str:
+    """'2-Acusacion Constitucional' -> 'Acusación constitucional'; '1-Otros' -> 'Votación de trámite'."""
+    if not isinstance(desc, str):
+        return ""
+    d = re.sub(r"^\d+-", "", desc).strip()
+    d = {"Otros": "Votación de trámite", "Acusacion Constitucional": "Acusación constitucional",
+         "Creacion Comision Investigadora": "Creación de comisión investigadora",
+         "Informe Comision Investigadora": "Informe de comisión investigadora",
+         "Cambio de Trámite": "Cambio de trámite"}.get(d, d)
+    return d
+
+
+def desc_legible_serie(s: pd.Series) -> pd.Series:
+    return s.map(desc_legible)
+
+
+def no_partidos() -> set:
+    return set(config().get("no_partidos") or ["Sin dato"]) | {"Sin dato", "Sin bloque"}
+
+
+def periodo_desde() -> pd.Timestamp:
+    return pd.Timestamp(config().get("periodo_desde") or "1900-01-01")
+
+
 def tema_de(boletin: str | None) -> str:
     if not isinstance(boletin, str) or "-" not in boletin:
         return "Sin boletín"
@@ -129,6 +163,8 @@ def parlamentarios(data: Path = store.DATA, fecha: pd.Timestamp | None = None) -
     d["rango_edad"] = d["edad"].map(rango_edad)
     d["sexo"] = d.get("sexo")
     d["camara"] = "Diputados"
+    d["nombre"] = d["nombre"].map(nombre_propio)
+    d["nombre_corto"] = d["nombre_corto"].map(nombre_propio)
     d["parlamentario"] = d["nombre_corto"]
     return d
 
@@ -197,10 +233,11 @@ def posicion_grupo(df: pd.DataFrame, grupo: str = "partido") -> pd.DataFrame:
         if c not in t:
             t[c] = 0
     t["rice"] = (t["Si"] - t["No"]).abs() / (t["Si"] + t["No"]).replace(0, np.nan)
-    t["posicion"] = np.select([t["Si"] > t[["No", "Abstencion"]].max(axis=1),
+    t["posicion"] = np.select([t[["Si", "No", "Abstencion"]].sum(axis=1) == 0,
+                               t["Si"] > t[["No", "Abstencion"]].max(axis=1),
                                t["No"] > t[["Si", "Abstencion"]].max(axis=1),
                                t["Abstencion"] > t[["Si", "No"]].max(axis=1)],
-                              ["Si", "No", "Abstencion"], default="Dividido")
+                              ["No votó", "Si", "No", "Abstencion"], default="Dividido")
     return t
 
 
@@ -211,7 +248,7 @@ def cohesion(df: pd.DataFrame, grupo: str = "partido", min_miembros: int = 3) ->
     pp = posicion_grupo(df[df["votacion_id"].isin(_ids_disputadas(df))], grupo)
     tam = df.groupby(grupo)["diputado_id"].nunique()
     out = pp.groupby(grupo)["rice"].mean().rename("cohesion").to_frame().join(tam.rename("miembros"))
-    out = out[(out["miembros"] >= min_miembros) & (~out.index.isin(["Sin dato", "Sin bloque"]))]
+    out = out[(out["miembros"] >= min_miembros) & (~out.index.isin(no_partidos()))]
     return out.sort_values("cohesion", ascending=False)
 
 
@@ -219,7 +256,7 @@ def acuerdo(df: pd.DataFrame, grupo: str = "partido", min_miembros: int = 3) -> 
     """% de votaciones disputadas en que la mayoría de A y la de B votaron igual."""
     pp = posicion_grupo(df[df["votacion_id"].isin(_ids_disputadas(df))], grupo)
     tam = df.groupby(grupo)["diputado_id"].nunique()
-    gs = [g for g in tam[tam >= min_miembros].index if g not in ("Sin dato", "Sin bloque")]
+    gs = [g for g in tam[tam >= min_miembros].index if g not in no_partidos()]
     w = pp[pp[grupo].isin(gs)].pivot(index="votacion_id", columns=grupo, values="posicion")
     m = pd.DataFrame(index=gs, columns=gs, dtype=float)
     for a in gs:
@@ -228,7 +265,7 @@ def acuerdo(df: pd.DataFrame, grupo: str = "partido", min_miembros: int = 3) -> 
                 m.loc[a, b] = 1.0
                 continue
             ok = w[[a, b]].dropna()
-            ok = ok[(ok[a] != "Dividido") & (ok[b] != "Dividido")]
+            ok = ok[~ok[a].isin(["Dividido", "No votó"]) & ~ok[b].isin(["Dividido", "No votó"])]
             m.loc[a, b] = (ok[a] == ok[b]).mean() if len(ok) else np.nan
     return m
 
@@ -238,10 +275,13 @@ acuerdo_partidos = acuerdo  # compatibilidad
 
 def disciplina(df: pd.DataFrame, grupo: str = "partido") -> pd.DataFrame:
     """Qué tan seguido cada parlamentario vota distinto a la mayoría de su grupo (disputadas)."""
-    d = df[df["votacion_id"].isin(_ids_disputadas(df)) & df["opcion"].isin(["Si", "No", "Abstencion"])]
+    d = df[df["votacion_id"].isin(_ids_disputadas(df)) & df["opcion"].isin(["Si", "No", "Abstencion"])
+           & ~df[grupo].isin(no_partidos())]
+    if d.empty:
+        return pd.DataFrame(columns=["diputado_id", "nombre_corto", grupo, "tasa", "veces", "votaciones"])
     pp = posicion_grupo(d, grupo)[["votacion_id", grupo, "posicion"]]
     d = d.merge(pp, on=["votacion_id", grupo])
-    d = d[d["posicion"] != "Dividido"]
+    d = d[~d["posicion"].isin(["Dividido", "No votó"])]
     d["contra_grupo"] = d["opcion"] != d["posicion"]
     return (d.groupby(["diputado_id", "nombre_corto", grupo])["contra_grupo"]
             .agg(["mean", "sum", "count"]).rename(columns={"mean": "tasa", "sum": "veces", "count": "votaciones"})

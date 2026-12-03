@@ -72,9 +72,10 @@ def _ausentes(s, votacion_id) -> int:
 
 # ---------------------------------------------------------------------- piezas
 def pieza_votacion_semana(s, desde, dirp):
-    v = s.vot[(s.vot["fecha"] >= desde) & (s.vot["fecha"] < s.f + pd.Timedelta(days=1)) & s.vot["disputada"]]
+    base = s.vot[(s.vot["fecha"] >= desde) & (s.vot["fecha"] < s.f + pd.Timedelta(days=1)) & s.vot["boletin"].notna()]
+    v = base[base["disputada"]]
     if v.empty:
-        v = s.vot[(s.vot["fecha"] >= desde) & (s.vot["fecha"] < s.f + pd.Timedelta(days=1))]
+        v = base
     if v.empty:
         return None
     rel = s.proy.set_index("boletin")["relevancia"] if not s.proy.empty else pd.Series(dtype=float)
@@ -94,6 +95,7 @@ def pieza_votacion_semana(s, desde, dirp):
     favor = tabla.loc[tabla["posicion"] == "Si", "partido"].tolist()
     contra = tabla.loc[tabla["posicion"] == "No", "partido"].tolist()
     divididos = tabla.loc[tabla["posicion"] == "Dividido", "partido"].tolist()
+    no_votaron = tabla.loc[tabla["posicion"] == "No votó", "partido"].tolist()
     quorum = str(r.get("quorum") or "")
     especial = quorum and "simple" not in quorum.lower()
     simple = traducir(tram) or traducir(r.get("descripcion"))
@@ -116,6 +118,7 @@ def pieza_votacion_semana(s, desde, dirp):
     caption = (f"{res} {int(r['total_si'])} a {int(r['total_no'])}: {nom}.\n\n"
                f"Votaron a favor en mayoría: {', '.join(favor) or '—'}. En contra en mayoría: {', '.join(contra) or '—'}."
                + (f" Divididos: {', '.join(divididos)}." if divididos else "")
+               + (f" No votaron: {', '.join(no_votaron)}." if no_votaron else "")
                + f"\n\n¿Tú cómo habrías votado y por qué?\n\nFuente: camara.cl · {W.fecha_es(r['fecha'])}\n{HASHTAGS}")
     return {
         "id": "P1", "pilar": "La votación de la semana", "formato": "carrusel 6 láminas",
@@ -136,7 +139,7 @@ def pieza_votacion_semana(s, desde, dirp):
 
 def pieza_ojo_al_dato(s, claves_sem, excluir_bol, dirp, idx):
     """Un hallazgo de la semana convertido en 'Ojo al dato' (cifra protagonista + contexto)."""
-    candidatos = [h for h in claves_sem if excluir_bol not in (h.enlace or "")]
+    candidatos = [h for h in claves_sem if str(excluir_bol) not in str(h.enlace or "")]
     if len(candidatos) < idx:
         return None
     h = candidatos[idx - 1]

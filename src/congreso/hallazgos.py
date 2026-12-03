@@ -35,7 +35,8 @@ def _bol_link(b):
 
 
 def _nombre_proy(ctx, b, desc=None, n=70):
-    nom = ctx["nombres"].get(b) or desc or b or "una votación"
+    nom = ctx["nombres"].get(b) if isinstance(b, str) else None
+    nom = nom or A.desc_legible(desc) or b or "una votación"
     nom = str(nom)
     return nom if len(nom) <= n else nom[: n - 1].rsplit(" ", 1)[0] + "…"
 
@@ -43,7 +44,8 @@ def _nombre_proy(ctx, b, desc=None, n=70):
 # ---------------------------------------------------------------------- detectores
 def det_renidas(ctx):
     v = ctx["vot"]
-    v = v[v["disputada"] & (v["total_si"] + v["total_no"] >= 60)]
+    v = v[v["disputada"] & (v["total_si"] + v["total_no"] >= 60)
+          & ~A.desc_legible_serie(v["descripcion"]).isin(["Votación de trámite", "Cambio de trámite"])]
     out = []
     for _, r in v.nsmallest(3, "margen").iterrows():
         if r["margen"] > 8:
@@ -57,20 +59,33 @@ def det_renidas(ctx):
                    f"{nom} ({int(r['total_si'])}–{int(r['total_no'])})")
         out.append(Hallazgo(
             "votacion_renida", tit,
-            f"{A.tema_de(b)} · {r['fecha']:%d-%m}", 0.55 + 0.4 * (1 - r["margen"] / 8),
+            f"{A.tema_de(b) if isinstance(b, str) else r.get('tipo') or ''} · {r['fecha']:%d-%m}", 0.55 + 0.4 * (1 - r["margen"] / 8),
             _bol_link(b), f"renida-{r['votacion_id']}"))
     return out
 
 
 def det_quorum(ctx):
-    """Más Sí que No, pero rechazado: no alcanzó un quórum especial."""
+    """Más votos a favor que en contra, pero rechazado. Dos causas distintas en los datos:
+    - quórum simple: los votos a favor no superaron a en contra + abstenciones (así se comporta el
+      99,8% de las votaciones de quórum simple de 2026: la abstención pesa como un voto en contra);
+    - quórum especial (calificado, reforma constitucional, etc.): no alcanzó el mínimo exigido."""
     v = ctx["vot"]
-    v = v[(v["total_si"] > v["total_no"]) & v["resultado"].fillna("").str.startswith("Rechaz")]
-    return [Hallazgo("quorum_no_alcanzado",
-                     f"Tuvo más votos a favor ({int(r['total_si'])}) que en contra ({int(r['total_no'])}) y aun así se rechazó: "
-                     f"{_nombre_proy(ctx, r['boletin'], r['descripcion'])}",
-                     f"No alcanzó el quórum requerido ({r['quorum']})", 0.85, _bol_link(r["boletin"]),
-                     f"quorum-{r['votacion_id']}") for _, r in v.head(2).iterrows()]
+    v = v[(v["total_si"] > v["total_no"]) & v["resultado"].fillna("").str.startswith("Rechaz")
+          & ~A.desc_legible_serie(v["descripcion"]).isin(["Votación de trámite", "Cambio de trámite"])]
+    out = []
+    for _, r in v.head(2).iterrows():
+        nom = _nombre_proy(ctx, r["boletin"], r["descripcion"])
+        q = str(r.get("quorum") or "")
+        if "simple" in q.lower():
+            det = (f"Quórum simple: {int(r['total_si'])} a favor no superaron a {int(r['total_no'])} en contra "
+                   f"+ {int(r['total_abstencion'])} {'abstención' if int(r['total_abstencion']) == 1 else 'abstenciones'}. "
+                   "En la práctica, la abstención pesó como un voto en contra.")
+        else:
+            det = f"Necesitaba un quórum especial ({q}) y no lo alcanzó."
+        out.append(Hallazgo("mas_favor_pero_rechazado",
+                            f"Más votos a favor ({int(r['total_si'])}) que en contra ({int(r['total_no'])}), y aun así se rechazó: {nom}",
+                            det, 0.85, _bol_link(r["boletin"]), f"quorum-{r['votacion_id']}"))
+    return out
 
 
 def det_bloque_dividido(ctx):
@@ -79,8 +94,9 @@ def det_bloque_dividido(ctx):
     if d.empty:
         return []
     pp = A.posicion_grupo(d, "bloque")
-    pp = pp[(pp["Si"] + pp["No"] >= 8) & ~pp["bloque"].isin(["Sin bloque"])]
+    pp = pp[(pp["Si"] + pp["No"] >= 8) & ~pp["bloque"].isin(A.no_partidos())]
     pp = pp.merge(ctx["vot"][["votacion_id", "boletin", "descripcion"]], on="votacion_id")
+    pp = pp[~A.desc_legible_serie(pp["descripcion"]).isin(["Votación de trámite", "Cambio de trámite"])]
     out = []
     for _, r in pp.nsmallest(2, "rice").iterrows():
         if r["rice"] > 0.5:
@@ -214,6 +230,7 @@ DETECTORES = [det_quorum, det_renidas, det_bloque_dividido, det_alianzas, det_pr
 # ---------------------------------------------------------------------- orquestación
 def contexto(data: Path, df_total: pd.DataFrame, desde, hasta, etq_clave: str) -> dict:
     desde, hasta = pd.Timestamp(desde).normalize(), pd.Timestamp(hasta).normalize()
+    df_total = df_total[df_total["fecha"] >= A.periodo_desde()]
     m = (df_total["fecha"] >= desde) & (df_total["fecha"] < hasta + pd.Timedelta(days=1))
     df = df_total[m]
     base = df_total[(df_total["fecha"] < desde) & (df_total["fecha"] >= desde - pd.Timedelta(days=90))]
@@ -232,10 +249,15 @@ def detectar(ctx, n: int = 5, max_por_tipo: int = 2) -> list[Hallazgo]:
         except Exception as e:  # un detector roto no bota el reporte
             print(f"[aviso] detector {det.__name__} falló: {e}")
     todos.sort(key=lambda h: h.puntaje, reverse=True)
-    elegidos, cuenta = [], {}
+    elegidos, cuenta, vistos = [], {}, set()
     for h in todos:
         if cuenta.get(h.tipo, 0) >= max_por_tipo:
             continue
+        ref = h.clave.split("-")[1] if h.tipo in ("votacion_renida", "mas_favor_pero_rechazado", "bloque_dividido", "mensaje_rechazado") else None
+        if ref and ref in vistos:  # una misma votación aparece una sola vez
+            continue
+        if ref:
+            vistos.add(ref)
         cuenta[h.tipo] = cuenta.get(h.tipo, 0) + 1
         h.fecha = str(ctx["hasta"].date())
         elegidos.append(h)
