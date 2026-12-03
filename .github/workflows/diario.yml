@@ -2,7 +2,12 @@ name: Actualización diaria y sitio
 
 on:
   schedule:
-    - cron: "15 10 * * *"   # 07:15 Chile (UTC-3): datos + análisis + sitio
+    # Minutos "raros" a propósito: GitHub retrasa o descarta los cron en minutos redondos
+    # (:00, :15, :30) por congestión. Dos horarios: el segundo es respaldo (el proceso es
+    # idempotente: si el primero ya corrió, el segundo solo confirma que no hay nada nuevo).
+    # Hora de Chile en verano (UTC-3); en invierno (UTC-4) corre una hora antes.
+    - cron: "47 11 * * *"   # 08:47 Chile
+    - cron: "23 15 * * *"   # 12:23 Chile (respaldo)
   workflow_dispatch:
     inputs:
       anno:
