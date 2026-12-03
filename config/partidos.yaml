@@ -46,3 +46,18 @@ bloques_corto:
   "Chile Grande y Unido": "Chile Grande y U."
   "Cambio por Chile": "Cambio x Chile"
   "Sin bloque": "Sin bloque"
+
+# Respaldo para independientes sin pacto declarado: bloque según la bancada (comité)
+# en la que se inscribieron. Orden de prioridad en analysis.parlamentarios():
+#   1) pacto electoral 2025 de la ficha  2) partido  3) esta tabla.
+# Bancadas mixtas o "Por definir" quedan fuera a propósito (no se infiere).
+bancada_bloque:
+  "Comité Partido Republicano": "Cambio por Chile"
+  "Comité Partido Nacional Libertarios": "Cambio por Chile"
+  "Unión Demócrata Independiente": "Chile Grande y Unido"
+  "Renovación Nacional, Evopoli e Independientes": "Chile Grande y Unido"
+  "Comité Partido de la Gente": "Partido de la Gente"
+  "Frente Amplio": "Unidad por Chile"
+  "Comité Comunista e Independientes": "Unidad por Chile"
+  "Socialista, Liberal, Radical e Independientes": "Unidad por Chile"
+  "Partido Por la Democracia e Independientes": "Unidad por Chile"

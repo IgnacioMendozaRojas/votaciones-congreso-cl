@@ -9,7 +9,7 @@ Uso:
 Fuentes:
     votaciones  votaciones de Sala + voto a voto + proyectos + autores (API, estable)
     asistencia  sesiones de Sala y asistencia por diputado (API, estable)
-    perfiles    distrito, región, bancada y pacto (sitio web, semanal)
+    perfiles    distrito, región, bancada y pacto (fijo en data/perfiles.csv; solo nuevos)
     senado      votaciones y estado de tramitación en el Senado (EXPERIMENTAL)
     gastos      gastos operacionales mensuales (sitio web, EXPERIMENTAL)
 
@@ -117,8 +117,9 @@ def _perfiles(api, data, res, forzar=False):
     dips = store.read("diputados", data)
     perf = store.read("perfiles", data)
     hechos = set(perf["diputado_id"]) if not perf.empty else set()
-    lunes = dt.date.today().weekday() == 0
-    ids = dips["diputado_id"] if (forzar or lunes) else dips.loc[~dips["diputado_id"].isin(hechos), "diputado_id"]
+    # data/perfiles.csv se cargó una vez a mano (camara.cl bloquea a GitHub) y queda fijo:
+    # solo se buscan diputados nuevos (reemplazos), nunca se re-descargan los existentes.
+    ids = dips["diputado_id"] if forzar else dips.loc[~dips["diputado_id"].isin(hechos), "diputado_id"]
     filas = []
     for did in ids:
         try:

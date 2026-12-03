@@ -9,9 +9,9 @@ on:
         description: "Año a descargar completo (backfill). Vacío = año actual"
         required: false
       fuentes:
-        description: "votaciones,asistencia,perfiles,senado,gastos  (o 'todas')"
+        description: "votaciones,asistencia,senado,gastos  (o 'todas')"
         required: false
-        default: "votaciones,asistencia,perfiles,senado"
+        default: "votaciones,asistencia,senado"
       paquete:
         description: "Generar el paquete de contenido semanal ahora (si no, solo los lunes)"
         type: boolean
@@ -46,7 +46,7 @@ jobs:
       - name: Descargar datos
         env:
           ANNO: ${{ github.event.inputs.anno }}
-          FUENTES: ${{ github.event.inputs.fuentes || 'votaciones,asistencia,perfiles,senado' }}
+          FUENTES: ${{ github.event.inputs.fuentes || 'votaciones,asistencia,senado' }}
         run: |
           ARGS="--fuentes $FUENTES"
           if [ -n "$ANNO" ]; then ARGS="$ARGS --anno $ANNO"; fi

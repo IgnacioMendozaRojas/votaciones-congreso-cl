@@ -1,9 +1,13 @@
 tipo,titulo,detalle,puntaje,enlace,clave,fecha
-alianza_inusual,PDG y Unidad x Chile votaron juntos más de lo habitual: 83% de coincidencia (normalmente 52%),Votaciones disputadas del periodo vs. los 90 días previos,0.8163948138854036,,alianza-Partido de la Gente-Unidad por Chile-dia,2026-12-02
-alianza_inusual,Chile Grande y U. y PDG votaron separados más de lo habitual: 17% de coincidencia (normalmente 47%),Votaciones disputadas del periodo vs. los 90 días previos,0.808144416456759,,alianza-Chile Grande y Unido-Partido de la Gente-dia,2026-12-02
 votacion_renida,Aprobado por solo 3 votos: 5-Cambio de Trámite (37–34),Sin boletín · 02-12,0.8,,renida-91811,2026-12-02
-votacion_renida,Rechazado por solo 1 voto: Proyecto de Resolución N° 154 (66–65),Sin boletín · 02-12,0.9000000000000001,,renida-91817,2026-12-02
 voto_contra_partido,CRISTIAN MENCHACA (Indep.) votó distinto a su partido 8 veces,100% de sus votos en votaciones disputadas del periodo,0.8500000000000001,diputado/1225.html,rebelde-1225-semana,2026-12-02
 voto_contra_partido,RODRIGO RAMÍREZ (Indep.) votó distinto a su partido 8 veces,100% de sus votos en votaciones disputadas del periodo,0.8500000000000001,diputado/1242.html,rebelde-1242-semana,2026-12-02
-quorum_no_alcanzado,Tuvo más votos a favor (75) que en contra (69) y aun así se rechazó: 2-Acusacion Constitucional,No alcanzó el quórum requerido (Quórum Simple),0.85,,quorum-91765,2026-12-02
 quorum_no_alcanzado,Tuvo más votos a favor (66) que en contra (65) y aun así se rechazó: Proyecto de Resolución N° 154,No alcanzó el quórum requerido (Quórum Simple),0.85,,quorum-91817,2026-12-02
+alianza_inusual,Chile Grande y U. y PDG votaron separados más de lo habitual: 17% de coincidencia (normalmente 49%),Votaciones disputadas del periodo vs. los 90 días previos,0.8189042241739858,,alianza-Chile Grande y Unido-Partido de la Gente-dia,2026-12-02
+alianza_inusual,PDG y Unidad x Chile votaron juntos más de lo habitual: 83% de coincidencia (normalmente 52%),Votaciones disputadas del periodo vs. los 90 días previos,0.8170426065162908,,alianza-Partido de la Gente-Unidad por Chile-dia,2026-12-02
+voto_contra_partido,Cristian Contreras (PDG) votó distinto a su partido 3 veces,50% de sus votos en votaciones disputadas del periodo,0.6000000000000001,diputado/1200.html,rebelde-1200-dia,2026-12-02
+votacion_renida,Rechazado por solo 1 voto: Proyecto de Resolución N° 154 (66–65),Proyecto de Resolución · 02-12,0.9000000000000001,,renida-91817,2026-12-02
+mas_favor_pero_rechazado,"Más votos a favor (75) que en contra (69), y aun así se rechazó: Acusación constitucional","Quórum simple: 75 a favor no superaron a 69 en contra + 9 abstenciones. En la práctica, la abstención pesó como un voto en contra.",0.85,,quorum-91765,2026-12-02
+alianza_inusual,Chile Grande y U. y PDG votaron separados más de lo habitual: 22% de coincidencia (normalmente 48%),Votaciones disputadas del periodo vs. los 90 días previos,0.7618464052287581,,alianza-Chile Grande y Unido-Partido de la Gente-semana,2026-12-02
+alianza_inusual,PDG y Unidad x Chile votaron juntos más de lo habitual: 75% de coincidencia (normalmente 52%),Votaciones disputadas del periodo vs. los 90 días previos,0.7328850855745721,,alianza-Partido de la Gente-Unidad por Chile-semana,2026-12-02
+bloque_dividido,PDG se dividió: 9 votaron a favor y 4 en contra en Proyecto de Resolución N° 155,Cohesión del bloque en esa votación: 0.38,0.6807692307692307,,div-91818-Partido de la Gente,2026-12-02

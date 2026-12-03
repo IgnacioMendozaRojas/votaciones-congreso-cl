@@ -65,7 +65,7 @@ def bloque_corto(b: str) -> str:
 
 def normalizar_pacto(pacto: str | None) -> str | None:
     """Texto libre de la biografía ('Cambio Por Chile') -> nombre canónico del bloque."""
-    if not pacto:
+    if not isinstance(pacto, str) or not pacto.strip():
         return None
     p = _plano(pacto)
     for b in bloques_orden():
@@ -152,11 +152,16 @@ def parlamentarios(data: Path = store.DATA, fecha: pd.Timestamp | None = None) -
                           if c in perf.columns]], on="diputado_id", how="left")
         pacto = d["pacto"].map(normalizar_pacto)
         d["bloque"] = pacto.where(pacto.notna(), d["bloque"])
+        if "bancada" in d:  # independientes sin pacto: bloque de su bancada (si no es mixta)
+            por_bancada = d["bancada"].map(_yaml("partidos.yaml").get("bancada_bloque") or {})
+            d["bloque"] = d["bloque"].where(d["bloque"].notna(), por_bancada)
     else:
         d["distrito"], d["region"] = np.nan, None
     reg_dist = d["distrito"].map(lambda x: (ter.get("distrito_region") or {}).get(int(x)) if pd.notna(x) else None)
     d["region"] = reg_dist.where(reg_dist.notna(), d.get("region"))
     d["zona"] = d["region"].map(ter.get("region_zona") or {})
+    com = ter.get("distrito_comunas") or {}
+    d["comunas"] = d["distrito"].map(lambda x: ", ".join(com.get(int(x), [])) if pd.notna(x) else None)
     d["bloque"] = d["bloque"].fillna("Sin bloque")
     nac = pd.to_datetime(d.get("fecha_nacimiento"), errors="coerce")
     d["edad"] = ((fecha - nac).dt.days / 365.25).round(1)
