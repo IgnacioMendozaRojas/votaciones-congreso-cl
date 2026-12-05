@@ -1,0 +1,81 @@
+# Pactos electorales de cada elección de diputados y partidos del oficialismo de cada periodo.
+# Uso: bloque de un diputado en periodos anteriores = pacto con el que su partido fue a esa
+# elección (brief del análisis histórico: no se infiere, cada fila con su fuente).
+#
+# - partidos: patrones (regex, sin tildes ni mayúsculas) contra el nombre del partido de la
+#   militancia en la API de la Cámara.
+# - estado: "verificado" = la fuente citada lo dice; "por verificar" = falta una fuente que liste
+#   esos partidos; no se publica ninguna cifra que dependa de una fila "por verificar".
+# - Los independientes quedan sin pacto en periodos anteriores (la API no dice por qué lista fueron).
+# - Escaños del oficialismo: se calculan desde los datos (diputados en ejercicio al inicio del
+#   periodo según su militancia), no se copian de otra fuente.
+
+fuentes:
+  wiki2001: https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2001
+  wiki2005: https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2005
+  wiki2009en: https://en.wikipedia.org/wiki/2009_Chilean_parliamentary_election
+  wiki2013: https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2013
+  wiki2017: https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2017
+  wiki2021: https://es.wikipedia.org/wiki/Elecciones_parlamentarias_de_Chile_de_2021
+  camara2026: fichas de diputados en camara.cl (pacto 2025), ya cargadas en data/perfiles.csv
+  emol_gabinete_2026: https://www.emol.com/noticias/Nacional/2026/01/20/1189047/kast-presenta-su-gabinete.html
+  exante_pnl_2026: https://www.ex-ante.cl/el-gabinete-kast-el-todo-y-las-partes-por-jorge-ramirez/
+
+periodos:
+  "2002–2006":
+    eleccion: 2001
+    oficialismo: [Concertación]
+    pactos:
+      Alianza por Chile: {partidos: [renovacion nacional, union democrata independiente], fuente: wiki2001, estado: verificado}
+      Concertación: {partidos: [democrata cristiano, por la democracia, socialista, radical], fuente: wiki2001, estado: verificado}
+    nota: El gobierno (Lagos) empezó en 2000; el periodo legislativo queda partido entre dos años de gobierno.
+  "2006–2010":
+    eleccion: 2005
+    oficialismo: [Concertación]
+    pactos:
+      Alianza: {partidos: [renovacion nacional, union democrata independiente], fuente: wiki2005, estado: verificado}
+      Concertación: {partidos: [democrata cristiano, por la democracia, socialista, radical], fuente: wiki2005, estado: verificado}
+      Juntos Podemos Más: {partidos: [comunista, humanista], fuente: wiki2005, estado: verificado}
+      Fuerza Regional Independiente: {partidos: [accion regionalista, alianza nacional de los independientes], fuente: wiki2005, estado: verificado}
+  "2010–2014":
+    eleccion: 2009
+    oficialismo: [Coalición por el Cambio]
+    pactos:
+      Coalición por el Cambio: {partidos: [renovacion nacional, union democrata independiente, chileprimero, chile primero], fuente: wiki2009en, estado: verificado}
+      Concertación: {partidos: [democrata cristiano, por la democracia, socialista, radical], fuente: wiki2009en, estado: verificado}
+      Juntos Podemos: {partidos: [comunista], fuente: wiki2009en, estado: por verificar}
+  "2014–2018":
+    eleccion: 2013
+    oficialismo: [Nueva Mayoría]
+    pactos:
+      Nueva Mayoría: {partidos: [democrata cristiano, radical, socialista, por la democracia, comunista, amplio de izquierda socialista, izquierda ciudadana], fuente: wiki2013, estado: verificado}
+      Alianza: {partidos: [union democrata independiente, renovacion nacional, evolucion politica], fuente: wiki2013, estado: verificado}
+      Si tú quieres, Chile cambia: {partidos: [liberal, progresista], fuente: wiki2013, estado: verificado}
+  "2018–2022":
+    eleccion: 2017
+    oficialismo: [Chile Vamos]
+    pactos:
+      Chile Vamos: {partidos: [union democrata independiente, renovacion nacional, evolucion politica, regionalista independiente], fuente: wiki2017, estado: verificado}
+      La Fuerza de la Mayoría: {partidos: [socialista, por la democracia, radical, comunista], fuente: wiki2017, estado: verificado}
+      Convergencia Democrática: {partidos: [democrata cristiano, izquierda ciudadana, mas region], fuente: wiki2017, estado: verificado}
+      Frente Amplio: {partidos: [revolucion democratica, liberal, humanista, ecologista verde, igualdad, poder], fuente: wiki2017, estado: verificado}
+      Coalición Regionalista Verde: {partidos: [democracia regional patagonica, regionalista verde social], fuente: wiki2017, estado: verificado}
+  "2022–2026":
+    eleccion: 2021
+    oficialismo: [Apruebo Dignidad, Nuevo Pacto Social]
+    nota_oficialismo: El gobierno de Boric sumó al Socialismo Democrático (parte de Nuevo Pacto Social) en 2022; la DC no fue parte del gobierno. Por verificar con fuente.
+    pactos:
+      Nuevo Pacto Social: {partidos: [ciudadanos, liberal, socialista, democrata cristiano, por la democracia, radical], fuente: wiki2021, estado: verificado}
+      Frente Social Cristiano: {partidos: [conservador cristiano, republicano], fuente: wiki2021, estado: verificado}
+      Dignidad Ahora: {partidos: [humanista, igualdad], fuente: wiki2021, estado: verificado}
+      Chile Podemos Más: {partidos: [union democrata independiente, renovacion nacional, evolucion politica, regionalista independiente], fuente: wiki2021, estado: por verificar}
+      Apruebo Dignidad: {partidos: [comunista, frente amplio, revolucion democratica, convergencia social, comunes, regionalista verde social], fuente: wiki2021, estado: por verificar}
+      Partido de la Gente: {partidos: [de la gente], fuente: wiki2021, estado: verificado}
+  "2026–2030":
+    eleccion: 2025
+    oficialismo: [Republicano, UDI, RN, Evópoli]
+    nota_oficialismo: >-
+      Kast gobierna sin coalición formal ("modelo de colaboración"). Tienen ministros Republicanos,
+      UDI y RN; Evópoli es parte de Chile Vamos. Nacional Libertarios no se integró formalmente al
+      oficialismo (colabora caso a caso). Fuentes: emol_gabinete_2026, exante_pnl_2026.
+    pactos_desde: camara2026  # el pacto de cada diputado viene de su ficha (data/perfiles.csv)
