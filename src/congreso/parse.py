@@ -56,8 +56,25 @@ def boletin_de(descripcion: str | None) -> str | None:
     return m.group(1) if m else None
 
 
+# La API rotula "Quórum Simple" votaciones que la Constitución (art. 52 1 c) exige con 2/5 de
+# los diputados en ejercicio. Verificado con los resultados de 2026: la creación y el informe de
+# comisiones investigadoras se aprueban si los Sí alcanzan 2/5 de los en ejercicio, aunque haya
+# más No (p. ej. 61 Sí / 40 No aprobada; 60 Sí / 41 No rechazada).
+_RE_INVESTIGADORA = re.compile(r"(creaci[oó]n|informe)\s+comisi[oó]n\s+investigadora", re.I)
+QUORUM_INVESTIGADORA = "2/5 de los en ejercicio"
+
+
+def quorum_corregido(descripcion, quorum):
+    """Quórum efectivo de la votación (corrige rótulos conocidos de la API)."""
+    if isinstance(descripcion, str) and _RE_INVESTIGADORA.search(descripcion) \
+            and (not quorum or "simple" in str(quorum).lower()):
+        return QUORUM_INVESTIGADORA
+    return quorum
+
+
 def _votacion_base(v: ET.Element) -> dict:
     desc = _t(v, "Descripcion")
+    q_api = _t(v, "Quorum")
     return {
         "votacion_id": _int(_t(v, "Id")),
         "fecha": _t(v, "Fecha"),
@@ -67,7 +84,8 @@ def _votacion_base(v: ET.Element) -> dict:
         "total_no": _int(_t(v, "TotalNo")),
         "total_abstencion": _int(_t(v, "TotalAbstencion")),
         "total_dispensado": _int(_t(v, "TotalDispensado")),
-        "quorum": _t(v, "Quorum"),
+        "quorum": quorum_corregido(desc, q_api),
+        "quorum_api": q_api,
         "resultado": _t(v, "Resultado"),
         "tipo": _t(v, "Tipo"),
     }
@@ -132,6 +150,9 @@ def proyecto(xml: bytes) -> dict:
         "tipo_iniciativa": _t(p, "TipoIniciativa"),  # Mensaje (Ejecutivo) / Moción (parlamentarios)
         "camara_origen": _t(p, "CamaraOrigen"),
         "admisible": _t(p, "Admisible"),
+        # La API de la Cámara NO entrega estos dos campos (verificado 2026-12-04 incluso con
+        # leyes ya publicadas, p. ej. boletín 11077-07). Quedan vacíos hasta sumar otra fuente
+        # (BCN / Senado); ver docs/historico/fase0_diagnostico.md.
         "fecha_publicacion": _t(p, "FechaPublicacion"),
         "numero_ley": _t(p, "NumeroLey"),
         "n_autores": len(autores),
