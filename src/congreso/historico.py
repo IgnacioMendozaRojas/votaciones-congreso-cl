@@ -383,9 +383,6 @@ def main(argv=None):
         calcular_proyectos()
 
 
-if __name__ == "__main__":
-    main()
-
 
 # ================================================================== fase 2: proyectos
 # Fuentes: ficha de cada boletín en la API de la Cámara (ingreso, mensaje/moción, cámara de
@@ -540,7 +537,7 @@ def descargar_votos(anno: int, api=None, dest: Path = HIST, minutos: int = 340) 
             log.error("Votación %s: %s", vid, e)
         if k % 250 == 0:
             log.info("%s: %s/%s", anno, k, len(pend))
-    nuevo = pd.DataFrame(filas)
+    nuevo = pd.DataFrame(filas, columns=["votacion_id", "diputado_id", "opcion_valor"])
     if not nuevo.empty:
         nuevo = nuevo.astype({"votacion_id": "int32", "diputado_id": "Int32", "opcion_valor": "Int8"})
     out = pd.concat([old, nuevo], ignore_index=True) if len(old) else nuevo
@@ -575,3 +572,7 @@ def descargar_diputados(api=None, dest: Path = HIST) -> tuple[pd.DataFrame, pd.D
     D.to_csv(dest / "diputados.csv", index=False)
     M.to_csv(dest / "militancias.csv", index=False)
     return D, M
+
+
+if __name__ == "__main__":
+    main()

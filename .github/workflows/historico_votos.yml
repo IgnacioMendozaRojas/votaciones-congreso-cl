@@ -71,10 +71,11 @@ jobs:
           path: tmp_votos
       - name: Ordenar en data/historico/votos/
         run: |
+          shopt -s nullglob
           for d in tmp_votos/votos-*; do
-            a=${d##*-}; mkdir -p data/historico/votos/anno=$a; cp -r $d/* data/historico/votos/anno=$a/
+            a=${d##*-}; mkdir -p data/historico/votos/anno=$a; cp -r $d/. data/historico/votos/anno=$a/
           done
-          du -sh data/historico/votos
+          du -sh data/historico/votos || true
       - name: Diputados y militancias (una llamada)
         run: PYTHONPATH=src python -m congreso.historico diputados
       - name: Guardar en el repo
