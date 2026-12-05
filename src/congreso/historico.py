@@ -140,6 +140,13 @@ def tratar(v: pd.DataFrame, regla: str = "si>no+abst") -> pd.DataFrame:
     api_ok = v["resultado_api"].isin(["Aprobado", "Rechazado", "Empate", "Sin Quórum"])
     v["resultado"] = v["resultado_api"].where(api_ok, v["resultado_calc"])
     v["resultado_fuente"] = np.where(api_ok, "api", "recalculado")
+    # Votaron menos de 1/3 de los en ejercicio: no hubo quórum para adoptar acuerdos. La API lo
+    # rotula a veces "Sin Quórum" y a veces "Rechazado" (138 casos 2004–2025, p. ej. 31 Sí / 0 No).
+    # Se unifica como "Sin Quórum" para que sea comparable entre años.
+    bajo = (si + no + ab) < np.ceil(v["diputados_en_ejercicio"] / 3)
+    reetiq = bajo & ((v["resultado"].eq("Rechazado") & (si > no)) | v["resultado_fuente"].eq("recalculado"))
+    v.loc[reetiq, "resultado"] = "Sin Quórum"
+    v.loc[reetiq, "resultado_fuente"] = "reetiquetado (votó menos de 1/3)"
     v["aprobado"] = v["resultado"].eq("Aprobado")
 
     v["margen"] = (si - no).abs()
@@ -237,7 +244,7 @@ DEF = {
     "participacion_media": "Promedio de (Sí + No + Abst.) / diputados del periodo (120 o 155)",
     "pct_con_boletin": "% de votaciones asociadas a un proyecto (boletín)",
     "pct_en_top5_proyectos": "% de las votaciones que se concentran en los 5 proyectos más votados",
-    "pct_resultado_recalculado": "% de votaciones cuyo resultado se recalculó (la API no lo trae bien)",
+    "pct_resultado_recalculado": "% de votaciones cuyo resultado no es el de la API (recalculado o reetiquetado)",
 }
 
 
@@ -284,7 +291,7 @@ def metricas_ventana(g: pd.DataFrame, presupuesto: set[str]) -> dict:
     m["pct_con_boletin"] = _pct(g["boletin"].notna().mean())
     top = g["boletin"].value_counts().head(5).index
     m["pct_en_top5_proyectos"] = _pct(g["boletin"].isin(top).mean())
-    m["pct_resultado_recalculado"] = _pct(g["resultado_fuente"].eq("recalculado").mean())
+    m["pct_resultado_recalculado"] = _pct(g["resultado_fuente"].ne("api").mean())
     return m
 
 
@@ -330,6 +337,13 @@ def calcular(dest: Path = HIST) -> pd.DataFrame:
             "ventana_primer_anno", "diputados_en_ejercicio", "participacion", "margen", "empate",
             "causa_rechazo_mas_si", "madrugada"]
     v[cols].to_csv(dest / "votaciones_tratadas.csv", index=False)
+    # Casos raros para revisar a mano (control de calidad del brief)
+    raros = v[v["causa_rechazo_mas_si"].eq("Revisar") | v["empate"]
+              | v["resultado_fuente"].ne("api")]
+    raros[cols].assign(motivo=np.select(
+        [raros["causa_rechazo_mas_si"].eq("Revisar"), raros["empate"]],
+        ["Rechazada con más Sí sin explicación", "Empate"], "Resultado recalculado o reetiquetado")
+    ).to_csv(dest / "casos_revisar.csv", index=False)
 
     pres = boletines_presupuesto(dest)
     per = tabla_periodos().set_index("periodo")

@@ -39,3 +39,9 @@ def test_resultado_recalculado_y_causas():
     assert t.loc[5, "tipo_norm"] == "Resolución o acuerdo" and bool(t.loc[5, "empate"])
     m = h.metricas_ventana(t.reset_index().assign(fecha=pd.to_datetime(t["fecha"].values)), set())
     assert m["votaciones"] == 5 and m["empates"] == 1 and m["votaciones_madrugada"] == 1
+
+
+def test_sin_quorum_reetiquetado():
+    v = pd.DataFrame([_v(votacion_id=9, fecha="2008-05-01T12:00:00", total_si=31, total_no=0, resultado="Rechazado")])
+    t = h.tratar(v).iloc[0]
+    assert t["resultado"] == "Sin Quórum" and t["causa_rechazo_mas_si"] is None
