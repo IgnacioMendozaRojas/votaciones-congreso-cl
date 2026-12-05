@@ -1,0 +1,64 @@
+name: Histórico (descarga manual)
+
+# Análisis histórico de la Cámara (2002 → hoy). Solo se corre a mano.
+# Fase 1: listado de votaciones por año + nombre de los proyectos más votados + métricas.
+# Los XML originales se guardan en un Release del repo ("crudos-historico"), no en git.
+
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "todo = descargar y calcular · metricas = solo recalcular"
+        default: "todo"
+      desde:
+        description: "Primer año"
+        default: "2002"
+      hasta:
+        description: "Último año"
+        default: "2026"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: PYTHONPATH=src:. python -m pytest -q tests
+      - name: Descargar y calcular
+        run: PYTHONPATH=src python -m congreso.historico ${{ github.event.inputs.accion }} --desde ${{ github.event.inputs.desde }} --hasta ${{ github.event.inputs.hasta }}
+      - name: Respaldar XML originales en el Release
+        if: hashFiles('crudo/*.xml') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar -I 'zstd -19' -cf listados_${{ github.event.inputs.desde }}-${{ github.event.inputs.hasta }}.tar.zst -C crudo .
+          gh release view crudos-historico >/dev/null 2>&1 || \
+            gh release create crudos-historico --title "Datos crudos (histórico)" \
+              --notes "Respuestas originales de la API de la Cámara. Hashes en data/historico/crudo_hashes.csv."
+          gh release upload crudos-historico listados_*.tar.zst --clobber
+      - name: Guardar en el repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/historico
+          git diff --cached --quiet || git commit -m "Histórico: listados y métricas $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done
+      - name: Resumen
+        run: |
+          echo '### Control de la regla de quórum simple' >> $GITHUB_STEP_SUMMARY
+          python -c "import pandas as pd; print(pd.read_csv('data/historico/control_resultado.csv').to_string(index=False))" | sed "s/^/    /" >> $GITHUB_STEP_SUMMARY || true
