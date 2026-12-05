@@ -666,8 +666,8 @@ def calcular_diputados(dest: Path = HIST) -> pd.DataFrame:
         g0 = g[g["fecha"] < ini + pd.Timedelta(days=30)].drop_duplicates("diputado_id")
         c = g0.merge(dips[["diputado_id", "sexo", "nac"]].astype({"diputado_id": "float64"}), on="diputado_id", how="left")
         ofi = cfg["periodos"][pe]["oficialismo"]
-        if pe == "2026–2030":
-            pats = [_norm(o) for o in ["republicano", "union democrata independiente", "renovacion nacional", "evolucion politica"]]
+        pats = cfg["periodos"][pe].get("oficialismo_partidos")
+        if pats:  # gobiernos que no calzan con un pacto electoral: se definen por partido
             es_ofi = c["partido"].map(lambda s: any(p in _norm(s) for p in pats))
         else:
             es_ofi = c["bloque"].isin(ofi)

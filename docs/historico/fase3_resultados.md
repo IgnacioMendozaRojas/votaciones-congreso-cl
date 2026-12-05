@@ -24,9 +24,10 @@ Salidas:
 - **Escaños del oficialismo** = diputados militantes de los partidos de gobierno al inicio; no
   incluye independientes elegidos en sus listas, así que es un piso.
 
-## Por verificar antes de publicar
+## Estado de las fuentes
 
-- Partidos de Chile Podemos Más y Apruebo Dignidad (2021) y Juntos Podemos (2009): afectan
-  el acuerdo entre bloques y los escaños del oficialismo de 2022–2026. Marcados en la columna
-  `por_verificar` y en `nota`.
-- 2022–2026 tiene 36 diputados sin pacto asignable (muchos independientes y partidos nuevos).
+Todos los pactos de `config/pactos_por_eleccion.yaml` quedaron verificados con fuente (ver
+`docs/historico/auditoria.md`). El oficialismo de 2022–2026 (Apruebo Dignidad + Socialismo
+Democrático, sin la DC) y de 2026–2030 (Republicanos, UDI, RN, Evópoli) se define por partido.
+2022–2026 tiene 36 diputados sin pacto asignable al inicio (independientes): sus escaños del
+oficialismo son un piso más bajo que en otros periodos.
