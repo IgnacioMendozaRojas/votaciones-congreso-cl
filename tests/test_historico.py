@@ -61,3 +61,26 @@ def test_calcular_proyectos(tmp_path):
     assert x["proyectos_votados"] == 2 and x["pct_proyectos_mensaje"] == 50.0
     assert x["leyes_publicadas"] == 1 and x["dias_ingreso_a_ley_mediana"] == 92
     assert x["dias_ingreso_1a_votacion_mediana"] == 76.5
+
+
+def test_descargar_votos_y_diputados(tmp_path):
+    xml_det = b'''<?xml version="1.0"?><Votacion xmlns="http://opendata.camara.cl/camaradiputados/v1"><Id>5</Id>
+<Descripcion>x</Descripcion><Fecha>2003-05-01T12:00:00</Fecha><TotalSi>1</TotalSi><TotalNo>1</TotalNo>
+<Votos><Voto><Diputado><Id>10</Id></Diputado><OpcionVoto Valor="1">Afirmativo</OpcionVoto></Voto>
+<Voto><Diputado><Id>11</Id></Diputado><OpcionVoto Valor="0">En Contra</OpcionVoto></Voto></Votos></Votacion>'''
+    xml_dip = b'''<?xml version="1.0"?><DiputadosColeccion xmlns="http://opendata.camara.cl/camaradiputados/v1">
+<Diputado><Id>10</Id><Nombre>ANA</Nombre><ApellidoPaterno>PEREZ</ApellidoPaterno><FechaNacimiento>1970-01-01T00:00:00</FechaNacimiento>
+<Sexo Valor="0">Femenino</Sexo><Militancias><Militancia><FechaInicio>2002-03-11T00:00:00</FechaInicio>
+<FechaTermino>2006-03-10T00:00:00</FechaTermino><Partido><Id>X</Id><Nombre>Partido X</Nombre><Alias>PX</Alias></Partido>
+</Militancia></Militancias></Diputado></DiputadosColeccion>'''
+
+    class Fake:
+        def votacion_detalle(self, vid): return xml_det
+        def get_url(self, url, **kw): return xml_dip
+
+    pd.DataFrame([{"votacion_id": 5, "fecha": "2003-05-01T12:00:00"}]).to_csv(tmp_path / "votaciones.csv", index=False)
+    out = h.descargar_votos(2003, api=Fake(), dest=tmp_path)
+    assert len(out) == 2 and set(out["opcion_valor"]) == {0, 1}
+    assert len(h.descargar_votos(2003, api=Fake(), dest=tmp_path)) == 2  # reanudable, sin duplicar
+    D, M = h.descargar_diputados(api=Fake(), dest=tmp_path)
+    assert D.loc[0, "sexo"] == "Femenino" and M.loc[0, "partido_alias"] == "PX"

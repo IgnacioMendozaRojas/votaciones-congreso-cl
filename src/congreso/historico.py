@@ -363,7 +363,7 @@ def calcular(dest: Path = HIST) -> pd.DataFrame:
 def main(argv=None):
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ap = argparse.ArgumentParser()
-    ap.add_argument("accion", choices=["listados", "metricas", "todo", "proyectos"])
+    ap.add_argument("accion", choices=["listados", "metricas", "todo", "proyectos", "votos", "diputados"])
     ap.add_argument("--desde", type=int, default=2002)
     ap.add_argument("--hasta", type=int, default=dt.date.today().year)
     a = ap.parse_args(argv)
@@ -373,6 +373,11 @@ def main(argv=None):
         descargar_nombres_top(v)
     if a.accion in ("metricas", "todo"):
         calcular()
+    if a.accion == "votos":
+        for anno in range(a.desde, a.hasta + 1):
+            descargar_votos(anno)
+    if a.accion == "diputados":
+        descargar_diputados()
     if a.accion == "proyectos":
         calcular()
         calcular_proyectos()
@@ -500,3 +505,73 @@ def calcular_proyectos(dest: Path = HIST) -> pd.DataFrame:
     out.to_csv(dest / "metricas_periodo.csv", index=False)
     pd.concat(temas).to_csv(dest / "temas_periodo.csv", index=False)
     return out
+
+
+# ================================================================== fase 3: votos por diputado
+# Detalle de cada votación (un registro por diputado) en parquet particionado por año:
+# data/historico/votos/anno=AAAA/votos.parquet  (votacion_id, diputado_id, opcion_valor)
+# opcion_valor: 0 No · 1 Sí · 2 Abstención · 3 Dispensado · 4 No vota (los primeros años solo
+# traen a quienes votaron; la participación se mide contra los diputados en ejercicio).
+
+def descargar_votos(anno: int, api=None, dest: Path = HIST, minutos: int = 340) -> pd.DataFrame:
+    from .api import CamaraAPI
+    api = api or CamaraAPI(pause=0.15)
+    v = _leer(dest / "votaciones.csv")
+    ids = v.loc[pd.to_datetime(v["fecha"]).dt.year == anno, "votacion_id"].astype(int).tolist()
+    carpeta = dest / "votos" / f"anno={anno}"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    ruta = carpeta / "votos.parquet"
+    old = pd.read_parquet(ruta) if ruta.exists() else pd.DataFrame(columns=["votacion_id"])
+    pend = [i for i in ids if i not in set(old["votacion_id"])]
+    fin = dt.datetime.now() + dt.timedelta(minutes=minutos)
+    filas, hashes, fallas = [], [], []
+    for k, vid in enumerate(pend):
+        if dt.datetime.now() > fin:
+            log.warning("Tiempo agotado en %s: faltan %s", anno, len(pend) - k)
+            break
+        try:
+            xml = api.votacion_detalle(vid)
+            _, votos = parse.votacion_detalle(xml)
+            filas.extend({"votacion_id": vid, "diputado_id": x["diputado_id"], "opcion_valor": x["opcion_valor"]}
+                         for x in votos)
+            hashes.append(f"{vid},{hashlib.sha256(xml).hexdigest()}")
+        except Exception as e:
+            fallas.append(vid)
+            log.error("Votación %s: %s", vid, e)
+        if k % 250 == 0:
+            log.info("%s: %s/%s", anno, k, len(pend))
+    nuevo = pd.DataFrame(filas)
+    if not nuevo.empty:
+        nuevo = nuevo.astype({"votacion_id": "int32", "diputado_id": "Int32", "opcion_valor": "Int8"})
+    out = pd.concat([old, nuevo], ignore_index=True) if len(old) else nuevo
+    out.to_parquet(ruta, compression="zstd", index=False)
+    with open(carpeta / "hashes.csv", "a") as f:
+        f.writelines(h + "\n" for h in hashes)
+    log.info("%s: %s votaciones, %s votos, %s fallas", anno, out["votacion_id"].nunique(), len(out), len(fallas))
+    return out
+
+
+def descargar_diputados(api=None, dest: Path = HIST) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Todos los diputados de la API (desde 2002) con su militancia fechada: así el partido de
+    cada voto es el que tenía ese día."""
+    from .api import CamaraAPI, DIPUTADO
+    api = api or CamaraAPI()
+    root = parse._root(api.get_url(f"{DIPUTADO}/retornarDiputados"))
+    dips, mils = [], []
+    for d in root.iter("Diputado"):
+        did = parse._int(parse._t(d, "Id"))
+        sexo = d.find("Sexo")
+        dips.append({"diputado_id": did,
+                     "nombre": " ".join(x for x in [parse._t(d, "Nombre"), parse._t(d, "ApellidoPaterno"),
+                                                    parse._t(d, "ApellidoMaterno")] if x),
+                     "sexo": sexo.text.strip() if sexo is not None and sexo.text else None,
+                     "fecha_nacimiento": parse._t(d, "FechaNacimiento")})
+        for m in d.iter("Militancia"):
+            p = m.find("Partido")
+            mils.append({"diputado_id": did, "partido_id": parse._t(p, "Id"), "partido": parse._t(p, "Nombre"),
+                         "partido_alias": parse._t(p, "Alias"), "desde": parse._t(m, "FechaInicio"),
+                         "hasta": parse._t(m, "FechaTermino")})
+    D, M = pd.DataFrame(dips), pd.DataFrame(mils)
+    D.to_csv(dest / "diputados.csv", index=False)
+    M.to_csv(dest / "militancias.csv", index=False)
+    return D, M
