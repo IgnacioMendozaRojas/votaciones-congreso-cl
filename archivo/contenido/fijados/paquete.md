@@ -20,8 +20,10 @@ abiertos de la Cámara (votaciones y votos por diputado 2002–2026) + ficha de 
 5. **Colores y estilo:** los define la identidad de marca vigente (`claude/identidad-de-marca.md`,
    en revisión). Regla de neutralidad que se mantiene con cualquier identidad: ningún periodo,
    gobierno, pacto ni partido con color propio; un solo color de foco para destacar (por ejemplo, 2026).
-6. Cada lámina con cifras lleva una línea de fuente al pie: "Fuente: Cámara de Diputadas y
-   Diputados (datos abiertos) · Cívico". Si usa leyes, agregar "y Senado".
+6. Cada lámina con cifras lleva el pie de la identidad: "Fuente: Cámara de Diputadas y Diputados
+   (datos abiertos) · datos al 2 dic 2026". Si usa leyes, agregar "y Senado". Las piezas y los
+   captions no remiten al link de la bio ni mencionan el repositorio o el sitio (decisión de marca
+   del 4 dic 2026): la fuente oficial va en la pieza y en el caption.
 7. Usar porcentajes y tasas, no conteos de personas (la Cámara pasó de 120 a 155 diputados).
 
 ---
