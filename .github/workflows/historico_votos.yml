@@ -1,0 +1,86 @@
+name: Histórico · votos por diputado (manual)
+
+# Fase 3: descarga el voto de cada diputado en cada votación, un año por trabajo (en paralelo).
+# Reanudable: si un año no alcanza a terminar, volver a correrlo sigue donde quedó.
+
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Primer año"
+        default: "2002"
+      hasta:
+        description: "Último año"
+        default: "2025"
+
+permissions:
+  contents: write
+
+jobs:
+  annos:
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.l.outputs.lista }}
+    steps:
+      - id: l
+        run: echo "lista=$(python3 -c "import json;print(json.dumps(list(range(${{ github.event.inputs.desde }}, ${{ github.event.inputs.hasta }}+1))))")" >> $GITHUB_OUTPUT
+
+  votos:
+    needs: annos
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 6   # amable con el servidor de la Cámara
+      matrix:
+        anno: ${{ fromJson(needs.annos.outputs.lista) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: PYTHONPATH=src python -m congreso.historico votos --desde ${{ matrix.anno }} --hasta ${{ matrix.anno }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: votos-${{ matrix.anno }}
+          path: data/historico/votos/anno=${{ matrix.anno }}/
+          retention-days: 7
+
+  guardar:
+    needs: votos
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency:
+      group: datos
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: votos-*
+          path: tmp_votos
+      - name: Ordenar en data/historico/votos/
+        run: |
+          for d in tmp_votos/votos-*; do
+            a=${d##*-}; mkdir -p data/historico/votos/anno=$a; cp -r $d/* data/historico/votos/anno=$a/
+          done
+          du -sh data/historico/votos
+      - name: Diputados y militancias (una llamada)
+        run: PYTHONPATH=src python -m congreso.historico diputados
+      - name: Guardar en el repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/historico
+          git diff --cached --quiet || git commit -m "Histórico: votos por diputado ${{ github.event.inputs.desde }}–${{ github.event.inputs.hasta }}"
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done

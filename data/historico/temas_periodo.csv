@@ -1,0 +1,957 @@
+tema,votaciones,proyectos,pct_votaciones,periodo,ventana
+Agricultura,9,3,2.3,2002–2006,primer_anno
+Ciencia y tecnología,4,2,1.0,2002–2006,primer_anno
+Constitución y justicia,30,16,7.6,2002–2006,primer_anno
+Economía,9,4,2.3,2002–2006,primer_anno
+Educación,30,9,7.6,2002–2006,primer_anno
+Familia,6,1,1.5,2002–2006,primer_anno
+Gobierno interior y regiones,10,6,2.5,2002–2006,primer_anno
+Hacienda,73,14,18.4,2002–2006,primer_anno
+Medio ambiente,4,2,1.0,2002–2006,primer_anno
+Obras públicas,3,2,0.8,2002–2006,primer_anno
+Otro (código 16),4,3,1.0,2002–2006,primer_anno
+Otro (código 23),5,2,1.3,2002–2006,primer_anno
+Pesca,33,1,8.3,2002–2006,primer_anno
+Relaciones exteriores,12,12,3.0,2002–2006,primer_anno
+Salud,26,3,6.5,2002–2006,primer_anno
+Sin boletín,118,0,29.7,2002–2006,primer_anno
+Trabajo y previsión,7,4,1.8,2002–2006,primer_anno
+Transportes,10,6,2.5,2002–2006,primer_anno
+Vivienda,4,4,1.0,2002–2006,primer_anno
+Agricultura,9,3,1.5,2002–2006,anno_1
+Ciencia y tecnología,4,2,0.7,2002–2006,anno_1
+Constitución y justicia,50,26,8.2,2002–2006,anno_1
+Defensa,7,1,1.1,2002–2006,anno_1
+Economía,13,7,2.1,2002–2006,anno_1
+Educación,40,12,6.6,2002–2006,anno_1
+Familia,6,1,1.0,2002–2006,anno_1
+Gobierno interior y regiones,13,9,2.1,2002–2006,anno_1
+Hacienda,91,18,14.9,2002–2006,anno_1
+Medio ambiente,34,4,5.6,2002–2006,anno_1
+Obras públicas,3,2,0.5,2002–2006,anno_1
+Otro (código 16),4,3,0.7,2002–2006,anno_1
+Otro (código 23),5,2,0.8,2002–2006,anno_1
+Pesca,39,1,6.4,2002–2006,anno_1
+Relaciones exteriores,15,15,2.5,2002–2006,anno_1
+Salud,88,7,14.4,2002–2006,anno_1
+Sin boletín,152,0,24.9,2002–2006,anno_1
+Trabajo y previsión,8,5,1.3,2002–2006,anno_1
+Transportes,11,6,1.8,2002–2006,anno_1
+Vivienda,18,5,3.0,2002–2006,anno_1
+Agricultura,10,3,1.6,2002–2006,anno_2
+Constitución y justicia,41,24,6.4,2002–2006,anno_2
+Defensa,14,7,2.2,2002–2006,anno_2
+Derechos humanos,2,2,0.3,2002–2006,anno_2
+Economía,27,9,4.2,2002–2006,anno_2
+Educación,90,10,14.1,2002–2006,anno_2
+Familia,18,3,2.8,2002–2006,anno_2
+Gobierno interior y regiones,87,10,13.7,2002–2006,anno_2
+Hacienda,57,15,8.9,2002–2006,anno_2
+Medio ambiente,9,4,1.4,2002–2006,anno_2
+Minería y energía,23,1,3.6,2002–2006,anno_2
+Obras públicas,2,1,0.3,2002–2006,anno_2
+Otro (código 16),2,1,0.3,2002–2006,anno_2
+Otro (código 23),25,1,3.9,2002–2006,anno_2
+Pesca,2,1,0.3,2002–2006,anno_2
+Relaciones exteriores,32,28,5.0,2002–2006,anno_2
+Salud,28,5,4.4,2002–2006,anno_2
+Sin boletín,132,0,20.7,2002–2006,anno_2
+Trabajo y previsión,22,10,3.5,2002–2006,anno_2
+Transportes,9,4,1.4,2002–2006,anno_2
+Vivienda,5,3,0.8,2002–2006,anno_2
+Agricultura,3,2,0.4,2002–2006,anno_3
+Constitución y justicia,75,25,10.4,2002–2006,anno_3
+Defensa,63,8,8.8,2002–2006,anno_3
+Derechos humanos,28,5,3.9,2002–2006,anno_3
+Economía,33,13,4.6,2002–2006,anno_3
+Educación,58,11,8.1,2002–2006,anno_3
+Familia,63,4,8.8,2002–2006,anno_3
+Gobierno interior y regiones,29,12,4.0,2002–2006,anno_3
+Hacienda,68,9,9.5,2002–2006,anno_3
+Minería y energía,6,2,0.8,2002–2006,anno_3
+Obras públicas,27,3,3.8,2002–2006,anno_3
+Otro (código 16),5,4,0.7,2002–2006,anno_3
+Otro (código 20),14,1,1.9,2002–2006,anno_3
+Otro (código 23),11,1,1.5,2002–2006,anno_3
+Pesca,2,1,0.3,2002–2006,anno_3
+Relaciones exteriores,21,20,2.9,2002–2006,anno_3
+Salud,11,3,1.5,2002–2006,anno_3
+Sin boletín,146,0,20.3,2002–2006,anno_3
+Trabajo y previsión,42,14,5.8,2002–2006,anno_3
+Transportes,9,5,1.3,2002–2006,anno_3
+Vivienda,5,2,0.7,2002–2006,anno_3
+Agricultura,14,4,2.6,2002–2006,anno_4
+Ciencia y tecnología,2,1,0.4,2002–2006,anno_4
+Constitución y justicia,122,25,22.5,2002–2006,anno_4
+Defensa,17,6,3.1,2002–2006,anno_4
+Derechos humanos,3,3,0.6,2002–2006,anno_4
+Economía,14,9,2.6,2002–2006,anno_4
+Educación,25,13,4.6,2002–2006,anno_4
+Familia,11,6,2.0,2002–2006,anno_4
+Gobierno interior y regiones,24,8,4.4,2002–2006,anno_4
+Hacienda,42,16,7.7,2002–2006,anno_4
+Medio ambiente,9,4,1.7,2002–2006,anno_4
+Minería y energía,16,3,3.0,2002–2006,anno_4
+Obras públicas,5,2,0.9,2002–2006,anno_4
+Pesca,9,2,1.7,2002–2006,anno_4
+Relaciones exteriores,32,32,5.9,2002–2006,anno_4
+Salud,41,7,7.6,2002–2006,anno_4
+Sin boletín,91,0,16.8,2002–2006,anno_4
+Trabajo y previsión,41,16,7.6,2002–2006,anno_4
+Transportes,18,8,3.3,2002–2006,anno_4
+Vivienda,6,5,1.1,2002–2006,anno_4
+Agricultura,36,11,1.4,2002–2006,periodo_completo
+Ciencia y tecnología,6,3,0.2,2002–2006,periodo_completo
+Constitución y justicia,288,76,11.5,2002–2006,periodo_completo
+Defensa,101,15,4.0,2002–2006,periodo_completo
+Derechos humanos,33,8,1.3,2002–2006,periodo_completo
+Economía,87,27,3.5,2002–2006,periodo_completo
+Educación,213,37,8.5,2002–2006,periodo_completo
+Familia,98,11,3.9,2002–2006,periodo_completo
+Gobierno interior y regiones,153,34,6.1,2002–2006,periodo_completo
+Hacienda,258,54,10.3,2002–2006,periodo_completo
+Medio ambiente,52,11,2.1,2002–2006,periodo_completo
+Minería y energía,45,6,1.8,2002–2006,periodo_completo
+Obras públicas,37,6,1.5,2002–2006,periodo_completo
+Otro (código 16),11,8,0.4,2002–2006,periodo_completo
+Otro (código 20),14,1,0.6,2002–2006,periodo_completo
+Otro (código 23),41,2,1.6,2002–2006,periodo_completo
+Pesca,52,5,2.1,2002–2006,periodo_completo
+Relaciones exteriores,100,94,4.0,2002–2006,periodo_completo
+Salud,168,16,6.7,2002–2006,periodo_completo
+Sin boletín,521,0,20.8,2002–2006,periodo_completo
+Trabajo y previsión,113,36,4.5,2002–2006,periodo_completo
+Transportes,47,20,1.9,2002–2006,periodo_completo
+Vivienda,34,13,1.4,2002–2006,periodo_completo
+Agricultura,5,3,0.9,2006–2010,primer_anno
+Constitución y justicia,44,15,7.7,2006–2010,primer_anno
+Defensa,5,4,0.9,2006–2010,primer_anno
+Deportes,1,1,0.2,2006–2010,primer_anno
+Derechos humanos,10,3,1.7,2006–2010,primer_anno
+Economía,28,12,4.9,2006–2010,primer_anno
+Educación,51,6,8.9,2006–2010,primer_anno
+Familia,2,1,0.3,2006–2010,primer_anno
+Gobierno interior y regiones,24,11,4.2,2006–2010,primer_anno
+Hacienda,139,15,24.2,2006–2010,primer_anno
+Minería y energía,3,2,0.5,2006–2010,primer_anno
+Obras públicas,1,1,0.2,2006–2010,primer_anno
+Otro (código 16),9,4,1.6,2006–2010,primer_anno
+Pesca,6,2,1.0,2006–2010,primer_anno
+Relaciones exteriores,11,11,1.9,2006–2010,primer_anno
+Salud,5,4,0.9,2006–2010,primer_anno
+Sin boletín,214,0,37.2,2006–2010,primer_anno
+Trabajo y previsión,13,8,2.3,2006–2010,primer_anno
+Transportes,2,1,0.3,2006–2010,primer_anno
+Vivienda,2,2,0.3,2006–2010,primer_anno
+Agricultura,6,3,0.8,2006–2010,anno_1
+Ciencia y tecnología,2,1,0.3,2006–2010,anno_1
+Constitución y justicia,52,18,6.9,2006–2010,anno_1
+Defensa,7,6,0.9,2006–2010,anno_1
+Deportes,1,1,0.1,2006–2010,anno_1
+Derechos humanos,10,3,1.3,2006–2010,anno_1
+Economía,33,13,4.4,2006–2010,anno_1
+Educación,110,10,14.6,2006–2010,anno_1
+Familia,3,2,0.4,2006–2010,anno_1
+Gobierno interior y regiones,37,17,4.9,2006–2010,anno_1
+Hacienda,148,18,19.6,2006–2010,anno_1
+Minería y energía,4,3,0.5,2006–2010,anno_1
+Obras públicas,1,1,0.1,2006–2010,anno_1
+Otro (código 16),9,4,1.2,2006–2010,anno_1
+Pesca,6,2,0.8,2006–2010,anno_1
+Relaciones exteriores,13,13,1.7,2006–2010,anno_1
+Salud,7,6,0.9,2006–2010,anno_1
+Sin boletín,271,0,35.9,2006–2010,anno_1
+Trabajo y previsión,24,13,3.2,2006–2010,anno_1
+Transportes,5,4,0.7,2006–2010,anno_1
+Vivienda,5,3,0.7,2006–2010,anno_1
+Agricultura,10,6,1.2,2006–2010,anno_2
+Ciencia y tecnología,2,2,0.2,2006–2010,anno_2
+Constitución y justicia,69,23,8.6,2006–2010,anno_2
+Cultura,7,5,0.9,2006–2010,anno_2
+Defensa,5,3,0.6,2006–2010,anno_2
+Deportes,2,1,0.2,2006–2010,anno_2
+Derechos humanos,1,1,0.1,2006–2010,anno_2
+Economía,31,9,3.9,2006–2010,anno_2
+Educación,26,13,3.2,2006–2010,anno_2
+Familia,6,4,0.7,2006–2010,anno_2
+Gobierno interior y regiones,51,13,6.4,2006–2010,anno_2
+Hacienda,121,16,15.1,2006–2010,anno_2
+Medio ambiente,8,3,1.0,2006–2010,anno_2
+Minería y energía,11,5,1.4,2006–2010,anno_2
+Otro (código 16),4,2,0.5,2006–2010,anno_2
+Otro (código 26),2,1,0.2,2006–2010,anno_2
+Otro (código 27),1,1,0.1,2006–2010,anno_2
+Pesca,8,2,1.0,2006–2010,anno_2
+Relaciones exteriores,17,17,2.1,2006–2010,anno_2
+Salud,30,6,3.7,2006–2010,anno_2
+Sin boletín,301,0,37.5,2006–2010,anno_2
+Trabajo y previsión,38,9,4.7,2006–2010,anno_2
+Transportes,35,9,4.4,2006–2010,anno_2
+Vivienda,17,5,2.1,2006–2010,anno_2
+Agricultura,5,5,0.6,2006–2010,anno_3
+Constitución y justicia,65,26,7.9,2006–2010,anno_3
+Cultura,5,3,0.6,2006–2010,anno_3
+Defensa,18,3,2.2,2006–2010,anno_3
+Derechos humanos,7,3,0.8,2006–2010,anno_3
+Economía,11,6,1.3,2006–2010,anno_3
+Educación,114,9,13.8,2006–2010,anno_3
+Familia,21,4,2.5,2006–2010,anno_3
+Gobierno interior y regiones,32,11,3.9,2006–2010,anno_3
+Hacienda,182,26,22.1,2006–2010,anno_3
+Medio ambiente,6,4,0.7,2006–2010,anno_3
+Minería y energía,2,2,0.2,2006–2010,anno_3
+Otro (código 16),3,3,0.4,2006–2010,anno_3
+Otro (código 23),3,1,0.4,2006–2010,anno_3
+Otro (código 26),7,3,0.8,2006–2010,anno_3
+Otro (código 27),3,1,0.4,2006–2010,anno_3
+Pesca,1,1,0.1,2006–2010,anno_3
+Probidad y transparencia,1,1,0.1,2006–2010,anno_3
+Relaciones exteriores,27,25,3.3,2006–2010,anno_3
+Salud,32,7,3.9,2006–2010,anno_3
+Seguridad ciudadana,1,1,0.1,2006–2010,anno_3
+Sin boletín,215,0,26.1,2006–2010,anno_3
+Trabajo y previsión,34,16,4.1,2006–2010,anno_3
+Transportes,21,4,2.5,2006–2010,anno_3
+Vivienda,8,6,1.0,2006–2010,anno_3
+Agricultura,15,6,2.4,2006–2010,anno_4
+Ciencia y tecnología,2,1,0.3,2006–2010,anno_4
+Constitución y justicia,64,31,10.3,2006–2010,anno_4
+Cultura,4,4,0.6,2006–2010,anno_4
+Defensa,8,4,1.3,2006–2010,anno_4
+Deportes,7,2,1.1,2006–2010,anno_4
+Derechos humanos,8,7,1.3,2006–2010,anno_4
+Economía,28,12,4.5,2006–2010,anno_4
+Educación,10,7,1.6,2006–2010,anno_4
+Familia,6,3,1.0,2006–2010,anno_4
+Gobierno interior y regiones,35,15,5.6,2006–2010,anno_4
+Hacienda,88,23,14.1,2006–2010,anno_4
+Medio ambiente,29,4,4.7,2006–2010,anno_4
+Minería y energía,16,4,2.6,2006–2010,anno_4
+Obras públicas,8,2,1.3,2006–2010,anno_4
+Otro (código 16),1,1,0.2,2006–2010,anno_4
+Otro (código 23),1,1,0.2,2006–2010,anno_4
+Otro (código 26),2,1,0.3,2006–2010,anno_4
+Pesca,14,2,2.3,2006–2010,anno_4
+Relaciones exteriores,36,24,5.8,2006–2010,anno_4
+Salud,13,5,2.1,2006–2010,anno_4
+Sin boletín,191,0,30.7,2006–2010,anno_4
+Trabajo y previsión,16,11,2.6,2006–2010,anno_4
+Transportes,13,7,2.1,2006–2010,anno_4
+Vivienda,7,6,1.1,2006–2010,anno_4
+Agricultura,36,16,1.2,2006–2010,periodo_completo
+Ciencia y tecnología,6,3,0.2,2006–2010,periodo_completo
+Constitución y justicia,250,83,8.3,2006–2010,periodo_completo
+Cultura,16,11,0.5,2006–2010,periodo_completo
+Defensa,38,15,1.3,2006–2010,periodo_completo
+Deportes,10,4,0.3,2006–2010,periodo_completo
+Derechos humanos,26,11,0.9,2006–2010,periodo_completo
+Economía,103,33,3.4,2006–2010,periodo_completo
+Educación,260,32,8.7,2006–2010,periodo_completo
+Familia,36,9,1.2,2006–2010,periodo_completo
+Gobierno interior y regiones,155,52,5.2,2006–2010,periodo_completo
+Hacienda,539,77,17.9,2006–2010,periodo_completo
+Medio ambiente,43,10,1.4,2006–2010,periodo_completo
+Minería y energía,33,10,1.1,2006–2010,periodo_completo
+Obras públicas,9,3,0.3,2006–2010,periodo_completo
+Otro (código 16),17,10,0.6,2006–2010,periodo_completo
+Otro (código 23),4,1,0.1,2006–2010,periodo_completo
+Otro (código 26),11,3,0.4,2006–2010,periodo_completo
+Otro (código 27),4,2,0.1,2006–2010,periodo_completo
+Pesca,29,7,1.0,2006–2010,periodo_completo
+Probidad y transparencia,1,1,0.0,2006–2010,periodo_completo
+Relaciones exteriores,93,79,3.1,2006–2010,periodo_completo
+Salud,82,22,2.7,2006–2010,periodo_completo
+Seguridad ciudadana,1,1,0.0,2006–2010,periodo_completo
+Sin boletín,978,0,32.6,2006–2010,periodo_completo
+Trabajo y previsión,112,44,3.7,2006–2010,periodo_completo
+Transportes,74,19,2.5,2006–2010,periodo_completo
+Vivienda,37,18,1.2,2006–2010,periodo_completo
+Agricultura,6,3,0.8,2010–2014,primer_anno
+Ciencia y tecnología,1,1,0.1,2010–2014,primer_anno
+Constitución y justicia,49,14,6.4,2010–2014,primer_anno
+Cultura,5,3,0.7,2010–2014,primer_anno
+Defensa,13,3,1.7,2010–2014,primer_anno
+Deportes,2,1,0.3,2010–2014,primer_anno
+Economía,13,10,1.7,2010–2014,primer_anno
+Educación,42,8,5.5,2010–2014,primer_anno
+Familia,22,2,2.9,2010–2014,primer_anno
+Gobierno interior y regiones,24,12,3.1,2010–2014,primer_anno
+Hacienda,222,15,28.9,2010–2014,primer_anno
+Medio ambiente,9,3,1.2,2010–2014,primer_anno
+Minería y energía,1,1,0.1,2010–2014,primer_anno
+Pesca,6,3,0.8,2010–2014,primer_anno
+Relaciones exteriores,14,14,1.8,2010–2014,primer_anno
+Salud,14,4,1.8,2010–2014,primer_anno
+Seguridad ciudadana,1,1,0.1,2010–2014,primer_anno
+Sin boletín,265,0,34.5,2010–2014,primer_anno
+Trabajo y previsión,31,14,4.0,2010–2014,primer_anno
+Transportes,19,9,2.5,2010–2014,primer_anno
+Vivienda,9,3,1.2,2010–2014,primer_anno
+Agricultura,8,3,0.8,2010–2014,anno_1
+Ciencia y tecnología,1,1,0.1,2010–2014,anno_1
+Constitución y justicia,95,24,9.4,2010–2014,anno_1
+Cultura,5,3,0.5,2010–2014,anno_1
+Defensa,14,3,1.4,2010–2014,anno_1
+Deportes,2,1,0.2,2010–2014,anno_1
+Derechos humanos,1,1,0.1,2010–2014,anno_1
+Economía,29,15,2.9,2010–2014,anno_1
+Educación,111,10,11.0,2010–2014,anno_1
+Familia,24,3,2.4,2010–2014,anno_1
+Gobierno interior y regiones,28,14,2.8,2010–2014,anno_1
+Hacienda,229,16,22.6,2010–2014,anno_1
+Medio ambiente,9,3,0.9,2010–2014,anno_1
+Minería y energía,1,1,0.1,2010–2014,anno_1
+Otro (código 26),1,1,0.1,2010–2014,anno_1
+Pesca,7,4,0.7,2010–2014,anno_1
+Relaciones exteriores,15,15,1.5,2010–2014,anno_1
+Salud,16,5,1.6,2010–2014,anno_1
+Seguridad ciudadana,1,1,0.1,2010–2014,anno_1
+Sin boletín,348,0,34.4,2010–2014,anno_1
+Trabajo y previsión,31,14,3.1,2010–2014,anno_1
+Transportes,24,13,2.4,2010–2014,anno_1
+Vivienda,13,5,1.3,2010–2014,anno_1
+Agricultura,4,1,0.4,2010–2014,anno_2
+Ciencia y tecnología,33,4,2.9,2010–2014,anno_2
+Constitución y justicia,57,22,5.0,2010–2014,anno_2
+Cultura,4,3,0.4,2010–2014,anno_2
+Defensa,5,2,0.4,2010–2014,anno_2
+Derechos humanos,2,2,0.2,2010–2014,anno_2
+Desarrollo social,1,1,0.1,2010–2014,anno_2
+Economía,80,15,7.0,2010–2014,anno_2
+Educación,33,8,2.9,2010–2014,anno_2
+Familia,5,3,0.4,2010–2014,anno_2
+Gobierno interior y regiones,88,14,7.7,2010–2014,anno_2
+Hacienda,213,12,18.8,2010–2014,anno_2
+Medio ambiente,14,2,1.2,2010–2014,anno_2
+Minería y energía,24,3,2.1,2010–2014,anno_2
+Obras públicas,1,1,0.1,2010–2014,anno_2
+Otro (código 23),1,1,0.1,2010–2014,anno_2
+Otro (código 26),5,1,0.4,2010–2014,anno_2
+Pesca,14,3,1.2,2010–2014,anno_2
+Probidad y transparencia,3,1,0.3,2010–2014,anno_2
+Relaciones exteriores,22,22,1.9,2010–2014,anno_2
+Salud,42,9,3.7,2010–2014,anno_2
+Sin boletín,419,0,36.9,2010–2014,anno_2
+Trabajo y previsión,31,12,2.7,2010–2014,anno_2
+Transportes,25,8,2.2,2010–2014,anno_2
+Vivienda,10,4,0.9,2010–2014,anno_2
+Agricultura,11,3,1.0,2010–2014,anno_3
+Ciencia y tecnología,3,3,0.3,2010–2014,anno_3
+Constitución y justicia,70,22,6.1,2010–2014,anno_3
+Cultura,3,2,0.3,2010–2014,anno_3
+Defensa,31,3,2.7,2010–2014,anno_3
+Deportes,14,5,1.2,2010–2014,anno_3
+Derechos humanos,2,2,0.2,2010–2014,anno_3
+Desarrollo social,1,1,0.1,2010–2014,anno_3
+Economía,71,6,6.1,2010–2014,anno_3
+Educación,33,14,2.9,2010–2014,anno_3
+Familia,2,2,0.2,2010–2014,anno_3
+Gobierno interior y regiones,45,15,3.9,2010–2014,anno_3
+Hacienda,280,15,24.2,2010–2014,anno_3
+Medio ambiente,3,1,0.3,2010–2014,anno_3
+Minería y energía,6,2,0.5,2010–2014,anno_3
+Obras públicas,7,2,0.6,2010–2014,anno_3
+Otro (código 16),7,4,0.6,2010–2014,anno_3
+Otro (código 32),5,3,0.4,2010–2014,anno_3
+Pesca,69,3,6.0,2010–2014,anno_3
+Relaciones exteriores,16,16,1.4,2010–2014,anno_3
+Salud,52,12,4.5,2010–2014,anno_3
+Seguridad ciudadana,4,4,0.3,2010–2014,anno_3
+Sin boletín,382,0,33.0,2010–2014,anno_3
+Trabajo y previsión,22,15,1.9,2010–2014,anno_3
+Transportes,9,8,0.8,2010–2014,anno_3
+Vivienda,9,4,0.8,2010–2014,anno_3
+Agricultura,48,4,4.1,2010–2014,anno_4
+Ciencia y tecnología,77,3,6.6,2010–2014,anno_4
+Constitución y justicia,40,22,3.4,2010–2014,anno_4
+Cultura,13,6,1.1,2010–2014,anno_4
+Defensa,27,2,2.3,2010–2014,anno_4
+Deportes,3,2,0.3,2010–2014,anno_4
+Derechos humanos,1,1,0.1,2010–2014,anno_4
+Desarrollo social,12,2,1.0,2010–2014,anno_4
+Economía,25,8,2.1,2010–2014,anno_4
+Educación,22,6,1.9,2010–2014,anno_4
+Familia,11,4,0.9,2010–2014,anno_4
+Gobierno interior y regiones,146,12,12.5,2010–2014,anno_4
+Hacienda,211,17,18.0,2010–2014,anno_4
+Medio ambiente,32,3,2.7,2010–2014,anno_4
+Minería y energía,37,3,3.2,2010–2014,anno_4
+Obras públicas,5,4,0.4,2010–2014,anno_4
+Otro (código 16),5,2,0.4,2010–2014,anno_4
+Otro (código 23),5,2,0.4,2010–2014,anno_4
+Otro (código 26),3,1,0.3,2010–2014,anno_4
+Otro (código 27),1,1,0.1,2010–2014,anno_4
+Otro (código 32),6,1,0.5,2010–2014,anno_4
+Relaciones exteriores,22,20,1.9,2010–2014,anno_4
+Salud,70,8,6.0,2010–2014,anno_4
+Seguridad ciudadana,27,4,2.3,2010–2014,anno_4
+Sin boletín,230,0,19.7,2010–2014,anno_4
+Trabajo y previsión,11,8,0.9,2010–2014,anno_4
+Transportes,70,7,6.0,2010–2014,anno_4
+Vivienda,9,5,0.8,2010–2014,anno_4
+Agricultura,71,10,1.6,2010–2014,periodo_completo
+Ciencia y tecnología,114,9,2.5,2010–2014,periodo_completo
+Constitución y justicia,262,74,5.9,2010–2014,periodo_completo
+Cultura,25,13,0.6,2010–2014,periodo_completo
+Defensa,77,10,1.7,2010–2014,periodo_completo
+Deportes,19,8,0.4,2010–2014,periodo_completo
+Derechos humanos,6,6,0.1,2010–2014,periodo_completo
+Desarrollo social,14,4,0.3,2010–2014,periodo_completo
+Economía,205,39,4.6,2010–2014,periodo_completo
+Educación,199,35,4.4,2010–2014,periodo_completo
+Familia,42,10,0.9,2010–2014,periodo_completo
+Gobierno interior y regiones,307,49,6.9,2010–2014,periodo_completo
+Hacienda,933,58,20.8,2010–2014,periodo_completo
+Medio ambiente,58,8,1.3,2010–2014,periodo_completo
+Minería y energía,68,8,1.5,2010–2014,periodo_completo
+Obras públicas,13,7,0.3,2010–2014,periodo_completo
+Otro (código 16),12,6,0.3,2010–2014,periodo_completo
+Otro (código 23),6,3,0.1,2010–2014,periodo_completo
+Otro (código 26),9,2,0.2,2010–2014,periodo_completo
+Otro (código 27),1,1,0.0,2010–2014,periodo_completo
+Otro (código 32),11,4,0.2,2010–2014,periodo_completo
+Pesca,90,7,2.0,2010–2014,periodo_completo
+Probidad y transparencia,3,1,0.1,2010–2014,periodo_completo
+Relaciones exteriores,75,72,1.7,2010–2014,periodo_completo
+Salud,180,27,4.0,2010–2014,periodo_completo
+Seguridad ciudadana,32,8,0.7,2010–2014,periodo_completo
+Sin boletín,1379,0,30.8,2010–2014,periodo_completo
+Trabajo y previsión,95,43,2.1,2010–2014,periodo_completo
+Transportes,128,32,2.9,2010–2014,periodo_completo
+Vivienda,41,15,0.9,2010–2014,periodo_completo
+Agricultura,8,4,1.1,2014–2018,primer_anno
+Constitución y justicia,66,15,9.2,2014–2018,primer_anno
+Cultura,3,3,0.4,2014–2018,primer_anno
+Deportes,1,1,0.1,2014–2018,primer_anno
+Economía,3,1,0.4,2014–2018,primer_anno
+Educación,150,9,20.9,2014–2018,primer_anno
+Familia,1,1,0.1,2014–2018,primer_anno
+Gobierno interior y regiones,23,10,3.2,2014–2018,primer_anno
+Hacienda,174,15,24.2,2014–2018,primer_anno
+Medio ambiente,5,2,0.7,2014–2018,primer_anno
+Minería y energía,9,4,1.3,2014–2018,primer_anno
+Obras públicas,1,1,0.1,2014–2018,primer_anno
+Otro (código 32),1,1,0.1,2014–2018,primer_anno
+Pesca,6,3,0.8,2014–2018,primer_anno
+Relaciones exteriores,13,12,1.8,2014–2018,primer_anno
+Salud,9,1,1.3,2014–2018,primer_anno
+Seguridad ciudadana,10,4,1.4,2014–2018,primer_anno
+Sin boletín,202,0,28.1,2014–2018,primer_anno
+Trabajo y previsión,13,9,1.8,2014–2018,primer_anno
+Transportes,15,6,2.1,2014–2018,primer_anno
+Vivienda,6,3,0.8,2014–2018,primer_anno
+Agricultura,8,4,0.8,2014–2018,anno_1
+Ciencia y tecnología,2,2,0.2,2014–2018,anno_1
+Constitución y justicia,127,19,13.0,2014–2018,anno_1
+Cultura,9,4,0.9,2014–2018,anno_1
+Defensa,12,2,1.2,2014–2018,anno_1
+Deportes,5,2,0.5,2014–2018,anno_1
+Economía,3,1,0.3,2014–2018,anno_1
+Educación,225,16,23.1,2014–2018,anno_1
+Familia,1,1,0.1,2014–2018,anno_1
+Gobierno interior y regiones,31,14,3.2,2014–2018,anno_1
+Hacienda,179,19,18.4,2014–2018,anno_1
+Medio ambiente,5,2,0.5,2014–2018,anno_1
+Minería y energía,11,4,1.1,2014–2018,anno_1
+Obras públicas,1,1,0.1,2014–2018,anno_1
+Otro (código 16),4,3,0.4,2014–2018,anno_1
+Otro (código 32),1,1,0.1,2014–2018,anno_1
+Pesca,8,4,0.8,2014–2018,anno_1
+Relaciones exteriores,19,18,1.9,2014–2018,anno_1
+Salud,10,2,1.0,2014–2018,anno_1
+Seguridad ciudadana,15,5,1.5,2014–2018,anno_1
+Sin boletín,248,0,25.4,2014–2018,anno_1
+Trabajo y previsión,19,11,1.9,2014–2018,anno_1
+Transportes,23,8,2.4,2014–2018,anno_1
+Vivienda,9,5,0.9,2014–2018,anno_1
+Agricultura,9,3,0.8,2014–2018,anno_2
+Constitución y justicia,126,18,11.5,2014–2018,anno_2
+Cultura,15,12,1.4,2014–2018,anno_2
+Defensa,3,2,0.3,2014–2018,anno_2
+Deportes,4,3,0.4,2014–2018,anno_2
+Derechos humanos,10,5,0.9,2014–2018,anno_2
+Desarrollo social,1,1,0.1,2014–2018,anno_2
+Economía,45,5,4.1,2014–2018,anno_2
+Educación,115,13,10.5,2014–2018,anno_2
+Familia,2,1,0.2,2014–2018,anno_2
+Gobierno interior y regiones,27,12,2.5,2014–2018,anno_2
+Hacienda,245,11,22.3,2014–2018,anno_2
+Medio ambiente,3,1,0.3,2014–2018,anno_2
+Minería y energía,36,4,3.3,2014–2018,anno_2
+Obras públicas,3,2,0.3,2014–2018,anno_2
+Otro (código 23),1,1,0.1,2014–2018,anno_2
+Otro (código 26),3,1,0.3,2014–2018,anno_2
+Pesca,7,5,0.6,2014–2018,anno_2
+Relaciones exteriores,36,34,3.3,2014–2018,anno_2
+Salud,21,9,1.9,2014–2018,anno_2
+Seguridad ciudadana,1,1,0.1,2014–2018,anno_2
+Sin boletín,303,0,27.6,2014–2018,anno_2
+Trabajo y previsión,49,10,4.5,2014–2018,anno_2
+Transportes,17,6,1.5,2014–2018,anno_2
+Vivienda,15,11,1.4,2014–2018,anno_2
+Agricultura,1,1,0.1,2014–2018,anno_3
+Ciencia y tecnología,2,2,0.2,2014–2018,anno_3
+Constitución y justicia,96,17,7.7,2014–2018,anno_3
+Cultura,27,13,2.2,2014–2018,anno_3
+Defensa,7,4,0.6,2014–2018,anno_3
+Deportes,3,3,0.2,2014–2018,anno_3
+Derechos humanos,9,7,0.7,2014–2018,anno_3
+Desarrollo social,9,1,0.7,2014–2018,anno_3
+Economía,10,4,0.8,2014–2018,anno_3
+Educación,86,11,6.9,2014–2018,anno_3
+Familia,3,1,0.2,2014–2018,anno_3
+Gobierno interior y regiones,59,19,4.7,2014–2018,anno_3
+Hacienda,259,17,20.7,2014–2018,anno_3
+Medio ambiente,103,3,8.2,2014–2018,anno_3
+Minería y energía,25,6,2.0,2014–2018,anno_3
+Obras públicas,3,1,0.2,2014–2018,anno_3
+Otro (código 23),1,1,0.1,2014–2018,anno_3
+Pesca,12,5,1.0,2014–2018,anno_3
+Probidad y transparencia,1,1,0.1,2014–2018,anno_3
+Recursos hídricos,3,2,0.2,2014–2018,anno_3
+Relaciones exteriores,28,27,2.2,2014–2018,anno_3
+Salud,50,12,4.0,2014–2018,anno_3
+Seguridad ciudadana,6,1,0.5,2014–2018,anno_3
+Sin boletín,359,0,28.7,2014–2018,anno_3
+Trabajo y previsión,67,11,5.4,2014–2018,anno_3
+Transportes,8,5,0.6,2014–2018,anno_3
+Vivienda,12,4,1.0,2014–2018,anno_3
+Agricultura,24,1,2.1,2014–2018,anno_4
+Ciencia y tecnología,31,2,2.7,2014–2018,anno_4
+Constitución y justicia,61,12,5.3,2014–2018,anno_4
+Cultura,6,4,0.5,2014–2018,anno_4
+Defensa,9,5,0.8,2014–2018,anno_4
+Deportes,1,1,0.1,2014–2018,anno_4
+Derechos humanos,12,5,1.0,2014–2018,anno_4
+Desarrollo social,3,3,0.3,2014–2018,anno_4
+Economía,31,6,2.7,2014–2018,anno_4
+Educación,241,12,21.1,2014–2018,anno_4
+Familia,67,2,5.9,2014–2018,anno_4
+Gobierno interior y regiones,75,21,6.6,2014–2018,anno_4
+Hacienda,160,8,14.0,2014–2018,anno_4
+Medio ambiente,12,5,1.0,2014–2018,anno_4
+Minería y energía,9,3,0.8,2014–2018,anno_4
+Obras públicas,15,3,1.3,2014–2018,anno_4
+Otro (código 23),3,1,0.3,2014–2018,anno_4
+Pesca,4,3,0.3,2014–2018,anno_4
+Probidad y transparencia,2,2,0.2,2014–2018,anno_4
+Relaciones exteriores,20,18,1.7,2014–2018,anno_4
+Salud,16,5,1.4,2014–2018,anno_4
+Seguridad ciudadana,7,3,0.6,2014–2018,anno_4
+Sin boletín,278,0,24.3,2014–2018,anno_4
+Trabajo y previsión,32,13,2.8,2014–2018,anno_4
+Transportes,21,7,1.8,2014–2018,anno_4
+Vivienda,4,3,0.3,2014–2018,anno_4
+Agricultura,42,8,0.9,2014–2018,periodo_completo
+Ciencia y tecnología,35,5,0.8,2014–2018,periodo_completo
+Constitución y justicia,410,61,9.2,2014–2018,periodo_completo
+Cultura,57,30,1.3,2014–2018,periodo_completo
+Defensa,31,9,0.7,2014–2018,periodo_completo
+Deportes,13,6,0.3,2014–2018,periodo_completo
+Derechos humanos,31,15,0.7,2014–2018,periodo_completo
+Desarrollo social,13,4,0.3,2014–2018,periodo_completo
+Economía,89,12,2.0,2014–2018,periodo_completo
+Educación,667,49,14.9,2014–2018,periodo_completo
+Familia,73,4,1.6,2014–2018,periodo_completo
+Gobierno interior y regiones,192,59,4.3,2014–2018,periodo_completo
+Hacienda,843,52,18.9,2014–2018,periodo_completo
+Medio ambiente,123,10,2.8,2014–2018,periodo_completo
+Minería y energía,81,13,1.8,2014–2018,periodo_completo
+Obras públicas,22,7,0.5,2014–2018,periodo_completo
+Otro (código 16),4,3,0.1,2014–2018,periodo_completo
+Otro (código 23),5,2,0.1,2014–2018,periodo_completo
+Otro (código 26),3,1,0.1,2014–2018,periodo_completo
+Otro (código 32),1,1,0.0,2014–2018,periodo_completo
+Pesca,31,13,0.7,2014–2018,periodo_completo
+Probidad y transparencia,3,3,0.1,2014–2018,periodo_completo
+Recursos hídricos,3,2,0.1,2014–2018,periodo_completo
+Relaciones exteriores,103,97,2.3,2014–2018,periodo_completo
+Salud,97,26,2.2,2014–2018,periodo_completo
+Seguridad ciudadana,29,9,0.6,2014–2018,periodo_completo
+Sin boletín,1188,0,26.6,2014–2018,periodo_completo
+Trabajo y previsión,167,40,3.7,2014–2018,periodo_completo
+Transportes,69,23,1.5,2014–2018,periodo_completo
+Vivienda,40,19,0.9,2014–2018,periodo_completo
+Agricultura,1,1,0.1,2018–2022,primer_anno
+Ciencia y tecnología,2,2,0.2,2018–2022,primer_anno
+Constitución y justicia,84,21,9.2,2018–2022,primer_anno
+Cultura,33,15,3.6,2018–2022,primer_anno
+Defensa,4,3,0.4,2018–2022,primer_anno
+Deportes,7,2,0.8,2018–2022,primer_anno
+Derechos humanos,1,1,0.1,2018–2022,primer_anno
+Desarrollo social,3,2,0.3,2018–2022,primer_anno
+Economía,20,3,2.2,2018–2022,primer_anno
+Educación,24,8,2.6,2018–2022,primer_anno
+Familia,1,1,0.1,2018–2022,primer_anno
+Gobierno interior y regiones,29,4,3.2,2018–2022,primer_anno
+Hacienda,236,5,25.7,2018–2022,primer_anno
+Medio ambiente,6,5,0.7,2018–2022,primer_anno
+Minería y energía,1,1,0.1,2018–2022,primer_anno
+Otro (código 34),1,1,0.1,2018–2022,primer_anno
+Pesca,17,3,1.9,2018–2022,primer_anno
+Probidad y transparencia,2,2,0.2,2018–2022,primer_anno
+Recursos hídricos,1,1,0.1,2018–2022,primer_anno
+Relaciones exteriores,19,19,2.1,2018–2022,primer_anno
+Salud,14,4,1.5,2018–2022,primer_anno
+Seguridad ciudadana,4,1,0.4,2018–2022,primer_anno
+Sin boletín,351,0,38.2,2018–2022,primer_anno
+Trabajo y previsión,51,10,5.6,2018–2022,primer_anno
+Transportes,5,3,0.5,2018–2022,primer_anno
+Vivienda,1,1,0.1,2018–2022,primer_anno
+Agricultura,2,2,0.2,2018–2022,anno_1
+Ciencia y tecnología,2,2,0.2,2018–2022,anno_1
+Constitución y justicia,120,27,10.4,2018–2022,anno_1
+Cultura,33,15,2.9,2018–2022,anno_1
+Defensa,4,3,0.3,2018–2022,anno_1
+Deportes,9,4,0.8,2018–2022,anno_1
+Derechos humanos,4,3,0.3,2018–2022,anno_1
+Desarrollo social,11,3,1.0,2018–2022,anno_1
+Economía,21,3,1.8,2018–2022,anno_1
+Educación,30,12,2.6,2018–2022,anno_1
+Familia,1,1,0.1,2018–2022,anno_1
+Gobierno interior y regiones,73,6,6.4,2018–2022,anno_1
+Hacienda,252,8,21.9,2018–2022,anno_1
+Medio ambiente,6,5,0.5,2018–2022,anno_1
+Minería y energía,1,1,0.1,2018–2022,anno_1
+Otro (código 20),1,1,0.1,2018–2022,anno_1
+Otro (código 27),1,1,0.1,2018–2022,anno_1
+Otro (código 34),1,1,0.1,2018–2022,anno_1
+Pesca,19,3,1.7,2018–2022,anno_1
+Probidad y transparencia,2,2,0.2,2018–2022,anno_1
+Recursos hídricos,1,1,0.1,2018–2022,anno_1
+Relaciones exteriores,19,19,1.7,2018–2022,anno_1
+Salud,17,6,1.5,2018–2022,anno_1
+Seguridad ciudadana,9,4,0.8,2018–2022,anno_1
+Sin boletín,432,0,37.6,2018–2022,anno_1
+Trabajo y previsión,68,11,5.9,2018–2022,anno_1
+Transportes,8,6,0.7,2018–2022,anno_1
+Vivienda,2,2,0.2,2018–2022,anno_1
+Agricultura,6,4,0.4,2018–2022,anno_2
+Ciencia y tecnología,2,1,0.1,2018–2022,anno_2
+Constitución y justicia,147,26,10.2,2018–2022,anno_2
+Cultura,22,15,1.5,2018–2022,anno_2
+Defensa,4,1,0.3,2018–2022,anno_2
+Deportes,3,3,0.2,2018–2022,anno_2
+Derechos humanos,2,1,0.1,2018–2022,anno_2
+Desarrollo social,16,4,1.1,2018–2022,anno_2
+Economía,49,11,3.4,2018–2022,anno_2
+Educación,25,9,1.7,2018–2022,anno_2
+Familia,55,2,3.8,2018–2022,anno_2
+Gobierno interior y regiones,22,5,1.5,2018–2022,anno_2
+Hacienda,275,12,19.2,2018–2022,anno_2
+Medio ambiente,15,4,1.0,2018–2022,anno_2
+Minería y energía,16,6,1.1,2018–2022,anno_2
+Otro (código 34),18,3,1.3,2018–2022,anno_2
+Pesca,18,4,1.3,2018–2022,anno_2
+Probidad y transparencia,1,1,0.1,2018–2022,anno_2
+Recursos hídricos,4,1,0.3,2018–2022,anno_2
+Relaciones exteriores,8,8,0.6,2018–2022,anno_2
+Salud,30,7,2.1,2018–2022,anno_2
+Seguridad ciudadana,33,3,2.3,2018–2022,anno_2
+Sin boletín,508,0,35.4,2018–2022,anno_2
+Trabajo y previsión,109,12,7.6,2018–2022,anno_2
+Transportes,30,7,2.1,2018–2022,anno_2
+Vivienda,17,3,1.2,2018–2022,anno_2
+Agricultura,1,1,0.1,2018–2022,anno_3
+Constitución y justicia,171,45,11.6,2018–2022,anno_3
+Cultura,6,4,0.4,2018–2022,anno_3
+Defensa,4,3,0.3,2018–2022,anno_3
+Deportes,7,6,0.5,2018–2022,anno_3
+Derechos humanos,15,5,1.0,2018–2022,anno_3
+Desarrollo social,40,6,2.7,2018–2022,anno_3
+Economía,46,13,3.1,2018–2022,anno_3
+Educación,65,16,4.4,2018–2022,anno_3
+Familia,7,3,0.5,2018–2022,anno_3
+Gobierno interior y regiones,76,17,5.1,2018–2022,anno_3
+Hacienda,317,14,21.5,2018–2022,anno_3
+Medio ambiente,6,3,0.4,2018–2022,anno_3
+Minería y energía,21,3,1.4,2018–2022,anno_3
+Otro (código 27),2,1,0.1,2018–2022,anno_3
+Otro (código 34),3,2,0.2,2018–2022,anno_3
+Pesca,11,5,0.7,2018–2022,anno_3
+Recursos hídricos,5,2,0.3,2018–2022,anno_3
+Relaciones exteriores,6,6,0.4,2018–2022,anno_3
+Salud,54,15,3.7,2018–2022,anno_3
+Seguridad ciudadana,31,6,2.1,2018–2022,anno_3
+Sin boletín,452,0,30.6,2018–2022,anno_3
+Trabajo y previsión,96,20,6.5,2018–2022,anno_3
+Transportes,22,15,1.5,2018–2022,anno_3
+Vivienda,12,4,0.8,2018–2022,anno_3
+Agricultura,13,5,1.0,2018–2022,anno_4
+Ciencia y tecnología,4,1,0.3,2018–2022,anno_4
+Constitución y justicia,101,32,7.9,2018–2022,anno_4
+Cultura,19,12,1.5,2018–2022,anno_4
+Defensa,8,2,0.6,2018–2022,anno_4
+Deportes,15,11,1.2,2018–2022,anno_4
+Derechos humanos,18,1,1.4,2018–2022,anno_4
+Desarrollo social,7,3,0.6,2018–2022,anno_4
+Economía,29,16,2.3,2018–2022,anno_4
+Educación,31,13,2.4,2018–2022,anno_4
+Familia,55,5,4.3,2018–2022,anno_4
+Gobierno interior y regiones,54,24,4.2,2018–2022,anno_4
+Hacienda,162,18,12.7,2018–2022,anno_4
+Medio ambiente,77,11,6.1,2018–2022,anno_4
+Minería y energía,18,3,1.4,2018–2022,anno_4
+Obras públicas,10,2,0.8,2018–2022,anno_4
+Otro (código 20),2,1,0.2,2018–2022,anno_4
+Otro (código 34),8,4,0.6,2018–2022,anno_4
+Otro (código 35),1,1,0.1,2018–2022,anno_4
+Pesca,15,7,1.2,2018–2022,anno_4
+Probidad y transparencia,2,1,0.2,2018–2022,anno_4
+Relaciones exteriores,23,23,1.8,2018–2022,anno_4
+Salud,77,23,6.1,2018–2022,anno_4
+Seguridad ciudadana,8,4,0.6,2018–2022,anno_4
+Sin boletín,417,0,32.8,2018–2022,anno_4
+Trabajo y previsión,75,21,5.9,2018–2022,anno_4
+Transportes,16,8,1.3,2018–2022,anno_4
+Vivienda,6,4,0.5,2018–2022,anno_4
+Agricultura,22,10,0.4,2018–2022,periodo_completo
+Ciencia y tecnología,8,4,0.2,2018–2022,periodo_completo
+Constitución y justicia,539,118,10.1,2018–2022,periodo_completo
+Cultura,80,44,1.5,2018–2022,periodo_completo
+Defensa,20,8,0.4,2018–2022,periodo_completo
+Deportes,34,22,0.6,2018–2022,periodo_completo
+Derechos humanos,39,9,0.7,2018–2022,periodo_completo
+Desarrollo social,74,13,1.4,2018–2022,periodo_completo
+Economía,145,35,2.7,2018–2022,periodo_completo
+Educación,151,44,2.8,2018–2022,periodo_completo
+Familia,118,11,2.2,2018–2022,periodo_completo
+Gobierno interior y regiones,225,47,4.2,2018–2022,periodo_completo
+Hacienda,1006,51,18.9,2018–2022,periodo_completo
+Medio ambiente,104,21,2.0,2018–2022,periodo_completo
+Minería y energía,56,13,1.1,2018–2022,periodo_completo
+Obras públicas,10,2,0.2,2018–2022,periodo_completo
+Otro (código 20),3,2,0.1,2018–2022,periodo_completo
+Otro (código 27),3,1,0.1,2018–2022,periodo_completo
+Otro (código 34),30,8,0.6,2018–2022,periodo_completo
+Otro (código 35),1,1,0.0,2018–2022,periodo_completo
+Pesca,63,16,1.2,2018–2022,periodo_completo
+Probidad y transparencia,5,4,0.1,2018–2022,periodo_completo
+Recursos hídricos,10,4,0.2,2018–2022,periodo_completo
+Relaciones exteriores,56,56,1.1,2018–2022,periodo_completo
+Salud,178,44,3.3,2018–2022,periodo_completo
+Seguridad ciudadana,81,14,1.5,2018–2022,periodo_completo
+Sin boletín,1809,0,33.9,2018–2022,periodo_completo
+Trabajo y previsión,348,58,6.5,2018–2022,periodo_completo
+Transportes,76,32,1.4,2018–2022,periodo_completo
+Vivienda,37,11,0.7,2018–2022,periodo_completo
+Agricultura,3,2,0.3,2022–2026,primer_anno
+Constitución y justicia,53,22,5.1,2022–2026,primer_anno
+Cultura,7,3,0.7,2022–2026,primer_anno
+Defensa,1,1,0.1,2022–2026,primer_anno
+Deportes,4,4,0.4,2022–2026,primer_anno
+Derechos humanos,7,7,0.7,2022–2026,primer_anno
+Economía,9,3,0.9,2022–2026,primer_anno
+Educación,40,9,3.9,2022–2026,primer_anno
+Familia,4,2,0.4,2022–2026,primer_anno
+Gobierno interior y regiones,14,10,1.4,2022–2026,primer_anno
+Hacienda,313,12,30.3,2022–2026,primer_anno
+Medio ambiente,16,3,1.6,2022–2026,primer_anno
+Minería y energía,15,3,1.5,2022–2026,primer_anno
+Obras públicas,2,2,0.2,2022–2026,primer_anno
+Otro (código 34),12,3,1.2,2022–2026,primer_anno
+Otro (código 35),5,3,0.5,2022–2026,primer_anno
+Pesca,9,4,0.9,2022–2026,primer_anno
+Relaciones exteriores,9,8,0.9,2022–2026,primer_anno
+Salud,23,9,2.2,2022–2026,primer_anno
+Seguridad ciudadana,12,3,1.2,2022–2026,primer_anno
+Sin boletín,431,0,41.8,2022–2026,primer_anno
+Trabajo y previsión,29,11,2.8,2022–2026,primer_anno
+Transportes,11,4,1.1,2022–2026,primer_anno
+Vivienda,3,2,0.3,2022–2026,primer_anno
+Agricultura,3,2,0.2,2022–2026,anno_1
+Constitución y justicia,75,28,5.7,2022–2026,anno_1
+Cultura,8,4,0.6,2022–2026,anno_1
+Defensa,2,2,0.2,2022–2026,anno_1
+Deportes,5,5,0.4,2022–2026,anno_1
+Derechos humanos,7,7,0.5,2022–2026,anno_1
+Economía,13,6,1.0,2022–2026,anno_1
+Educación,44,10,3.3,2022–2026,anno_1
+Familia,4,2,0.3,2022–2026,anno_1
+Gobierno interior y regiones,19,13,1.4,2022–2026,anno_1
+Hacienda,351,17,26.5,2022–2026,anno_1
+Medio ambiente,55,4,4.2,2022–2026,anno_1
+Minería y energía,18,4,1.4,2022–2026,anno_1
+Obras públicas,2,2,0.2,2022–2026,anno_1
+Otro (código 27),3,1,0.2,2022–2026,anno_1
+Otro (código 34),17,4,1.3,2022–2026,anno_1
+Otro (código 35),9,4,0.7,2022–2026,anno_1
+Pesca,13,5,1.0,2022–2026,anno_1
+Relaciones exteriores,12,11,0.9,2022–2026,anno_1
+Salud,32,13,2.4,2022–2026,anno_1
+Seguridad ciudadana,17,5,1.3,2022–2026,anno_1
+Sin boletín,562,0,42.4,2022–2026,anno_1
+Trabajo y previsión,32,12,2.4,2022–2026,anno_1
+Transportes,17,6,1.3,2022–2026,anno_1
+Vivienda,5,4,0.4,2022–2026,anno_1
+Agricultura,13,3,0.7,2022–2026,anno_2
+Ciencia y tecnología,1,1,0.1,2022–2026,anno_2
+Constitución y justicia,94,27,5.1,2022–2026,anno_2
+Cultura,14,8,0.8,2022–2026,anno_2
+Defensa,1,1,0.1,2022–2026,anno_2
+Deportes,11,6,0.6,2022–2026,anno_2
+Derechos humanos,2,2,0.1,2022–2026,anno_2
+Economía,19,9,1.0,2022–2026,anno_2
+Educación,12,8,0.7,2022–2026,anno_2
+Familia,6,3,0.3,2022–2026,anno_2
+Gobierno interior y regiones,40,19,2.2,2022–2026,anno_2
+Hacienda,569,13,31.1,2022–2026,anno_2
+Medio ambiente,15,9,0.8,2022–2026,anno_2
+Minería y energía,16,4,0.9,2022–2026,anno_2
+Obras públicas,1,1,0.1,2022–2026,anno_2
+Otro (código 16),7,1,0.4,2022–2026,anno_2
+Otro (código 34),19,7,1.0,2022–2026,anno_2
+Otro (código 35),1,1,0.1,2022–2026,anno_2
+Otro (código 37),2,1,0.1,2022–2026,anno_2
+Pesca,10,5,0.5,2022–2026,anno_2
+Probidad y transparencia,3,2,0.2,2022–2026,anno_2
+Recursos hídricos,5,3,0.3,2022–2026,anno_2
+Relaciones exteriores,17,17,0.9,2022–2026,anno_2
+Salud,20,12,1.1,2022–2026,anno_2
+Seguridad ciudadana,97,10,5.3,2022–2026,anno_2
+Sin boletín,703,0,38.4,2022–2026,anno_2
+Trabajo y previsión,91,12,5.0,2022–2026,anno_2
+Transportes,18,11,1.0,2022–2026,anno_2
+Vivienda,25,9,1.4,2022–2026,anno_2
+Agricultura,24,10,1.3,2022–2026,anno_3
+Ciencia y tecnología,8,2,0.4,2022–2026,anno_3
+Constitución y justicia,105,21,5.5,2022–2026,anno_3
+Cultura,16,13,0.8,2022–2026,anno_3
+Defensa,7,4,0.4,2022–2026,anno_3
+Deportes,8,5,0.4,2022–2026,anno_3
+Derechos humanos,11,4,0.6,2022–2026,anno_3
+Desarrollo social,6,1,0.3,2022–2026,anno_3
+Economía,33,6,1.7,2022–2026,anno_3
+Educación,43,9,2.3,2022–2026,anno_3
+Familia,9,5,0.5,2022–2026,anno_3
+Gobierno interior y regiones,43,13,2.3,2022–2026,anno_3
+Hacienda,695,13,36.7,2022–2026,anno_3
+Medio ambiente,30,6,1.6,2022–2026,anno_3
+Minería y energía,22,6,1.2,2022–2026,anno_3
+Obras públicas,24,2,1.3,2022–2026,anno_3
+Otro (código 16),1,1,0.1,2022–2026,anno_3
+Otro (código 34),4,3,0.2,2022–2026,anno_3
+Otro (código 35),3,3,0.2,2022–2026,anno_3
+Otro (código 37),2,1,0.1,2022–2026,anno_3
+Pesca,10,3,0.5,2022–2026,anno_3
+Probidad y transparencia,5,1,0.3,2022–2026,anno_3
+Recursos hídricos,11,4,0.6,2022–2026,anno_3
+Relaciones exteriores,23,23,1.2,2022–2026,anno_3
+Salud,30,11,1.6,2022–2026,anno_3
+Seguridad ciudadana,50,8,2.6,2022–2026,anno_3
+Sin boletín,559,0,29.5,2022–2026,anno_3
+Trabajo y previsión,64,9,3.4,2022–2026,anno_3
+Transportes,29,11,1.5,2022–2026,anno_3
+Vivienda,18,6,1.0,2022–2026,anno_3
+Agricultura,5,5,0.3,2022–2026,anno_4
+Ciencia y tecnología,17,1,1.2,2022–2026,anno_4
+Constitución y justicia,90,28,6.3,2022–2026,anno_4
+Cultura,7,3,0.5,2022–2026,anno_4
+Defensa,25,2,1.7,2022–2026,anno_4
+Deportes,1,1,0.1,2022–2026,anno_4
+Derechos humanos,5,4,0.3,2022–2026,anno_4
+Desarrollo social,41,1,2.9,2022–2026,anno_4
+Economía,88,5,6.2,2022–2026,anno_4
+Educación,154,12,10.8,2022–2026,anno_4
+Familia,4,1,0.3,2022–2026,anno_4
+Gobierno interior y regiones,37,11,2.6,2022–2026,anno_4
+Hacienda,235,11,16.4,2022–2026,anno_4
+Medio ambiente,15,6,1.0,2022–2026,anno_4
+Minería y energía,6,1,0.4,2022–2026,anno_4
+Obras públicas,6,3,0.4,2022–2026,anno_4
+Otro (código 34),7,4,0.5,2022–2026,anno_4
+Otro (código 35),2,2,0.1,2022–2026,anno_4
+Otro (código 37),3,1,0.2,2022–2026,anno_4
+Pesca,8,2,0.6,2022–2026,anno_4
+Probidad y transparencia,3,2,0.2,2022–2026,anno_4
+Recursos hídricos,2,1,0.1,2022–2026,anno_4
+Relaciones exteriores,17,17,1.2,2022–2026,anno_4
+Salud,18,7,1.3,2022–2026,anno_4
+Seguridad ciudadana,27,8,1.9,2022–2026,anno_4
+Sin boletín,529,0,37.0,2022–2026,anno_4
+Trabajo y previsión,32,9,2.2,2022–2026,anno_4
+Transportes,23,17,1.6,2022–2026,anno_4
+Vivienda,23,9,1.6,2022–2026,anno_4
+Agricultura,45,15,0.7,2022–2026,periodo_completo
+Ciencia y tecnología,26,3,0.4,2022–2026,periodo_completo
+Constitución y justicia,364,93,5.6,2022–2026,periodo_completo
+Cultura,45,26,0.7,2022–2026,periodo_completo
+Defensa,35,8,0.5,2022–2026,periodo_completo
+Deportes,25,13,0.4,2022–2026,periodo_completo
+Derechos humanos,25,16,0.4,2022–2026,periodo_completo
+Desarrollo social,47,2,0.7,2022–2026,periodo_completo
+Economía,153,20,2.4,2022–2026,periodo_completo
+Educación,253,33,3.9,2022–2026,periodo_completo
+Familia,23,10,0.4,2022–2026,periodo_completo
+Gobierno interior y regiones,139,54,2.1,2022–2026,periodo_completo
+Hacienda,1850,52,28.5,2022–2026,periodo_completo
+Medio ambiente,115,20,1.8,2022–2026,periodo_completo
+Minería y energía,62,15,1.0,2022–2026,periodo_completo
+Obras públicas,33,7,0.5,2022–2026,periodo_completo
+Otro (código 16),8,2,0.1,2022–2026,periodo_completo
+Otro (código 27),3,1,0.0,2022–2026,periodo_completo
+Otro (código 34),47,12,0.7,2022–2026,periodo_completo
+Otro (código 35),15,8,0.2,2022–2026,periodo_completo
+Otro (código 37),7,3,0.1,2022–2026,periodo_completo
+Pesca,41,13,0.6,2022–2026,periodo_completo
+Probidad y transparencia,11,5,0.2,2022–2026,periodo_completo
+Recursos hídricos,18,7,0.3,2022–2026,periodo_completo
+Relaciones exteriores,69,68,1.1,2022–2026,periodo_completo
+Salud,100,38,1.5,2022–2026,periodo_completo
+Seguridad ciudadana,191,28,2.9,2022–2026,periodo_completo
+Sin boletín,2353,0,36.3,2022–2026,periodo_completo
+Trabajo y previsión,219,39,3.4,2022–2026,periodo_completo
+Transportes,87,41,1.3,2022–2026,periodo_completo
+Vivienda,71,23,1.1,2022–2026,periodo_completo
+Agricultura,1,1,0.1,2026–2030,primer_anno
+Ciencia y tecnología,4,3,0.3,2026–2030,primer_anno
+Constitución y justicia,50,20,3.1,2026–2030,primer_anno
+Cultura,7,3,0.4,2026–2030,primer_anno
+Defensa,2,1,0.1,2026–2030,primer_anno
+Deportes,12,2,0.8,2026–2030,primer_anno
+Desarrollo social,10,3,0.6,2026–2030,primer_anno
+Economía,9,3,0.6,2026–2030,primer_anno
+Educación,58,5,3.6,2026–2030,primer_anno
+Familia,8,3,0.5,2026–2030,primer_anno
+Gobierno interior y regiones,29,12,1.8,2026–2030,primer_anno
+Hacienda,792,8,49.8,2026–2030,primer_anno
+Medio ambiente,11,6,0.7,2026–2030,primer_anno
+Minería y energía,21,2,1.3,2026–2030,primer_anno
+Otro (código 34),1,1,0.1,2026–2030,primer_anno
+Otro (código 35),4,4,0.3,2026–2030,primer_anno
+Otro (código 37),1,1,0.1,2026–2030,primer_anno
+Probidad y transparencia,1,1,0.1,2026–2030,primer_anno
+Recursos hídricos,5,3,0.3,2026–2030,primer_anno
+Relaciones exteriores,12,12,0.8,2026–2030,primer_anno
+Salud,2,2,0.1,2026–2030,primer_anno
+Seguridad ciudadana,40,12,2.5,2026–2030,primer_anno
+Sin boletín,445,0,28.0,2026–2030,primer_anno
+Trabajo y previsión,36,6,2.3,2026–2030,primer_anno
+Transportes,9,8,0.6,2026–2030,primer_anno
+Vivienda,20,8,1.3,2026–2030,primer_anno
+Agricultura,1,1,0.1,2026–2030,anno_1
+Ciencia y tecnología,4,3,0.3,2026–2030,anno_1
+Constitución y justicia,50,20,3.1,2026–2030,anno_1
+Cultura,7,3,0.4,2026–2030,anno_1
+Defensa,2,1,0.1,2026–2030,anno_1
+Deportes,12,2,0.8,2026–2030,anno_1
+Desarrollo social,10,3,0.6,2026–2030,anno_1
+Economía,9,3,0.6,2026–2030,anno_1
+Educación,58,5,3.6,2026–2030,anno_1
+Familia,8,3,0.5,2026–2030,anno_1
+Gobierno interior y regiones,29,12,1.8,2026–2030,anno_1
+Hacienda,792,8,49.8,2026–2030,anno_1
+Medio ambiente,11,6,0.7,2026–2030,anno_1
+Minería y energía,21,2,1.3,2026–2030,anno_1
+Otro (código 34),1,1,0.1,2026–2030,anno_1
+Otro (código 35),4,4,0.3,2026–2030,anno_1
+Otro (código 37),1,1,0.1,2026–2030,anno_1
+Probidad y transparencia,1,1,0.1,2026–2030,anno_1
+Recursos hídricos,5,3,0.3,2026–2030,anno_1
+Relaciones exteriores,12,12,0.8,2026–2030,anno_1
+Salud,2,2,0.1,2026–2030,anno_1
+Seguridad ciudadana,40,12,2.5,2026–2030,anno_1
+Sin boletín,445,0,28.0,2026–2030,anno_1
+Trabajo y previsión,36,6,2.3,2026–2030,anno_1
+Transportes,9,8,0.6,2026–2030,anno_1
+Vivienda,20,8,1.3,2026–2030,anno_1

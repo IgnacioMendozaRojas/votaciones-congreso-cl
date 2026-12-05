@@ -363,7 +363,7 @@ def calcular(dest: Path = HIST) -> pd.DataFrame:
 def main(argv=None):
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ap = argparse.ArgumentParser()
-    ap.add_argument("accion", choices=["listados", "metricas", "todo"])
+    ap.add_argument("accion", choices=["listados", "metricas", "todo", "proyectos", "votos", "diputados"])
     ap.add_argument("--desde", type=int, default=2002)
     ap.add_argument("--hasta", type=int, default=dt.date.today().year)
     a = ap.parse_args(argv)
@@ -373,7 +373,205 @@ def main(argv=None):
         descargar_nombres_top(v)
     if a.accion in ("metricas", "todo"):
         calcular()
+    if a.accion == "votos":
+        for anno in range(a.desde, a.hasta + 1):
+            descargar_votos(anno)
+    if a.accion == "diputados":
+        descargar_diputados()
+    if a.accion == "proyectos":
+        calcular()
+        calcular_proyectos()
 
 
 if __name__ == "__main__":
     main()
+
+
+# ================================================================== fase 2: proyectos
+# Fuentes: ficha de cada boletín en la API de la Cámara (ingreso, mensaje/moción, cámara de
+# origen; se descarga en Actions) y número/fecha de publicación de la ley desde el Senado
+# (tramitacion.senado.cl/wspublico, bloquea a GitHub: se carga desde el navegador a
+# data/historico/leyes.csv).
+
+def descargar_proyectos(v: pd.DataFrame, api=None, dest: Path = HIST, minutos: int = 280) -> pd.DataFrame:
+    """Ficha de todos los boletines votados. Reanudable: si se corta, la siguiente corrida sigue."""
+    from .api import CamaraAPI
+    api = api or CamaraAPI(pause=0.2)
+    ruta = dest / "proyectos.csv"
+    old = _leer(ruta)
+    hechos = set(old["boletin"]) if not old.empty else set()
+    pend = [b for b in v["boletin"].dropna().unique() if b not in hechos]
+    fin = dt.datetime.now() + dt.timedelta(minutes=minutos)
+    filas = []
+    for k, b in enumerate(pend):
+        if dt.datetime.now() > fin:
+            log.warning("Tiempo agotado: quedan %s boletines para la próxima corrida", len(pend) - k)
+            break
+        try:
+            p = parse.proyecto(api.proyecto(b))
+            filas.append({"boletin": b, "nombre": p.get("nombre"), "fecha_ingreso": p.get("fecha_ingreso"),
+                          "tipo_iniciativa": p.get("tipo_iniciativa"), "camara_origen": p.get("camara_origen")})
+        except Exception as e:
+            log.error("Proyecto %s: %s", b, e)
+        if k % 200 == 0:
+            log.info("Proyectos: %s/%s", k, len(pend))
+    out = pd.concat([old, pd.DataFrame(filas)]) if not old.empty else pd.DataFrame(filas)
+    out.to_csv(ruta, index=False)
+    return out
+
+
+DEF.update({
+    "proyectos_votados": "Boletines (proyectos) con al menos una votación en Sala en la ventana",
+    "pct_proyectos_mensaje": "% de esos proyectos que son mensaje (iniciativa del Ejecutivo)",
+    "pct_votaciones_mensaje": "% de las votaciones con boletín que son de un mensaje",
+    "dias_ingreso_1a_votacion_mediana": "Mediana de días entre el ingreso y la 1.ª votación en Sala de la Cámara (proyectos cuya 1.ª votación cae en la ventana)",
+    "dias_ingreso_1a_votacion_p75": "Percentil 75 de esos días",
+    "leyes_publicadas": "Leyes publicadas en el Diario Oficial dentro de la ventana, de proyectos votados en la Cámara",
+    "pct_leyes_mensaje": "% de esas leyes que nacieron de un mensaje",
+    "dias_ingreso_a_ley_mediana": "Mediana de días entre el ingreso del proyecto y su publicación como ley (leyes publicadas en la ventana)",
+    "dias_ingreso_a_ley_p75": "Percentil 75 de esos días",
+    "pct_votaciones_sin_boletin": "% de votaciones sin boletín (no se les puede asignar tema)",
+})
+
+
+def _dias(a, b) -> pd.Series:
+    return (pd.to_datetime(b, errors="coerce") - pd.to_datetime(a, errors="coerce")).dt.days
+
+
+def calcular_proyectos(dest: Path = HIST) -> pd.DataFrame:
+    """Métricas de la fase 2, en el mismo formato que metricas_periodo.csv (se agregan ahí)."""
+    from .analysis import tema_de
+    v = _leer(dest / "votaciones_tratadas.csv")
+    leyes = _leer(dest / "leyes.csv")
+    p = _leer(dest / "proyectos.csv")
+    if p.empty and not leyes.empty:  # la ficha del Senado trae ingreso e iniciativa de todos
+        p = leyes.rename(columns={"fecha_ingreso_senado": "fecha_ingreso", "iniciativa": "tipo_iniciativa"})[
+            ["boletin", "fecha_ingreso", "tipo_iniciativa", "camara_origen"]]
+    if not leyes.empty:  # solo leyes: los decretos (tratados) se publican por otra vía
+        leyes = leyes[leyes["tipo_norma"].eq("Ley")]
+    if v.empty or p.empty:
+        raise SystemExit("Faltan votaciones_tratadas.csv y proyectos.csv/leyes.csv")
+    v["fecha"] = pd.to_datetime(v["fecha"])
+    p["mensaje"] = p["tipo_iniciativa"].fillna("").str.lower().str.startswith("mensaje")
+    primera = v.dropna(subset=["boletin"]).groupby("boletin")["fecha"].min().rename("fecha_1a_votacion")
+    p = p.merge(primera, on="boletin", how="left")
+    p["dias_1a_votacion"] = _dias(p["fecha_ingreso"], p["fecha_1a_votacion"])
+    # 4 boletines tienen una votación anterior a su fecha de ingreso (dato inconsistente): se excluyen
+    p.loc[p["dias_1a_votacion"] < 0, "dias_1a_votacion"] = np.nan
+    if not leyes.empty:
+        p = p.merge(leyes[["boletin", "numero_ley", "fecha_publicacion"]], on="boletin", how="left")
+    else:
+        p["numero_ley"] = p["fecha_publicacion"] = None
+    p["dias_a_ley"] = _dias(p["fecha_ingreso"], p["fecha_publicacion"])
+    p["tema"] = p["boletin"].map(tema_de)
+    p.to_csv(dest / "proyectos_tratados.csv", index=False)
+    v = v.merge(p[["boletin", "mensaje"]], on="boletin", how="left")
+
+    per = tabla_periodos().set_index("periodo")
+    filas, temas = [], []
+    for (pe, w), g in ventanas(v).items():
+        d0, d1 = g["fecha"].min(), g["fecha"].max()
+        pv = p[p["boletin"].isin(g["boletin"].dropna())]
+        nuevos = p[p["fecha_1a_votacion"].between(d0, d1)]
+        pub = pd.to_datetime(p["fecha_publicacion"], errors="coerce")
+        lw = p[pub.between(d0.normalize(), d1.normalize() + pd.Timedelta(days=1))]
+        m = {
+            "proyectos_votados": len(pv),
+            "pct_proyectos_mensaje": _pct(pv["mensaje"].mean()),
+            "pct_votaciones_mensaje": _pct(g.loc[g["boletin"].notna(), "mensaje"].mean()),
+            "dias_ingreso_1a_votacion_mediana": nuevos["dias_1a_votacion"].median(),
+            "dias_ingreso_1a_votacion_p75": nuevos["dias_1a_votacion"].quantile(.75),
+            "pct_votaciones_sin_boletin": _pct(g["boletin"].isna().mean()),
+        }
+        if not leyes.empty:
+            m.update({"leyes_publicadas": len(lw), "pct_leyes_mensaje": _pct(lw["mensaje"].mean()),
+                      "dias_ingreso_a_ley_mediana": lw["dias_a_ley"].median(),
+                      "dias_ingreso_a_ley_p75": lw["dias_a_ley"].quantile(.75)})
+        for k, val in m.items():
+            filas.append({"periodo": pe, "sistema": per.loc[pe, "sistema"], "gobierno": per.loc[pe, "gobierno"],
+                          "ventana": w, "desde": d0.date(), "hasta": d1.date(), "metrica": k,
+                          "valor": val if not isinstance(val, float) else round(val, 1),
+                          "definicion": DEF.get(k, ""),
+                          "fuente": "API Cámara (votaciones y fichas) + Senado (leyes publicadas)"})
+        gt = g.assign(tema=g["boletin"].map(tema_de))
+        t = (gt.groupby("tema").agg(votaciones=("votacion_id", "size"), proyectos=("boletin", "nunique"))
+               .assign(pct_votaciones=lambda x: (100 * x["votaciones"] / len(g)).round(1)).reset_index())
+        temas.append(t.assign(periodo=pe, ventana=w))
+    out = pd.DataFrame(filas)
+    base = _leer(dest / "metricas_periodo.csv")
+    if not base.empty:
+        base = base[~base["metrica"].isin(out["metrica"].unique())]
+        out = pd.concat([base, out], ignore_index=True)
+    out.to_csv(dest / "metricas_periodo.csv", index=False)
+    pd.concat(temas).to_csv(dest / "temas_periodo.csv", index=False)
+    return out
+
+
+# ================================================================== fase 3: votos por diputado
+# Detalle de cada votación (un registro por diputado) en parquet particionado por año:
+# data/historico/votos/anno=AAAA/votos.parquet  (votacion_id, diputado_id, opcion_valor)
+# opcion_valor: 0 No · 1 Sí · 2 Abstención · 3 Dispensado · 4 No vota (los primeros años solo
+# traen a quienes votaron; la participación se mide contra los diputados en ejercicio).
+
+def descargar_votos(anno: int, api=None, dest: Path = HIST, minutos: int = 340) -> pd.DataFrame:
+    from .api import CamaraAPI
+    api = api or CamaraAPI(pause=0.15)
+    v = _leer(dest / "votaciones.csv")
+    ids = v.loc[pd.to_datetime(v["fecha"]).dt.year == anno, "votacion_id"].astype(int).tolist()
+    carpeta = dest / "votos" / f"anno={anno}"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    ruta = carpeta / "votos.parquet"
+    old = pd.read_parquet(ruta) if ruta.exists() else pd.DataFrame(columns=["votacion_id"])
+    pend = [i for i in ids if i not in set(old["votacion_id"])]
+    fin = dt.datetime.now() + dt.timedelta(minutes=minutos)
+    filas, hashes, fallas = [], [], []
+    for k, vid in enumerate(pend):
+        if dt.datetime.now() > fin:
+            log.warning("Tiempo agotado en %s: faltan %s", anno, len(pend) - k)
+            break
+        try:
+            xml = api.votacion_detalle(vid)
+            _, votos = parse.votacion_detalle(xml)
+            filas.extend({"votacion_id": vid, "diputado_id": x["diputado_id"], "opcion_valor": x["opcion_valor"]}
+                         for x in votos)
+            hashes.append(f"{vid},{hashlib.sha256(xml).hexdigest()}")
+        except Exception as e:
+            fallas.append(vid)
+            log.error("Votación %s: %s", vid, e)
+        if k % 250 == 0:
+            log.info("%s: %s/%s", anno, k, len(pend))
+    nuevo = pd.DataFrame(filas)
+    if not nuevo.empty:
+        nuevo = nuevo.astype({"votacion_id": "int32", "diputado_id": "Int32", "opcion_valor": "Int8"})
+    out = pd.concat([old, nuevo], ignore_index=True) if len(old) else nuevo
+    out.to_parquet(ruta, compression="zstd", index=False)
+    with open(carpeta / "hashes.csv", "a") as f:
+        f.writelines(h + "\n" for h in hashes)
+    log.info("%s: %s votaciones, %s votos, %s fallas", anno, out["votacion_id"].nunique(), len(out), len(fallas))
+    return out
+
+
+def descargar_diputados(api=None, dest: Path = HIST) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Todos los diputados de la API (desde 2002) con su militancia fechada: así el partido de
+    cada voto es el que tenía ese día."""
+    from .api import CamaraAPI, DIPUTADO
+    api = api or CamaraAPI()
+    root = parse._root(api.get_url(f"{DIPUTADO}/retornarDiputados"))
+    dips, mils = [], []
+    for d in root.iter("Diputado"):
+        did = parse._int(parse._t(d, "Id"))
+        sexo = d.find("Sexo")
+        dips.append({"diputado_id": did,
+                     "nombre": " ".join(x for x in [parse._t(d, "Nombre"), parse._t(d, "ApellidoPaterno"),
+                                                    parse._t(d, "ApellidoMaterno")] if x),
+                     "sexo": sexo.text.strip() if sexo is not None and sexo.text else None,
+                     "fecha_nacimiento": parse._t(d, "FechaNacimiento")})
+        for m in d.iter("Militancia"):
+            p = m.find("Partido")
+            mils.append({"diputado_id": did, "partido_id": parse._t(p, "Id"), "partido": parse._t(p, "Nombre"),
+                         "partido_alias": parse._t(p, "Alias"), "desde": parse._t(m, "FechaInicio"),
+                         "hasta": parse._t(m, "FechaTermino")})
+    D, M = pd.DataFrame(dips), pd.DataFrame(mils)
+    D.to_csv(dest / "diputados.csv", index=False)
+    M.to_csv(dest / "militancias.csv", index=False)
+    return D, M
