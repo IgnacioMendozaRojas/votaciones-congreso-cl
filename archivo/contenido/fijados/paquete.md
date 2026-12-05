@@ -17,8 +17,9 @@ abiertos de la Cámara (votaciones y votos por diputado 2002–2026) + ficha de 
    militantes.
 4. **Ventana:** salvo que se diga otra cosa, "primer año" = 11 de marzo al 2 de diciembre del primer
    año de cada periodo. Así 2026 se compara con lo mismo de cada periodo anterior.
-5. **Colores:** escala neutra de la identidad v2. Ningún periodo, gobierno, pacto ni partido con
-   color propio. El rosa solo marca el foco (por ejemplo, la barra de 2026).
+5. **Colores y estilo:** los define la identidad de marca vigente (`claude/identidad-de-marca.md`,
+   en revisión). Regla de neutralidad que se mantiene con cualquier identidad: ningún periodo,
+   gobierno, pacto ni partido con color propio; un solo color de foco para destacar (por ejemplo, 2026).
 6. Cada lámina con cifras lleva una línea de fuente al pie: "Fuente: Cámara de Diputadas y
    Diputados (datos abiertos) · Cívico". Si usa leyes, agregar "y Senado".
 7. Usar porcentajes y tasas, no conteos de personas (la Cámara pasó de 120 a 155 diputados).
@@ -142,7 +143,7 @@ Lectura: entre 13 % y 28 % hasta 2022; 7 % en 2026.
 
 Objetivo: mostrar el primer año del periodo actual (11-mar al 2-dic de 2026) frente al rango de los
 primeros años de los 6 periodos anteriores. Formato sugerido: una lámina por métrica con una barra
-de rango gris (mínimo–máximo histórico) y un punto rosa para 2026. Republicar cada trimestre.
+de rango neutra (mínimo–máximo histórico) y un punto en el color de foco para 2026. Republicar cada trimestre.
 
 | etiqueta | min_2002_2022 | max_2002_2022 | valor_2026 |
 |---|---|---|---|
