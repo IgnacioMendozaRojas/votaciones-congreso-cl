@@ -23,3 +23,11 @@ def test_diputados_y_militancias():
 def test_boletin():
     assert parse.boletin_de("Boletín N° 18.189-14") == "18189-14"
     assert parse.boletin_de("P. Resolución N° 30") is None
+
+
+def test_quorum_comision_investigadora():
+    from congreso.parse import quorum_corregido, QUORUM_INVESTIGADORA
+    assert quorum_corregido("3-Creacion Comision Investigadora", "Quórum Simple") == QUORUM_INVESTIGADORA
+    assert quorum_corregido("4-Informe Comisión Investigadora", "Quórum Simple") == QUORUM_INVESTIGADORA
+    assert quorum_corregido("3-Creacion Comision Investigadora", "2/5") == "2/5"
+    assert quorum_corregido("Boletín N° 1-07", "Quórum Simple") == "Quórum Simple"

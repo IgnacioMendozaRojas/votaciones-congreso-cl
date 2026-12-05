@@ -39,7 +39,14 @@ def path(name: str, data: Path = DATA) -> Path:
 
 def read(name: str, data: Path = DATA) -> pd.DataFrame:
     p = path(name, data)
-    return pd.read_csv(p) if p.exists() else pd.DataFrame()
+    df = pd.read_csv(p) if p.exists() else pd.DataFrame()
+    if name in ("votaciones", "votaciones_proyecto") and {"descripcion", "quorum"} <= set(df.columns):
+        # Quórum efectivo (la API rotula mal algunas votaciones; ver parse.quorum_corregido).
+        from .parse import quorum_corregido
+        if "quorum_api" not in df.columns:
+            df.insert(df.columns.get_loc("quorum") + 1, "quorum_api", df["quorum"])
+        df["quorum"] = [quorum_corregido(d, q) for d, q in zip(df["descripcion"], df["quorum_api"])]
+    return df
 
 
 def upsert(name: str, rows: list[dict] | pd.DataFrame, data: Path = DATA) -> pd.DataFrame:
