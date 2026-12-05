@@ -45,3 +45,19 @@ def test_sin_quorum_reetiquetado():
     v = pd.DataFrame([_v(votacion_id=9, fecha="2008-05-01T12:00:00", total_si=31, total_no=0, resultado="Rechazado")])
     t = h.tratar(v).iloc[0]
     assert t["resultado"] == "Sin Quórum" and t["causa_rechazo_mas_si"] is None
+
+
+def test_calcular_proyectos(tmp_path):
+    v = pd.DataFrame([_v(votacion_id=1, fecha="2018-04-02T12:00:00", boletin="10-07"),
+                      _v(votacion_id=2, fecha="2018-05-02T12:00:00", boletin="11-05"),
+                      _v(votacion_id=3, fecha="2018-06-02T12:00:00", boletin=None, descripcion="1-Otros")])
+    h.tratar(v).to_csv(tmp_path / "votaciones_tratadas.csv", index=False)
+    pd.DataFrame([{"boletin": "10-07", "nombre": "a", "fecha_ingreso": "2018-01-01", "tipo_iniciativa": "Moción", "camara_origen": "C"},
+                  {"boletin": "11-05", "nombre": "b", "fecha_ingreso": "2018-03-01", "tipo_iniciativa": "Mensaje", "camara_origen": "C"}]
+                 ).to_csv(tmp_path / "proyectos.csv", index=False)
+    pd.DataFrame([{"boletin": "11-05", "numero_ley": 21000, "tipo_norma": "Ley", "fecha_publicacion": "2018-06-01"}]).to_csv(tmp_path / "leyes.csv", index=False)
+    m = h.calcular_proyectos(tmp_path)
+    x = m[(m.ventana == "primer_anno")].set_index("metrica")["valor"]
+    assert x["proyectos_votados"] == 2 and x["pct_proyectos_mensaje"] == 50.0
+    assert x["leyes_publicadas"] == 1 and x["dias_ingreso_a_ley_mediana"] == 92
+    assert x["dias_ingreso_1a_votacion_mediana"] == 76.5

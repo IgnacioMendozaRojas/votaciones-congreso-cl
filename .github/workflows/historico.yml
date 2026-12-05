@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "todo = descargar y calcular · metricas = solo recalcular"
+        description: "todo = descargar y calcular · metricas = solo recalcular · proyectos = fase 2"
         default: "todo"
       desde:
         description: "Primer año"
