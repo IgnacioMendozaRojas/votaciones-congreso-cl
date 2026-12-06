@@ -60,3 +60,34 @@ en esta auditoría:
 - "Sin quórum" (votó menos de 1/3) unificado en 138 casos que la API rotulaba "Rechazado".
 - Conteos de votaciones: no hay una estadística oficial pública equivalente (la Cuenta Pública
   informa sesiones, no votaciones); la fuente es el mismo registro oficial de la Cámara.
+
+## 5. G5 · Días hasta ser ley: distribución (2026-12-05)
+
+**Cálculo** (`historico.distribucion_dias_ley`, misma definición que la mediana de G5, que no cambia:
+314; 274,5; 315; 372; 354,5; 438):
+- **Base:** boletines con al menos una votación en la Sala de la Cámara (2002–2026) que el Senado
+  registra como ley (`tipo_norma = "Ley"`). Se excluyen los tratados y otros decretos (399) y las
+  leyes sin ninguna votación registrada en la Sala de la Cámara.
+- **Periodo:** leyes cuya fecha en el Diario Oficial cae entre la primera y la última votación de
+  la Cámara en ese periodo legislativo (solo periodos cerrados). n = 281, 322, 305, 340, 346 y 373.
+- **Días** = fecha de publicación − fecha de ingreso. La fecha de ingreso es la del ingreso al
+  Congreso **en la cámara de origen** (Cámara o Senado, según dónde partió). Viene de la ficha del
+  Senado y coincide con `FechaIngreso` de la API de la Cámara en los 3 casos revisados, incluido uno
+  que partió en el Senado.
+- Ninguna ley de la base tiene días negativos ni fecha faltante. El mínimo es 1 día.
+- **Percentiles:** interpolación lineal de pandas (por eso aparecen valores como 93,25).
+
+**Revisión manual de 3 casos extremos** (contra la ficha del proyecto en la API de la Cámara):
+1. **13010-05 · 1 día (el más rápido).** Mensaje que faculta al Presidente para dejar sin efecto el
+   alza de tarifas del transporte público. Ingresó el 20 oct 2019, la Cámara lo votó ese mismo día
+   (20:13) y se publicó el 21 oct 2019 como Ley 21.184. Es coherente.
+2. **2973-11 · 6.994 días (el más lento de toda la base).** Moción sobre expendio, comercialización
+   y producción de bebidas alcohólicas. Ingresó el 13 jun 2002; la Cámara lo votó por primera vez el
+   4 ene 2007 y por última vez el 16 jun 2021; se publicó el 6 ago 2021 (Ley 21.363). Es coherente:
+   19 años de tramitación.
+3. **3880-14 · 3.867 días (iniciado en el Senado).** Moción sobre construcciones costeras resistentes
+   a maremotos. Ingresó al Senado el 18 may 2005; la Cámara votó entre el 9 sep 2010 y el 19 nov 2015;
+   se publicó el 19 dic 2015 (Ley 20.884). Confirma que el ingreso usado es el de la cámara de origen.
+
+**Para publicar:** mediana, mitad central (percentiles 25–75), % en menos de 6 meses y % en más de
+2 años. El promedio no se publica: está entre 1,6 y 2,1 veces la mediana por la cola de leyes muy lentas.

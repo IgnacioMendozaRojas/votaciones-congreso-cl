@@ -713,5 +713,36 @@ DEF.update({
 })
 
 
+
+def distribucion_dias_ley(dest: Path = HIST, nombres: dict | None = None) -> pd.DataFrame:
+    """Distribución de 'días desde el ingreso hasta la publicación como ley' por periodo cerrado.
+    Misma definición que G5 (calcular_proyectos): leyes (no decretos) con votación en la Sala de la
+    Cámara, publicadas en el Diario Oficial entre la primera y la última votación del periodo;
+    días = fecha de publicación − fecha de ingreso al Congreso (en la cámara de origen)."""
+    v = _leer(dest / "votaciones_tratadas.csv"); v["fecha"] = pd.to_datetime(v["fecha"])
+    p = _leer(dest / "proyectos_tratados.csv").merge(
+        _leer(dest / "leyes.csv")[["boletin", "tipo_norma"]], on="boletin", how="left")
+    pub = pd.to_datetime(p["fecha_publicacion"], errors="coerce")
+    per = tabla_periodos().set_index("periodo")
+    filas = []
+    for pe, g in v.groupby("periodo_legislativo"):
+        if not per.loc[pe, "cerrado"]:
+            continue
+        d0, d1 = g["fecha"].min(), g["fecha"].max()
+        lw = p[pub.between(d0.normalize(), d1.normalize() + pd.Timedelta(days=1)) & p["tipo_norma"].eq("Ley")]
+        d = lw["dias_a_ley"].dropna()
+        lenta = lw.loc[lw["dias_a_ley"].idxmax()]
+        filas.append({"periodo": pe, "gobierno": per.loc[pe, "gobierno"],
+                      "sistema": f'{per.loc[pe, "sistema"]} ({per.loc[pe, "diputados"]})',
+                      "n_leyes": len(d), "mediana": d.median(), "p25": d.quantile(.25), "p75": d.quantile(.75),
+                      "promedio_solo_interno": round(d.mean(), 1),
+                      "pct_menos_6_meses": _pct((d < 183).mean()), "pct_mas_2_annos": _pct((d > 730).mean()),
+                      "ley_mas_lenta_boletin": lenta["boletin"], "ley_mas_lenta_numero": int(lenta["numero_ley"]),
+                      "ley_mas_lenta_nombre": (nombres or {}).get(lenta["boletin"]),
+                      "ley_mas_lenta_dias": int(lenta["dias_a_ley"]),
+                      "ley_mas_lenta_ingreso": lenta["fecha_ingreso"], "ley_mas_lenta_publicacion": lenta["fecha_publicacion"]})
+    return pd.DataFrame(filas)
+
+
 if __name__ == "__main__":
     main()

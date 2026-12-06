@@ -113,17 +113,41 @@ Lectura: entre 34 % y 51 % hasta 2022; 80 % en 2026.
 
 Lectura: de 7 de cada 10 leyes (2002–2006) a 4–5 de cada 10 desde 2018.
 
-**G5 · Días desde que entra un proyecto hasta que es ley (mediana) · periodo completo**
-| periodo | gobierno | sistema | valor | oficialismo_pct_escanos_piso |
-|---|---|---|---|---|
-| 2002–2006 | Lagos | binominal (120) | 314 | 49,2 |
-| 2006–2010 | Bachelet I | binominal (120) | 274,5 | 46,7 |
-| 2010–2014 | Piñera I | binominal (120) | 315 | 46,7 |
-| 2014–2018 | Bachelet II | binominal (120) | 372 | 53,3 |
-| 2018–2022 | Piñera II | proporcional (155) | 354,5 | 45,2 |
-| 2022–2026 | Boric | proporcional (155) | 438 | 30,5 |
+**G5 · Días desde que entra un proyecto hasta que es ley · periodo completo**
+*Leyes publicadas en el periodo con al menos una votación en la Sala de la Cámara (sin tratados ni
+decretos). Días = desde que el proyecto ingresó al Congreso hasta su publicación en el Diario Oficial.
+Archivos: G5_dias_hasta_ley_periodo_completo.csv (mediana) y G5b_distribucion_dias_hasta_ley.csv (distribución).*
 
-Lectura: de ~10 meses (314 días, 2002–2006) a ~14 meses (438 días, 2022–2026).
+| periodo | gobierno | sistema | leyes | mediana (días) | mitad central (días) | % en menos de 6 meses | % en más de 2 años | escaños oficialismo (piso, %) |
+|---|---|---|---|---|---|---|---|---|
+| 2002–2006 | Lagos | binominal (120) | 281 | 314 | 84 a 796 | 38,8 | 27,8 | 49,2 |
+| 2006–2010 | Bachelet I | binominal (120) | 322 | 274,5 | 93,25 a 777 | 38,2 | 27,6 | 46,7 |
+| 2010–2014 | Piñera I | binominal (120) | 305 | 315 | 100 a 651 | 35,4 | 22,3 | 46,7 |
+| 2014–2018 | Bachelet II | binominal (120) | 340 | 372 | 140 a 803,25 | 31,5 | 29,1 | 53,3 |
+| 2018–2022 | Piñera II | proporcional (155) | 346 | 354,5 | 83 a 930,25 | 38,7 | 29,8 | 45,2 |
+| 2022–2026 | Boric | proporcional (155) | 373 | 438 | 141 a 995 | 30,8 | 34,6 | 30,5 |
+
+- **Mediana:** la mitad de las leyes tardó menos que eso y la otra mitad, más.
+- **Mitad central:** el 50 % de las leyes que queda al medio, sin el cuarto más rápido ni el cuarto
+  más lento (técnicamente, percentiles 25 y 75).
+- No publicar el promedio: la distribución es muy asimétrica (en cada periodo, la ley más lenta
+  tardó entre 9 y 19 años y unas pocas así lo inflan; queda entre 1,6 y 2,1 veces la mediana). Va solo en el CSV, como referencia interna.
+
+Lectura: la mediana pasó de ~10 meses (314 días, 2002–2006) a ~14 meses (438 días, 2022–2026). Pero
+"la ley típica" esconde dos grupos: en todos los periodos, cerca de un tercio de las leyes sale en
+menos de 6 meses (31–39 %) y entre un cuarto y un tercio tarda más de 2 años (22–35 %). En 2022–2026
+la mitad central fue de 141 a 995 días.
+
+Para una posible pieza aparte, la ley más lenta de cada periodo (de la misma base):
+
+| periodo | ley más lenta | boletín | ley N.º | días | ingreso → publicación |
+|---|---|---|---|---|---|
+| 2002–2006 | Modificaciones en materia de tránsito terrestre | 999-15 | 20068 | 4586 | 1993-05-21 → 2005-12-10 |
+| 2006–2010 | Certificado de seguridad para permisos de edificación en altura (nombre resumido) | 1007-14 | 20389 | 5988 | 1993-06-02 → 2009-10-24 |
+| 2010–2014 | Sanciona el acoso laboral (Código del Trabajo) | 3198-13 | 20607 | 3445 | 2003-03-04 → 2012-08-08 |
+| 2014–2018 | Construcciones costeras resistentes a maremotos | 3880-14 | 20884 | 3867 | 2005-05-18 → 2015-12-19 |
+| 2018–2022 | Expendio, comercialización y producción de bebidas alcohólicas | 2973-11 | 21363 | 6994 | 2002-06-13 → 2021-08-06 |
+| 2022–2026 | Sobre seguridad privada | 6639-25 | 21659 | 5342 | 2009-08-05 → 2024-03-21 |
 
 **G6 · % de votaciones disputadas en que los dos pactos más grandes votaron igual (primer año)**
 *Pactos = los dos con más diputados al inicio del periodo.*
