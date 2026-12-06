@@ -1,0 +1,21 @@
+votacion_id,fecha,boletin,nombre,total_si,total_no,total_abstencion,quorum,resultado,margen
+88681,2026-04-21 13:55:04,18156-04,"Establece medidas de seguridad, orden y respeto para la comunidad educativa",74,74,1,Quórum Simple,Rechazado,0
+88794,2026-05-06 13:09:14,18107-07,"Modifica la ley N° 18.918, orgánica constitucional del Congreso Nacional, en materia de quórum necesario para revertir la declaración de inadmisibilidad recaída en proyectos de ley e indicaciones",73,73,1,Quórum Calificado,Rechazado,0
+88900,2026-05-20 10:33:25,18216-05,Para la reconstrucción nacional y el desarrollo económico y social,77,77,0,Quórum Simple,Rechazado,0
+88950,2026-05-20 12:26:09,18216-05,Para la reconstrucción nacional y el desarrollo económico y social,76,76,1,Quórum Simple,Rechazado,0
+89179,2026-06-17 13:19:29,18296-05,Autoriza mayor endeudamiento del gobierno central durante el año 2026,73,73,1,Quórum Simple,Rechazado,0
+89288,2026-07-06 19:37:14,16851-14,"Modifica la ley N° 21.450 para autorizar la adquisición de terrenos, destinados a viviendas para familias vulnerables, emplazados en comunas distintas de aquellas que registran mayor demanda de estos grupos",67,67,1,Quórum Simple,Rechazado,0
+90025,2026-09-09 12:47:36,17757-29,Modifica la ley N° 19.327 para imponer nuevas obligaciones a los organizadores de espectáculos de fútbol profesional,67,67,2,Quórum Simple,Rechazado,0
+90693,2026-10-27 19:07:33,18643-05,Reforma al mercado de capitales y financiamiento de la casa propia,69,69,2,Quórum Calificado,Rechazado,0
+90933,2026-11-10 17:31:18,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,71,71,0,Quórum Simple,Rechazado,0
+90950,2026-11-10 19:49:46,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,67,67,4,Quórum Simple,Rechazado,0
+91001,2026-11-10 22:14:53,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,67,67,1,Quórum Simple,Rechazado,0
+91025,2026-11-11 12:40:39,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,72,72,0,Quórum Simple,Rechazado,0
+91047,2026-11-11 17:00:04,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,71,71,2,Quórum Simple,Rechazado,0
+91053,2026-11-11 17:09:42,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,71,71,1,Quórum Simple,Rechazado,0
+91157,2026-11-12 12:12:23,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,67,67,0,Quórum Simple,Rechazado,0
+91158,2026-11-12 12:13:12,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,67,67,0,Quórum Simple,Rechazado,0
+91216,2026-11-12 17:43:37,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,64,64,3,Quórum Simple,Rechazado,0
+91219,2026-11-12 17:46:48,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,67,67,0,Quórum Simple,Rechazado,0
+91256,2026-11-12 19:10:45,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,59,59,0,Quórum Simple,Rechazado,0
+91363,2026-11-12 23:41:22,18702-05,Ley de Presupuestos para el Sector Público correspondiente al año 2027,58,58,0,Quórum Simple,Rechazado,0
