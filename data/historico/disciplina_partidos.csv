@@ -1,0 +1,117 @@
+periodo,sistema,gobierno,ventana,desde,hasta,fuente,partido,diputados,votos,pct_vota_distinto_a_su_partido
+2002–2006,binominal,Lagos (2000–2006),primer_anno,2002-03-19,2002-11-21,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,22,2614,7.7
+2002–2006,binominal,Lagos (2000–2006),primer_anno,2002-03-19,2002-11-21,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,21,2157,8.4
+2002–2006,binominal,Lagos (2000–2006),primer_anno,2002-03-19,2002-11-21,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Radical de Chile,6,619,5.3
+2002–2006,binominal,Lagos (2000–2006),primer_anno,2002-03-19,2002-11-21,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,10,1110,5.2
+2002–2006,binominal,Lagos (2000–2006),primer_anno,2002-03-19,2002-11-21,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,19,1963,11.4
+2002–2006,binominal,Lagos (2000–2006),primer_anno,2002-03-19,2002-11-21,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,34,3676,6.6
+2006–2010,binominal,Bachelet I,primer_anno,2006-03-14,2006-11-23,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,16,2295,12.0
+2006–2010,binominal,Bachelet I,primer_anno,2006-03-14,2006-11-23,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,20,3023,9.7
+2006–2010,binominal,Bachelet I,primer_anno,2006-03-14,2006-11-23,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Radical de Chile,6,901,4.6
+2006–2010,binominal,Bachelet I,primer_anno,2006-03-14,2006-11-23,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Regionalista Independiente,3,382,9.7
+2006–2010,binominal,Bachelet I,primer_anno,2006-03-14,2006-11-23,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,14,2133,4.9
+2006–2010,binominal,Bachelet I,primer_anno,2006-03-14,2006-11-23,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,19,2448,9.3
+2006–2010,binominal,Bachelet I,primer_anno,2006-03-14,2006-11-23,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,33,4700,8.4
+2010–2014,binominal,Piñera I,primer_anno,2010-03-17,2010-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunista,3,762,1.0
+2010–2014,binominal,Piñera I,primer_anno,2010-03-17,2010-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,19,4246,12.9
+2010–2014,binominal,Piñera I,primer_anno,2010-03-17,2010-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,18,3687,10.1
+2010–2014,binominal,Piñera I,primer_anno,2010-03-17,2010-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Radical de Chile,5,1027,5.7
+2010–2014,binominal,Piñera I,primer_anno,2010-03-17,2010-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,11,2564,5.4
+2010–2014,binominal,Piñera I,primer_anno,2010-03-17,2010-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,17,3692,5.2
+2010–2014,binominal,Piñera I,primer_anno,2010-03-17,2010-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,39,8646,4.8
+2014–2018,binominal,Bachelet II,primer_anno,2014-03-13,2014-11-27,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunista,6,1398,3.0
+2014–2018,binominal,Bachelet II,primer_anno,2014-03-13,2014-11-27,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,20,4671,6.8
+2014–2018,binominal,Bachelet II,primer_anno,2014-03-13,2014-11-27,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,15,3393,5.3
+2014–2018,binominal,Bachelet II,primer_anno,2014-03-13,2014-11-27,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Radical de Chile,6,1384,2.3
+2014–2018,binominal,Bachelet II,primer_anno,2014-03-13,2014-11-27,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,16,3653,3.5
+2014–2018,binominal,Bachelet II,primer_anno,2014-03-13,2014-11-27,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,15,3072,7.6
+2014–2018,binominal,Bachelet II,primer_anno,2014-03-13,2014-11-27,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,29,6315,4.9
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Evolución Política,6,1969,3.8
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Federación Regionalista Verde Social,3,894,10.6
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunista,8,2532,5.4
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,14,4302,17.9
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Humanista,3,933,3.6
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,7,2077,9.4
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Radical de Chile,6,1715,13.8
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,19,5882,9.1
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,34,10811,7.4
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Revolución Democrática,10,3096,1.8
+2018–2022,proporcional,Piñera II,primer_anno,2018-03-15,2018-11-29,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,30,9182,6.4
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunes,3,1220,1.7
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunista,12,5658,1.1
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Convergencia Social,5,2424,1.7
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,7,3281,13.2
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Liberal de Chile,3,1136,3.7
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,3,1098,6.4
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Republicano,11,4716,1.7
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,13,5983,8.1
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido de la Gente,6,2747,13.1
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,21,8819,9.6
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Revolución Democrática,6,2458,2.6
+2022–2026,proporcional,Boric,primer_anno,2022-03-16,2022-11-30,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,21,9328,10.1
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Frente Amplio,16,14387,2.4
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunista,9,8535,0.7
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,7,8243,4.1
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Nacional Libertario,8,8151,2.2
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,4,3860,3.5
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Republicano,28,31643,0.3
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Social Cristiano,3,1115,3.8
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,10,10109,4.5
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido de la Gente,14,15212,11.6
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,11,11314,5.8
+2026–2030,proporcional,Kast,primer_anno,2026-03-17,2026-12-02,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,13,13022,5.6
+2002–2006,binominal,Lagos (2000–2006),periodo_completo,2002-03-19,2006-03-08,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,22,14355,7.4
+2002–2006,binominal,Lagos (2000–2006),periodo_completo,2002-03-19,2006-03-08,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,21,12501,6.2
+2002–2006,binominal,Lagos (2000–2006),periodo_completo,2002-03-19,2006-03-08,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Radical de Chile,6,3183,3.9
+2002–2006,binominal,Lagos (2000–2006),periodo_completo,2002-03-19,2006-03-08,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,10,6218,4.7
+2002–2006,binominal,Lagos (2000–2006),periodo_completo,2002-03-19,2006-03-08,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,20,10813,11.9
+2002–2006,binominal,Lagos (2000–2006),periodo_completo,2002-03-19,2006-03-08,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,34,20648,5.1
+2006–2010,binominal,Bachelet I,periodo_completo,2006-03-14,2010-03-10,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,16,11193,10.8
+2006–2010,binominal,Bachelet I,periodo_completo,2006-03-14,2010-03-10,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,21,14414,10.4
+2006–2010,binominal,Bachelet I,periodo_completo,2006-03-14,2010-03-10,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Radical de Chile,6,4237,5.4
+2006–2010,binominal,Bachelet I,periodo_completo,2006-03-14,2010-03-10,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Regionalista Independiente,3,1868,9.1
+2006–2010,binominal,Bachelet I,periodo_completo,2006-03-14,2010-03-10,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,15,9737,5.9
+2006–2010,binominal,Bachelet I,periodo_completo,2006-03-14,2010-03-10,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,20,12584,9.9
+2006–2010,binominal,Bachelet I,periodo_completo,2006-03-14,2010-03-10,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,33,23511,7.5
+2010–2014,binominal,Piñera I,periodo_completo,2010-03-17,2014-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunista,3,4056,1.5
+2010–2014,binominal,Piñera I,periodo_completo,2010-03-17,2014-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,19,24264,13.6
+2010–2014,binominal,Piñera I,periodo_completo,2010-03-17,2014-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,18,21819,11.7
+2010–2014,binominal,Piñera I,periodo_completo,2010-03-17,2014-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Radical de Chile,5,6017,8.8
+2010–2014,binominal,Piñera I,periodo_completo,2010-03-17,2014-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,11,14087,6.4
+2010–2014,binominal,Piñera I,periodo_completo,2010-03-17,2014-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,17,21303,4.3
+2010–2014,binominal,Piñera I,periodo_completo,2010-03-17,2014-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,41,49406,3.5
+2014–2018,binominal,Bachelet II,periodo_completo,2014-03-13,2018-03-06,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunista,6,7960,4.3
+2014–2018,binominal,Bachelet II,periodo_completo,2014-03-13,2018-03-06,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,20,25547,14.1
+2014–2018,binominal,Bachelet II,periodo_completo,2014-03-13,2018-03-06,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,16,17780,12.0
+2014–2018,binominal,Bachelet II,periodo_completo,2014-03-13,2018-03-06,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Radical de Chile,6,7503,7.6
+2014–2018,binominal,Bachelet II,periodo_completo,2014-03-13,2018-03-06,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,16,20375,8.9
+2014–2018,binominal,Bachelet II,periodo_completo,2014-03-13,2018-03-06,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,15,16364,8.9
+2014–2018,binominal,Bachelet II,periodo_completo,2014-03-13,2018-03-06,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,29,34497,6.5
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Evolución Política,6,12737,7.1
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Federación Regionalista Verde Social,3,6241,8.1
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunista,10,18630,2.5
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Convergencia Social,4,4680,2.4
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,14,26436,17.8
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Humanista,3,4982,2.8
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,8,14498,8.5
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Radical de Chile,6,9880,12.7
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,19,37439,8.9
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,36,72785,10.4
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Revolución Democrática,11,16175,2.0
+2018–2022,proporcional,Piñera II,periodo_completo,2018-03-15,2022-03-07,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,33,58055,8.9
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Frente Amplio,20,29429,4.6
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunes,3,3861,1.6
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Comunista,12,36467,1.8
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Convergencia Social,7,10937,2.5
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócrata Cristiano,7,14934,10.9
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Demócratas Chile,4,8043,9.9
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Liberal de Chile,3,9216,4.2
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Nacional Libertario,6,2738,1.5
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Por la Democracia,3,7668,5.6
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Republicano,13,28992,0.9
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Social Cristiano,4,8610,10.1
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido Socialista,14,41378,9.3
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Partido de la Gente,6,6818,13.9
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Renovación Nacional,21,57048,8.6
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Revolución Democrática,6,9305,4.3
+2022–2026,proporcional,Boric,periodo_completo,2022-03-16,2026-03-05,"API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml",Unión Demócrata Independiente,21,65004,10.3

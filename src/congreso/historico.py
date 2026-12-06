@@ -363,7 +363,7 @@ def calcular(dest: Path = HIST) -> pd.DataFrame:
 def main(argv=None):
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ap = argparse.ArgumentParser()
-    ap.add_argument("accion", choices=["listados", "metricas", "todo", "proyectos", "votos", "diputados"])
+    ap.add_argument("accion", choices=["listados", "metricas", "todo", "proyectos", "votos", "diputados", "analisis_diputados"])
     ap.add_argument("--desde", type=int, default=2002)
     ap.add_argument("--hasta", type=int, default=dt.date.today().year)
     a = ap.parse_args(argv)
@@ -378,6 +378,8 @@ def main(argv=None):
             descargar_votos(anno)
     if a.accion == "diputados":
         descargar_diputados()
+    if a.accion == "analisis_diputados":
+        calcular_diputados()
     if a.accion == "proyectos":
         calcular()
         calcular_proyectos()
@@ -572,6 +574,174 @@ def descargar_diputados(api=None, dest: Path = HIST) -> tuple[pd.DataFrame, pd.D
     D.to_csv(dest / "diputados.csv", index=False)
     M.to_csv(dest / "militancias.csv", index=False)
     return D, M
+
+
+
+# ================================================================== fase 3: análisis por diputado
+def _norm(s) -> str:
+    import unicodedata
+    return unicodedata.normalize("NFD", str(s or "")).encode("ascii", "ignore").decode().lower()
+
+
+def cargar_votos(dest: Path = HIST) -> pd.DataFrame:
+    """Votos 2002–2025 (parquet) + 2026 en adelante (CSV de la corrida diaria)."""
+    import glob
+    partes = [pd.read_parquet(f) for f in sorted(glob.glob(str(dest / "votos" / "anno=*" / "votos.parquet")))]
+    for f in sorted(glob.glob(str(store.DATA / "votos" / "*.csv"))):
+        partes.append(pd.read_csv(f, usecols=["votacion_id", "diputado_id", "opcion_valor"]))
+    x = pd.concat(partes, ignore_index=True).drop_duplicates(["votacion_id", "diputado_id"])
+    return x.astype({"votacion_id": "int64", "diputado_id": "float64", "opcion_valor": "float64"})
+
+
+def _pacto_de(partido: str, periodo: str, cfg: dict) -> str | None:
+    p = _norm(partido)
+    for pacto, d in (cfg["periodos"][periodo].get("pactos") or {}).items():
+        if any(pat in p for pat in d["partidos"]):
+            return pacto
+    return None
+
+
+def calcular_diputados(dest: Path = HIST) -> pd.DataFrame:
+    """Bloques (pacto electoral), disciplina por partido, mujeres, edad y escaños del oficialismo.
+    Bloques y disciplina: solo votaciones disputadas (minoría ≥ 10 % de Sí + No)."""
+    import yaml
+    from . import analysis
+    cfg = yaml.safe_load(open(Path(__file__).resolve().parents[2] / "config" / "pactos_por_eleccion.yaml"))
+    v = _leer(dest / "votaciones_tratadas.csv")
+    v["fecha"] = pd.to_datetime(v["fecha"])
+    x = cargar_votos(dest).merge(v[["votacion_id", "fecha", "periodo_legislativo", "ventana_primer_anno",
+                                     "total_si", "total_no"]], on="votacion_id")
+    x = x[x["periodo_legislativo"].notna() & x["diputado_id"].notna()]
+
+    # partido el día de la votación (militancia fechada)
+    mil = _leer(dest / "militancias.csv")
+    mil["desde"] = pd.to_datetime(mil["desde"]); mil["hasta"] = pd.to_datetime(mil["hasta"])
+    x = x.sort_values("fecha")
+    m = mil.sort_values("desde")[["diputado_id", "desde", "hasta", "partido"]].astype({"diputado_id": "float64"})
+    x = pd.merge_asof(x, m, left_on="fecha", right_on="desde", by="diputado_id", direction="backward")
+    x.loc[x["fecha"] > x["hasta"], "partido"] = None
+    x["partido"] = x["partido"].fillna("Sin dato")
+
+    # bloque = pacto con que el partido fue a la elección del periodo; 2026–2030 desde las fichas
+    x["bloque"] = [_pacto_de(pa, pe, cfg) for pa, pe in zip(x["partido"], x["periodo_legislativo"])]
+    actual = analysis.parlamentarios()[["diputado_id", "bloque"]].astype({"diputado_id": "float64"})
+    es26 = x["periodo_legislativo"].eq("2026–2030")
+    x.loc[es26, "bloque"] = x.loc[es26, ["diputado_id"]].merge(actual, how="left")["bloque"].values
+
+    si, no = x["total_si"], x["total_no"]
+    x["disputada"] = (np.minimum(si, no) / (si + no).replace(0, np.nan)) >= 0.10
+    vota = x["opcion_valor"].isin([0, 1, 2])
+
+    dips = _leer(dest / "diputados.csv")
+    dips["nac"] = pd.to_datetime(dips["fecha_nacimiento"], errors="coerce")
+    per = tabla_periodos().set_index("periodo")
+    filas, acu_rows, dis_rows = [], [], []
+    for (pe, w), g in [((p, "primer_anno"), gp[gp["ventana_primer_anno"]]) for p, gp in x.groupby("periodo_legislativo")] + \
+                      [((p, "periodo_completo"), gp) for p, gp in x.groupby("periodo_legislativo") if per.loc[p, "cerrado"]]:
+        base = {"periodo": pe, "sistema": per.loc[pe, "sistema"], "gobierno": per.loc[pe, "gobierno"], "ventana": w,
+                "desde": g["fecha"].min().date(), "hasta": g["fecha"].max().date(),
+                "fuente": "API Cámara (detalle de votaciones, militancias) + config/pactos_por_eleccion.yaml"}
+        d = g[g["disputada"] & vota.loc[g.index]]
+        # posición mayoritaria de cada bloque en cada votación disputada
+        pos = d.dropna(subset=["bloque"]).groupby(["votacion_id", "bloque"])["opcion_valor"].agg(lambda s: s.mode().iloc[0]).unstack()
+        bl = [b for b in pos.columns if b not in ("Sin bloque",) and g.loc[g["bloque"].eq(b), "diputado_id"].nunique() >= 3]
+        estado = {k: v2.get("estado") for k, v2 in (cfg["periodos"][pe].get("pactos") or {}).items()}
+        for i, a in enumerate(bl):
+            for b in bl[i + 1:]:
+                pp = pos[[a, b]].dropna()
+                if len(pp):
+                    acu_rows.append({**base, "bloque_a": a, "bloque_b": b, "votaciones": len(pp),
+                                     "pct_acuerdo": _pct((pp[a] == pp[b]).mean()),
+                                     "por_verificar": ", ".join(z for z in (a, b) if estado.get(z) == "por verificar")})
+        # disciplina: votó distinto a la mayoría de su partido (partidos con ≥ 3 diputados)
+        dp = d[~d["partido"].isin(["Independientes", "Sin dato"])]
+        maj = dp.groupby(["votacion_id", "partido"])["opcion_valor"].agg(lambda s: s.mode().iloc[0]).rename("maj")
+        dp = dp.join(maj, on=["votacion_id", "partido"])
+        tam = dp.groupby("partido")["diputado_id"].nunique()
+        for pa, gp in dp[dp["partido"].isin(tam[tam >= 3].index)].groupby("partido"):
+            dis_rows.append({**base, "partido": pa, "diputados": int(tam[pa]), "votos": len(gp),
+                             "pct_vota_distinto_a_su_partido": _pct((gp["opcion_valor"] != gp["maj"]).mean())})
+        # composición al inicio: diputados que votaron en los primeros 30 días del periodo
+        ini = per.loc[pe, "inicio"]
+        g0 = g[g["fecha"] < ini + pd.Timedelta(days=30)].drop_duplicates("diputado_id")
+        c = g0.merge(dips[["diputado_id", "sexo", "nac"]].astype({"diputado_id": "float64"}), on="diputado_id", how="left")
+        ofi = cfg["periodos"][pe]["oficialismo"]
+        pats = cfg["periodos"][pe].get("oficialismo_partidos")
+        if pats:  # gobiernos que no calzan con un pacto electoral: se definen por partido
+            es_ofi = c["partido"].map(lambda s: any(p in _norm(s) for p in pats))
+        else:
+            es_ofi = c["bloque"].isin(ofi)
+        estados = {k: v2.get("estado") for k, v2 in (cfg["periodos"][pe].get("pactos") or {}).items()}
+        m_ = {
+            "diputados_al_inicio": len(c),
+            "pct_mujeres_al_inicio": _pct(c["sexo"].eq("Femenino").mean()),
+            "edad_promedio_al_inicio": round(((ini - c["nac"]).dt.days / 365.25).mean(), 1),
+            "escanos_oficialismo_al_inicio": int(es_ofi.sum()),
+            "pct_escanos_oficialismo_al_inicio": _pct(es_ofi.mean()),
+            "independientes_sin_pacto_al_inicio": int(c["bloque"].isna().sum()),
+            "votaciones_disputadas": int(d["votacion_id"].nunique()),
+            "pct_votaciones_disputadas": _pct(g.drop_duplicates("votacion_id")["disputada"].mean()),
+            "disciplina_media_pct_vota_distinto": _pct(np.mean([r["pct_vota_distinto_a_su_partido"] for r in dis_rows
+                                                                if r["periodo"] == pe and r["ventana"] == w]) / 100)
+                                                  if dis_rows else np.nan,
+        }
+        nota = "; ".join(f"{k}: {e}" for k, e in estados.items() if e != "verificado")
+        for k, val in m_.items():
+            filas.append({**base, "metrica": k, "valor": val, "definicion": DEF.get(k, ""),
+                          "nota": (f"Pactos por verificar: {nota}" if nota and k.startswith(("escanos", "pct_escanos", "independientes")) else "")})
+    out = pd.DataFrame(filas)
+    pd.DataFrame(acu_rows).to_csv(dest / "acuerdo_bloques.csv", index=False)
+    pd.DataFrame(dis_rows).to_csv(dest / "disciplina_partidos.csv", index=False)
+    base = _leer(dest / "metricas_periodo.csv")
+    if not base.empty:
+        base = base[~base["metrica"].isin(out["metrica"].unique())]
+        out = pd.concat([base, out], ignore_index=True)
+    out.to_csv(dest / "metricas_periodo.csv", index=False)
+    return out
+
+
+DEF.update({
+    "diputados_al_inicio": "Diputados que votaron en los primeros 30 días del periodo",
+    "pct_mujeres_al_inicio": "% de mujeres entre esos diputados",
+    "edad_promedio_al_inicio": "Edad promedio (años) al 11 de marzo de inicio del periodo",
+    "escanos_oficialismo_al_inicio": "Diputados de partidos del oficialismo al inicio (militancia en la API; independientes no cuentan)",
+    "pct_escanos_oficialismo_al_inicio": "% de esos diputados sobre el total al inicio",
+    "independientes_sin_pacto_al_inicio": "Diputados sin pacto asignable (independientes u otros partidos)",
+    "votaciones_disputadas": "Votaciones con minoría ≥ 10 % de Sí + No (base de bloques y disciplina)",
+    "pct_votaciones_disputadas": "% de votaciones que fueron disputadas",
+    "disciplina_media_pct_vota_distinto": "Promedio entre partidos (≥ 3 diputados) del % de votos distintos a la mayoría de su partido, solo disputadas",
+})
+
+
+
+def distribucion_dias_ley(dest: Path = HIST, nombres: dict | None = None) -> pd.DataFrame:
+    """Distribución de 'días desde el ingreso hasta la publicación como ley' por periodo cerrado.
+    Misma definición que G5 (calcular_proyectos): leyes (no decretos) con votación en la Sala de la
+    Cámara, publicadas en el Diario Oficial entre la primera y la última votación del periodo;
+    días = fecha de publicación − fecha de ingreso al Congreso (en la cámara de origen)."""
+    v = _leer(dest / "votaciones_tratadas.csv"); v["fecha"] = pd.to_datetime(v["fecha"])
+    p = _leer(dest / "proyectos_tratados.csv").merge(
+        _leer(dest / "leyes.csv")[["boletin", "tipo_norma"]], on="boletin", how="left")
+    pub = pd.to_datetime(p["fecha_publicacion"], errors="coerce")
+    per = tabla_periodos().set_index("periodo")
+    filas = []
+    for pe, g in v.groupby("periodo_legislativo"):
+        if not per.loc[pe, "cerrado"]:
+            continue
+        d0, d1 = g["fecha"].min(), g["fecha"].max()
+        lw = p[pub.between(d0.normalize(), d1.normalize() + pd.Timedelta(days=1)) & p["tipo_norma"].eq("Ley")]
+        d = lw["dias_a_ley"].dropna()
+        lenta = lw.loc[lw["dias_a_ley"].idxmax()]
+        filas.append({"periodo": pe, "gobierno": per.loc[pe, "gobierno"],
+                      "sistema": f'{per.loc[pe, "sistema"]} ({per.loc[pe, "diputados"]})',
+                      "n_leyes": len(d), "mediana": d.median(), "p25": d.quantile(.25), "p75": d.quantile(.75),
+                      "promedio_solo_interno": round(d.mean(), 1),
+                      "pct_menos_6_meses": _pct((d < 183).mean()), "pct_mas_2_annos": _pct((d > 730).mean()),
+                      "ley_mas_lenta_boletin": lenta["boletin"], "ley_mas_lenta_numero": int(lenta["numero_ley"]),
+                      "ley_mas_lenta_nombre": (nombres or {}).get(lenta["boletin"]),
+                      "ley_mas_lenta_dias": int(lenta["dias_a_ley"]),
+                      "ley_mas_lenta_ingreso": lenta["fecha_ingreso"], "ley_mas_lenta_publicacion": lenta["fecha_publicacion"]})
+    return pd.DataFrame(filas)
 
 
 if __name__ == "__main__":
