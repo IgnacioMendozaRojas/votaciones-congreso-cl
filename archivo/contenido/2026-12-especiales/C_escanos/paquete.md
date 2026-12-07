@@ -3,62 +3,62 @@
 Datos de votaciones: última votación registrada el 2 dic 2026 (repo actualizado el 6 dic 2026). Leyes publicadas: ficha del Senado al 5 dic 2026.
 
 ## C1 · Escaños por distrito (155) y región
-Fuente: fichas de diputados en camara.cl (carga del 3 dic 2026, `data/perfiles.csv`), comunas por distrito de las mismas fichas.
+Escaños actuales: fichas de diputados en camara.cl (carga del 3 dic 2026, `data/perfiles.csv`). **Escaños desde la elección de 2029:** Servel, Resolución N° 0129 del 16 abr 2026 (Diario Oficial del 18 abr 2026), que redistribuye los 155 escaños según el Censo 2024, como manda la ley 18.700 cada diez años. 8 distritos suben y 8 bajan; se mueven 10 escaños.
 
-| distrito | region | escanos | electores_habilitados | electores_por_escano |
+| distrito | region | escanos | escanos_desde_eleccion_2029 | diferencia |
 |---|---|---|---|---|
-| 1 | Arica y Parinacota | 3 | [FALTA DATO] | [FALTA DATO] |
-| 2 | Tarapacá | 3 | [FALTA DATO] | [FALTA DATO] |
-| 3 | Antofagasta | 5 | [FALTA DATO] | [FALTA DATO] |
-| 4 | Atacama | 5 | [FALTA DATO] | [FALTA DATO] |
-| 5 | Coquimbo | 7 | [FALTA DATO] | [FALTA DATO] |
-| 6 | Valparaíso | 8 | [FALTA DATO] | [FALTA DATO] |
-| 7 | Valparaíso | 8 | [FALTA DATO] | [FALTA DATO] |
-| 8 | Metropolitana | 8 | [FALTA DATO] | [FALTA DATO] |
-| 9 | Metropolitana | 7 | [FALTA DATO] | [FALTA DATO] |
-| 10 | Metropolitana | 8 | [FALTA DATO] | [FALTA DATO] |
-| 11 | Metropolitana | 6 | [FALTA DATO] | [FALTA DATO] |
-| 12 | Metropolitana | 7 | [FALTA DATO] | [FALTA DATO] |
-| 13 | Metropolitana | 5 | [FALTA DATO] | [FALTA DATO] |
-| 14 | Metropolitana | 6 | [FALTA DATO] | [FALTA DATO] |
-| 15 | O'Higgins | 5 | [FALTA DATO] | [FALTA DATO] |
-| 16 | O'Higgins | 4 | [FALTA DATO] | [FALTA DATO] |
-| 17 | Maule | 7 | [FALTA DATO] | [FALTA DATO] |
-| 18 | Maule | 4 | [FALTA DATO] | [FALTA DATO] |
-| 19 | Ñuble | 5 | [FALTA DATO] | [FALTA DATO] |
-| 20 | Biobío | 8 | [FALTA DATO] | [FALTA DATO] |
-| 21 | Biobío | 5 | [FALTA DATO] | [FALTA DATO] |
-| 22 | Araucanía | 4 | [FALTA DATO] | [FALTA DATO] |
-| 23 | Araucanía | 7 | [FALTA DATO] | [FALTA DATO] |
-| 24 | Los Ríos | 5 | [FALTA DATO] | [FALTA DATO] |
-| 25 | Los Lagos | 4 | [FALTA DATO] | [FALTA DATO] |
-| 26 | Los Lagos | 5 | [FALTA DATO] | [FALTA DATO] |
-| 27 | Aysén | 3 | [FALTA DATO] | [FALTA DATO] |
-| 28 | Magallanes | 3 | [FALTA DATO] | [FALTA DATO] |
+| 1 | Arica y Parinacota | 3 | 3 | 0 |
+| 2 | Tarapacá | 3 | 3 | 0 |
+| 3 | Antofagasta | 5 | 6 | 1 |
+| 4 | Atacama | 5 | 3 | -2 |
+| 5 | Coquimbo | 7 | 8 | 1 |
+| 6 | Valparaíso | 8 | 8 | 0 |
+| 7 | Valparaíso | 8 | 8 | 0 |
+| 8 | Metropolitana | 8 | 8 | 0 |
+| 9 | Metropolitana | 7 | 8 | 1 |
+| 10 | Metropolitana | 8 | 8 | 0 |
+| 11 | Metropolitana | 6 | 8 | 2 |
+| 12 | Metropolitana | 7 | 8 | 1 |
+| 13 | Metropolitana | 5 | 6 | 1 |
+| 14 | Metropolitana | 6 | 8 | 2 |
+| 15 | O'Higgins | 5 | 5 | 0 |
+| 16 | O'Higgins | 4 | 3 | -1 |
+| 17 | Maule | 7 | 7 | 0 |
+| 18 | Maule | 4 | 3 | -1 |
+| 19 | Ñuble | 5 | 4 | -1 |
+| 20 | Biobío | 8 | 8 | 0 |
+| 21 | Biobío | 5 | 6 | 1 |
+| 22 | Araucanía | 4 | 3 | -1 |
+| 23 | Araucanía | 7 | 6 | -1 |
+| 24 | Los Ríos | 5 | 3 | -2 |
+| 25 | Los Lagos | 4 | 3 | -1 |
+| 26 | Los Lagos | 5 | 5 | 0 |
+| 27 | Aysén | 3 | 3 | 0 |
+| 28 | Magallanes | 3 | 3 | 0 |
 
 Por región:
 
-| region | escanos |
-|---|---|
-| Metropolitana | 47 |
-| Valparaíso | 16 |
-| Biobío | 13 |
-| Araucanía | 11 |
-| Maule | 11 |
-| O'Higgins | 9 |
-| Los Lagos | 9 |
-| Coquimbo | 7 |
-| Ñuble | 5 |
-| Los Ríos | 5 |
-| Atacama | 5 |
-| Antofagasta | 5 |
-| Aysén | 3 |
-| Arica y Parinacota | 3 |
-| Magallanes | 3 |
-| Tarapacá | 3 |
+| region | escanos | escanos_desde_eleccion_2029 | diferencia |
+|---|---|---|---|
+| Metropolitana | 47 | 54 | 7 |
+| Valparaíso | 16 | 16 | 0 |
+| Biobío | 13 | 14 | 1 |
+| Araucanía | 11 | 9 | -2 |
+| Maule | 11 | 10 | -1 |
+| O'Higgins | 9 | 8 | -1 |
+| Los Lagos | 9 | 8 | -1 |
+| Coquimbo | 7 | 8 | 1 |
+| Ñuble | 5 | 4 | -1 |
+| Los Ríos | 5 | 3 | -2 |
+| Atacama | 5 | 3 | -2 |
+| Antofagasta | 5 | 6 | 1 |
+| Aysén | 3 | 3 | 0 |
+| Arica y Parinacota | 3 | 3 | 0 |
+| Magallanes | 3 | 3 | 0 |
+| Tarapacá | 3 | 3 | 0 |
 
 ## C2 · Electores por escaño
-[FALTA DATO]: requiere el padrón por distrito del Servel (o población del INE por comuna, agregada a distrito). No se publica hasta tener la fuente por fila.
+[FALTA DATO]: el Servel no publica el padrón por distrito en un archivo descargable (solo totales nacionales y algunas comunas en prensa), y la resolución 0129 no informa la población por distrito. Opciones para completarlo: población del Censo 2024 por comuna (INE) agregada a los 28 distritos, o el padrón por comuna del Servel. No se publica hasta tener la fuente por fila.
 
 ## C3 · Proyectos sobre la distribución de escaños
 | boletín | nombre oficial | iniciativa | ingreso | votación en Sala | fuente |
@@ -81,6 +81,8 @@ Autores por partido y bloque (sin nombres ni ranking):
 | 18467-06 | PPD | Unidad por Chile | 1 |
 
 ## Advertencias
+- Contexto de C3: los dos proyectos se presentaron después de la resolución del Servel (abril 2026). El paquete no interpreta su relación; solo informa fechas y nombres oficiales.
+- La nueva asignación rige desde la elección parlamentaria de 2029 (según la prensa que cubrió la resolución; la resolución misma no nombra la elección). Hasta entonces, la Cámara sigue con la asignación actual.
 - Partido y bloque de los autores = los actuales en los datos del repo.
 - Escaños por distrito: los 155 diputados en ejercicio; no reemplaza la tabla legal de la ley 18.700.
 

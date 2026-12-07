@@ -24,11 +24,11 @@ Datos de votaciones: última votación registrada el 2 dic 2026 (repo actualizad
 | 2025–2026 | 18036-05 | 21.806 | 3,4 % (2,0 % desde el 1 dic 2025 + 1,4 % desde el 1 jun 2026) | 2026-01-06 | 2026-02-05 | 30 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado · % 2025–26: camara.cl |
 | 2024–2025 | 17286-05 | 21.724 | 3,0 % desde el 1 dic 2024 + 1,2 % desde el 1 ene 2025 + 0,64 % desde el 1 jun 2025 | 2024-12-09 | 2025-01-03 | 25 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado |
 | 2023–2024 | 16463-05 | 21.647 | 4,3 % desde el 1 dic 2023 | 2023-12-11 | 2023-12-23 | 12 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado |
-| 2022–2023 | 15557-05 | 21.526 | Escalonado por tramos desde el 1 dic 2022 [FALTA DATO: % por tramo] | 2022-12-12 | 2022-12-28 | 16 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado |
+| 2022–2023 | 15557-05 | 21.526 | 12 % desde el 1 dic 2022 para los grados y tramos que indica el art. 1 (entre ellos, remuneraciones brutas de hasta $2.200.000); el art. 1 excluye los grados A, B, C y 1A de la Escala Única | 2022-12-12 | 2022-12-28 | 16 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado |
 | 2021–2022 | 14733-05 | 21.405 | 6,1 % desde el 1 dic 2021 | 2021-12-06 | 2021-12-22 | 16 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado |
 
 ## Advertencias
-- Reajustes anteriores: % del artículo 1 de cada ley (BCN LeyChile). 2022–2023 fue escalonado por tramos: falta el detalle por tramo, no publicar un solo %. En 2023–2024 solo se revisó el artículo 1 (4,3 %).
+- Reajustes anteriores: % del artículo 1 de cada ley (BCN LeyChile). 2022–2023 fue un 12 % para los grados y tramos que indica el art. 1 (no para todos): publicarlo con esa precisión, no como "12 % general". En 2023–2024 solo se revisó el artículo 1 (4,3 %).
 - La ficha del Senado del boletín 18036-05 dice "En tramitación / Trámite en Tribunal Constitucional" aunque la Ley 21.806 ya está publicada (5 feb 2026): dato desactualizado en esa fuente; la fecha de publicación sí es consistente.
 - El 4,6 % es nominal y por etapas: no sumar ni comparar con años anteriores sin indicar las etapas.
 
