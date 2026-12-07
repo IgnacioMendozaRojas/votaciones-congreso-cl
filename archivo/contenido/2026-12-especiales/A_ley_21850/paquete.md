@@ -10,12 +10,12 @@ Datos de votaciones: última votación registrada el 2 dic 2026 (repo actualizad
 | Iniciativa / origen | Mensaje · Cámara de Diputadas y Diputados | API Cámara |
 | Ingreso | 22 abr 2026 | API Cámara y ficha Senado |
 | 1.er trámite (Sala Cámara) | 20 may 2026 (2 votaciones en general y 88 en particular) | repo (votaciones) |
-| 2.º trámite (Senado) | [FALTA DATO: fechas] | senado.cl bloquea consultas automáticas |
-| 3.er trámite (Sala Cámara) | 21 jul 2026 (26 votaciones) | repo |
-| Comisión Mixta (Sala Cámara) | 22 jul 2026 (1 votación) | repo |
-| Observaciones del Presidente (veto) (Sala Cámara) | 10 ago 2026 (3 votaciones) | repo |
-| Urgencias | [FALTA DATO] (la API de la Cámara no las entrega) | — |
-| Tribunal Constitucional | [FALTA DATO] | — |
+| 2.º trámite (Senado) | Cuenta 2 jun 2026 · aprobado en general 24 jun · en particular, con modificaciones, 15 jul · oficio a la Cámara 17 jul | tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
+| 3.er trámite (Sala Cámara) | 21 jul 2026 (26 votaciones): la Cámara rechazó modificaciones del Senado → Comisión Mixta | repo · tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
+| Comisión Mixta | Informe 22 jul · Cámara lo aprueba 22 jul (1 votación) · Senado lo aprueba 4 ago | repo · tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
+| Observaciones del Presidente (veto) | Ingresan 5 ago · Cámara aprueba 10 ago (3 votaciones) · Senado aprueba 12 ago | repo · tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
+| Urgencias | 10 presentadas: 6 "suma" (22 abr – 7 jul) y 4 "discusión inmediata" (14 jul – 4 ago) | tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
+| Tribunal Constitucional | Oficio al TC 13 ago 2026 (control de constitucionalidad) · fallo ingresado 5 oct 2026 · oficio de ley al Ejecutivo 9 oct | tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
 | Promulgación | 9 oct 2026 | BCN LeyChile |
 | Publicación | 17 oct 2026, Ley N° 21.850 | BCN LeyChile y ficha Senado |
 | Días de tramitación | 178 (ingreso → publicación) | repo |
@@ -119,7 +119,7 @@ Fuente: texto de la Ley 21.850 en BCN LeyChile (`leychile.cl/Consulta/obtxml?opt
 ## Advertencias
 - Votaciones: solo la Sala de la Cámara. No incluye comisiones ni el Senado.
 - A3 usa el partido y bloque actuales de cada diputado. "Sin bloque" = 4 diputados sin pacto asignable. "Bancada mixta o por definir" = comités que no se asignan a un bloque.
-- Urgencias, fechas del Senado y Tribunal Constitucional: pendientes de fuente oficial (camara.cl y senado.cl no permiten consultas automáticas desde aquí).
+- Urgencias, Senado y Tribunal Constitucional: ficha de tramitación del Senado (consulta del 7 dic 2026). El paquete informa fechas de trámite, no el contenido del fallo del TC.
 - El calendario resume artículos de la ley, sin estimar impacto. Antes de publicar una medida puntual, revisar el artículo en el texto oficial.
 - Una fuente de prensa dio el 21 oct como fecha de publicación; el Diario Oficial y BCN dicen 17 oct 2026.
 

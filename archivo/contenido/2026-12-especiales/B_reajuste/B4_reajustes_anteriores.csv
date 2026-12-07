@@ -1,6 +1,6 @@
-reajuste,boletín,ley,% (etapas),ingreso,publicación,días,fuente
-2025–2026,18036-05,21.806,"3,4 % (2,0 % desde dic 2025 + 1,4 % desde jun 2026)",6 ene 2026,5 feb 2026,30,camara.cl (contenido) · ficha Senado (fechas)
-2024–2025,[FALTA DATO],,,,,,
-2023–2024,[FALTA DATO],,,,,,
-2022–2023,[FALTA DATO],,,,,,
-2021–2022,[FALTA DATO],,,,,,
+reajuste,boletin,ley,pct_etapas,ingreso,publicacion,dias,fuente
+2025–2026,18036-05,21.806,"3,4 % (2,0 % desde el 1 dic 2025 + 1,4 % desde el 1 jun 2026)",2026-01-06,2026-02-05,30,% : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado · % 2025–26: camara.cl
+2024–2025,17286-05,21.724,"3,0 % desde el 1 dic 2024 + 1,2 % desde el 1 ene 2025 + 0,64 % desde el 1 jun 2025",2024-12-09,2025-01-03,25,% : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado
+2023–2024,16463-05,21.647,"4,3 % desde el 1 dic 2023",2023-12-11,2023-12-23,12,% : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado
+2022–2023,15557-05,21.526,Escalonado por tramos desde el 1 dic 2022 [FALTA DATO: % por tramo],2022-12-12,2022-12-28,16,% : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado
+2021–2022,14733-05,21.405,"6,1 % desde el 1 dic 2021",2021-12-06,2021-12-22,16,% : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado

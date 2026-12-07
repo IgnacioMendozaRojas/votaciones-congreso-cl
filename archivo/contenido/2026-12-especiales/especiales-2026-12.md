@@ -1,6 +1,6 @@
 # Especiales diciembre 2026 (paquetes A–D)
 
-Copia de `archivo/contenido/2026-12-especiales/*/paquete.md` del repo votaciones-congreso-cl. CSV en el repo.
+Copia de `archivo/contenido/2026-12-especiales/*/paquete.md` del repo votaciones-congreso-cl. CSV en el repo. Actualizado el 7 dic 2026 con la ficha del Senado y BCN.
 
 ---
 
@@ -16,12 +16,12 @@ Datos de votaciones: última votación registrada el 2 dic 2026 (repo actualizad
 | Iniciativa / origen | Mensaje · Cámara de Diputadas y Diputados | API Cámara |
 | Ingreso | 22 abr 2026 | API Cámara y ficha Senado |
 | 1.er trámite (Sala Cámara) | 20 may 2026 (2 votaciones en general y 88 en particular) | repo (votaciones) |
-| 2.º trámite (Senado) | [FALTA DATO: fechas] | senado.cl bloquea consultas automáticas |
-| 3.er trámite (Sala Cámara) | 21 jul 2026 (26 votaciones) | repo |
-| Comisión Mixta (Sala Cámara) | 22 jul 2026 (1 votación) | repo |
-| Observaciones del Presidente (veto) (Sala Cámara) | 10 ago 2026 (3 votaciones) | repo |
-| Urgencias | [FALTA DATO] (la API de la Cámara no las entrega) | — |
-| Tribunal Constitucional | [FALTA DATO] | — |
+| 2.º trámite (Senado) | Cuenta 2 jun 2026 · aprobado en general 24 jun · en particular, con modificaciones, 15 jul · oficio a la Cámara 17 jul | tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
+| 3.er trámite (Sala Cámara) | 21 jul 2026 (26 votaciones): la Cámara rechazó modificaciones del Senado → Comisión Mixta | repo · tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
+| Comisión Mixta | Informe 22 jul · Cámara lo aprueba 22 jul (1 votación) · Senado lo aprueba 4 ago | repo · tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
+| Observaciones del Presidente (veto) | Ingresan 5 ago · Cámara aprueba 10 ago (3 votaciones) · Senado aprueba 12 ago | repo · tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
+| Urgencias | 10 presentadas: 6 "suma" (22 abr – 7 jul) y 4 "discusión inmediata" (14 jul – 4 ago) | tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
+| Tribunal Constitucional | Oficio al TC 13 ago 2026 (control de constitucionalidad) · fallo ingresado 5 oct 2026 · oficio de ley al Ejecutivo 9 oct | tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
 | Promulgación | 9 oct 2026 | BCN LeyChile |
 | Publicación | 17 oct 2026, Ley N° 21.850 | BCN LeyChile y ficha Senado |
 | Días de tramitación | 178 (ingreso → publicación) | repo |
@@ -125,7 +125,7 @@ Fuente: texto de la Ley 21.850 en BCN LeyChile (`leychile.cl/Consulta/obtxml?opt
 ## Advertencias
 - Votaciones: solo la Sala de la Cámara. No incluye comisiones ni el Senado.
 - A3 usa el partido y bloque actuales de cada diputado. "Sin bloque" = 4 diputados sin pacto asignable. "Bancada mixta o por definir" = comités que no se asignan a un bloque.
-- Urgencias, fechas del Senado y Tribunal Constitucional: pendientes de fuente oficial (camara.cl y senado.cl no permiten consultas automáticas desde aquí).
+- Urgencias, Senado y Tribunal Constitucional: ficha de tramitación del Senado (consulta del 7 dic 2026). El paquete informa fechas de trámite, no el contenido del fallo del TC.
 - El calendario resume artículos de la ley, sin estimar impacto. Antes de publicar una medida puntual, revisar el artículo en el texto oficial.
 - Una fuente de prensa dio el 21 oct como fecha de publicación; el Diario Oficial y BCN dicen 17 oct 2026.
 
@@ -146,7 +146,7 @@ Datos de votaciones: última votación registrada el 2 dic 2026 (repo actualizad
 | Nombre | Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales | API Cámara |
 | Iniciativa / origen | Mensaje · Cámara de Diputadas y Diputados | API Cámara |
 | Ingreso | 1 dic 2026 | API Cámara |
-| Urgencia | Discusión inmediata (según prensa; [FALTA DATO] oficial) | Emol, 1 dic 2026 |
+| Urgencia | Discusión inmediata, presentada el 1 dic 2026 (mensaje 506-374) | tramitacion.senado.cl/wspublico (consulta 7 dic 2026) |
 
 ## B2 · Contenido según el mensaje
 - Reajuste general de 4,6 % en dos etapas: 2,3 % desde el 1 de diciembre de 2026 y 2,3 % desde el 1 de septiembre de 2027 (camara.cl, 1 dic 2026).
@@ -156,17 +156,17 @@ Datos de votaciones: última votación registrada el 2 dic 2026 (repo actualizad
 - 3 dic 2026: la Comisión de Hacienda aprobó la idea de legislar por unanimidad; la votación en particular sigue el lunes 14 (camara.cl).
 - Sala de la Cámara: **sin votaciones al 2 dic 2026.** Cuando se vote, correr `PYTHONPATH=src python -m congreso.especiales` (o esperar la actualización diaria y correrlo): genera `B3_votaciones_sala.csv` y `B3_P1_votacion_por_partido.csv`, listos para "La votación de la semana".
 
-## B4 · Contexto: reajustes anteriores
-| reajuste | boletín | ley | % (etapas) | ingreso | publicación | días | fuente |
+## B4 · Contexto: reajustes de los últimos 5 años
+| reajuste | boletin | ley | pct_etapas | ingreso | publicacion | dias | fuente |
 |---|---|---|---|---|---|---|---|
-| 2025–2026 | 18036-05 | 21.806 | 3,4 % (2,0 % desde dic 2025 + 1,4 % desde jun 2026) | 6 ene 2026 | 5 feb 2026 | 30 | camara.cl (contenido) · ficha Senado (fechas) |
-| 2024–2025 | [FALTA DATO] |  |  |  |  |  |  |
-| 2023–2024 | [FALTA DATO] |  |  |  |  |  |  |
-| 2022–2023 | [FALTA DATO] |  |  |  |  |  |  |
-| 2021–2022 | [FALTA DATO] |  |  |  |  |  |  |
+| 2025–2026 | 18036-05 | 21.806 | 3,4 % (2,0 % desde el 1 dic 2025 + 1,4 % desde el 1 jun 2026) | 2026-01-06 | 2026-02-05 | 30 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado · % 2025–26: camara.cl |
+| 2024–2025 | 17286-05 | 21.724 | 3,0 % desde el 1 dic 2024 + 1,2 % desde el 1 ene 2025 + 0,64 % desde el 1 jun 2025 | 2024-12-09 | 2025-01-03 | 25 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado |
+| 2023–2024 | 16463-05 | 21.647 | 4,3 % desde el 1 dic 2023 | 2023-12-11 | 2023-12-23 | 12 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado |
+| 2022–2023 | 15557-05 | 21.526 | Escalonado por tramos desde el 1 dic 2022 [FALTA DATO: % por tramo] | 2022-12-12 | 2022-12-28 | 16 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado |
+| 2021–2022 | 14733-05 | 21.405 | 6,1 % desde el 1 dic 2021 | 2021-12-06 | 2021-12-22 | 16 | % : texto de la ley en BCN LeyChile (art. 1); fechas: ficha del Senado |
 
 ## Advertencias
-- Reajustes 2021–2024: no se obtuvieron de fuente oficial en esta pasada; no publicar la serie hasta completarla.
+- Reajustes anteriores: % del artículo 1 de cada ley (BCN LeyChile). 2022–2023 fue escalonado por tramos: falta el detalle por tramo, no publicar un solo %. En 2023–2024 solo se revisó el artículo 1 (4,3 %).
 - La ficha del Senado del boletín 18036-05 dice "En tramitación / Trámite en Tribunal Constitucional" aunque la Ley 21.806 ya está publicada (5 feb 2026): dato desactualizado en esa fuente; la fecha de publicación sí es consistente.
 - El 4,6 % es nominal y por etapas: no sumar ni comparar con años anteriores sin indicar las etapas.
 
@@ -240,12 +240,12 @@ Por región:
 [FALTA DATO]: requiere el padrón por distrito del Servel (o población del INE por comuna, agregada a distrito). No se publica hasta tener la fuente por fila.
 
 ## C3 · Proyectos sobre la distribución de escaños
-| boletín | nombre (oficial, resumido) | iniciativa | ingreso | votación en Sala | fuente |
+| boletín | nombre oficial | iniciativa | ingreso | votación en Sala | fuente |
 |---|---|---|---|---|---|
-| 18467-06 | Modifica la ley N° 18.700, orgánica constitucional sobre Votaciones Populares y Escrutinios, para incorporar equidad territorial en la distribución de escaños de la Cámara | Moción (7 autores) | 11 jun 2026 | No | API Cámara |
+| 18467-06 | Modifica la ley N°18.700, orgánica constitucional sobre Votaciones Populares y Escrutinios, para incorporar el principio de equidad territorial en la distribución de escaños de la Cámara de Diputados | Moción (7 autores) | 11 jun 2026 | No | API Cámara |
 | 18388-06 | Modifica la ley N° 18.700, con el objeto de mantener la actual distribución de escaños de diputados y diputadas | Moción (4 autores) | 16 jun 2026 | No | API Cámara |
 
-Qué propone cada uno: solo lo que dice su nombre oficial (no se revisó el texto de las mociones). Estado: ninguno tiene votación en la Sala al 2 dic 2026; [FALTA DATO: comisión y etapa].
+Qué propone cada uno: solo lo que dice su nombre oficial (no se revisó el texto de las mociones). Estado (tramitacion.senado.cl/wspublico (consulta 7 dic 2026)): ambos en primer trámite, en la Comisión de Gobierno Interior, Nacionalidad, Ciudadanía y Regionalización, sin urgencia y sin votación. 18467-06 se dio en cuenta el 20 jul 2026 y 18388-06 el 23 jun 2026.
 
 Autores por partido y bloque (sin nombres ni ranking):
 
@@ -328,7 +328,22 @@ Publicadas en el Diario Oficial desde el 11 mar 2026, con al menos una votación
 | 18623-07 | 21855 | Modifica la ley N° 21.719, que regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales, en el sentido que indica | Mensaje | 2026-11-23 |
 
 ## D3 · Proyectos con urgencia del Ejecutivo
-[FALTA DATO]: la API de la Cámara no entrega urgencias.
+De los 130 proyectos con votación en la Sala desde el 11 mar 2026, **84 tuvieron al menos una urgencia "suma" o "discusión inmediata" presentada desde esa fecha**; **42** tuvieron "discusión inmediata". Por origen: 42 mensajes y 42 mociones. Lista completa en `D3_proyectos_con_urgencia.csv`. Fuente: tramitacion.senado.cl/wspublico (consulta 7 dic 2026).
+
+Una urgencia se renueva cada pocos días: el número de urgencias mide cuántas veces se presentó, no la importancia del proyecto. Los 10 con más "discusión inmediata", solo como referencia:
+
+| boletin | nombre | urgencias_suma | urgencias_discusion_inmediata |
+|---|---|---|---|
+| 14782-13 | Equipara el derecho de sala cuna para las trabajadoras, los trabajadores y los independientes que indica, en las condiciones que establece, modifica el Código del Trabajo para tales efectos y crea un fondo solidario de sala cuna. | 0 | 21 |
+| 16300-07 | Modifica el Código Penal para extender la legítima defensa privilegiada al funcionario militar o policial que actúe en defensa de su persona o derechos, o de los de un tercero, encontrándose en calidad de franco | 3 | 11 |
+| 18525-06 | Modifica la ley N° 21.802, que fortalece la institucionalidad municipal en materia de seguridad pública y prevención del delito | 4 | 8 |
+| 18211-25 | Modifica el Código Penal, con el objeto de tipificar el delito de ocultamiento de identidad en el contexto de eventos masivos y desórdenes públicos | 8 | 7 |
+| 18314-07 | Reforma la Constitución Política en materia de detención para la ejecución de expulsiones administrativas | 7 | 7 |
+| 18551-04 | Modifica la ley N° 21.040, que crea el sistema de educación pública, con la finalidad de ajustar la segunda etapa de instalación y el traspaso de los servicios locales de educación | 5 | 7 |
+| 17535-25 | Modifica diversos cuerpos legales, con el objeto de modernizar el sistema de incentivos, extender la carrera a los futuros ingresos a Carabineros de Chile y establecer herramientas de gestión de la planta | 4 | 7 |
+| 18643-05 | Reforma al mercado de capitales y financiamiento de la casa propia | 5 | 6 |
+| 18156-04 | Establece medidas de seguridad, orden y respeto para la comunidad educativa | 2 | 6 |
+| 18384-08 | Ley de protección tarifaria eléctrica | 0 | 6 |
 
 ## D4 · Votaciones de proyectos de ley más ajustadas
 Hubo **20 votaciones de proyectos de ley empatadas** (margen |Sí − No| = 0), todas rechazadas. Como el margen mínimo se repite más de 5 veces, se listan todas en orden de fecha (no hay un criterio neutral para elegir 5).

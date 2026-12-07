@@ -61,12 +61,12 @@ Por región:
 [FALTA DATO]: requiere el padrón por distrito del Servel (o población del INE por comuna, agregada a distrito). No se publica hasta tener la fuente por fila.
 
 ## C3 · Proyectos sobre la distribución de escaños
-| boletín | nombre (oficial, resumido) | iniciativa | ingreso | votación en Sala | fuente |
+| boletín | nombre oficial | iniciativa | ingreso | votación en Sala | fuente |
 |---|---|---|---|---|---|
-| 18467-06 | Modifica la ley N° 18.700, orgánica constitucional sobre Votaciones Populares y Escrutinios, para incorporar equidad territorial en la distribución de escaños de la Cámara | Moción (7 autores) | 11 jun 2026 | No | API Cámara |
+| 18467-06 | Modifica la ley N°18.700, orgánica constitucional sobre Votaciones Populares y Escrutinios, para incorporar el principio de equidad territorial en la distribución de escaños de la Cámara de Diputados | Moción (7 autores) | 11 jun 2026 | No | API Cámara |
 | 18388-06 | Modifica la ley N° 18.700, con el objeto de mantener la actual distribución de escaños de diputados y diputadas | Moción (4 autores) | 16 jun 2026 | No | API Cámara |
 
-Qué propone cada uno: solo lo que dice su nombre oficial (no se revisó el texto de las mociones). Estado: ninguno tiene votación en la Sala al 2 dic 2026; [FALTA DATO: comisión y etapa].
+Qué propone cada uno: solo lo que dice su nombre oficial (no se revisó el texto de las mociones). Estado (tramitacion.senado.cl/wspublico (consulta 7 dic 2026)): ambos en primer trámite, en la Comisión de Gobierno Interior, Nacionalidad, Ciudadanía y Regionalización, sin urgencia y sin votación. 18467-06 se dio en cuenta el 20 jul 2026 y 18388-06 el 23 jun 2026.
 
 Autores por partido y bloque (sin nombres ni ranking):
 

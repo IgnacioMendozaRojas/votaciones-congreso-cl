@@ -56,7 +56,22 @@ Publicadas en el Diario Oficial desde el 11 mar 2026, con al menos una votación
 | 18623-07 | 21855 | Modifica la ley N° 21.719, que regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales, en el sentido que indica | Mensaje | 2026-11-23 |
 
 ## D3 · Proyectos con urgencia del Ejecutivo
-[FALTA DATO]: la API de la Cámara no entrega urgencias.
+De los 130 proyectos con votación en la Sala desde el 11 mar 2026, **84 tuvieron al menos una urgencia "suma" o "discusión inmediata" presentada desde esa fecha**; **42** tuvieron "discusión inmediata". Por origen: 42 mensajes y 42 mociones. Lista completa en `D3_proyectos_con_urgencia.csv`. Fuente: tramitacion.senado.cl/wspublico (consulta 7 dic 2026).
+
+Una urgencia se renueva cada pocos días: el número de urgencias mide cuántas veces se presentó, no la importancia del proyecto. Los 10 con más "discusión inmediata", solo como referencia:
+
+| boletin | nombre | urgencias_suma | urgencias_discusion_inmediata |
+|---|---|---|---|
+| 14782-13 | Equipara el derecho de sala cuna para las trabajadoras, los trabajadores y los independientes que indica, en las condiciones que establece, modifica el Código del Trabajo para tales efectos y crea un fondo solidario de sala cuna. | 0 | 21 |
+| 16300-07 | Modifica el Código Penal para extender la legítima defensa privilegiada al funcionario militar o policial que actúe en defensa de su persona o derechos, o de los de un tercero, encontrándose en calidad de franco | 3 | 11 |
+| 18525-06 | Modifica la ley N° 21.802, que fortalece la institucionalidad municipal en materia de seguridad pública y prevención del delito | 4 | 8 |
+| 18211-25 | Modifica el Código Penal, con el objeto de tipificar el delito de ocultamiento de identidad en el contexto de eventos masivos y desórdenes públicos | 8 | 7 |
+| 18314-07 | Reforma la Constitución Política en materia de detención para la ejecución de expulsiones administrativas | 7 | 7 |
+| 18551-04 | Modifica la ley N° 21.040, que crea el sistema de educación pública, con la finalidad de ajustar la segunda etapa de instalación y el traspaso de los servicios locales de educación | 5 | 7 |
+| 17535-25 | Modifica diversos cuerpos legales, con el objeto de modernizar el sistema de incentivos, extender la carrera a los futuros ingresos a Carabineros de Chile y establecer herramientas de gestión de la planta | 4 | 7 |
+| 18643-05 | Reforma al mercado de capitales y financiamiento de la casa propia | 5 | 6 |
+| 18156-04 | Establece medidas de seguridad, orden y respeto para la comunidad educativa | 2 | 6 |
+| 18384-08 | Ley de protección tarifaria eléctrica | 0 | 6 |
 
 ## D4 · Votaciones de proyectos de ley más ajustadas
 Hubo **20 votaciones de proyectos de ley empatadas** (margen |Sí − No| = 0), todas rechazadas. Como el margen mínimo se repite más de 5 veces, se listan todas en orden de fecha (no hay un criterio neutral para elegir 5).
