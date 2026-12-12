@@ -167,12 +167,50 @@ Verdes, Regionalistas y Humanistas no tiene diputados en «No vota».
 
 Resumen: 15 de los 20 estaban ausentes de la sesión con una justificación registrada, 1 estaba ausente sin justificación y 5 estaban presentes en la sesión pero sin voto registrado. «Presente en la sesión» no significa que estuviera en la Sala al momento de votar. El CSV no incluye nombres.
 
-### 7.3 Qué cambiaba en el art. 19 N° 7
-Fuentes oficiales disponibles hoy (noticias de camara.cl, 3 y 22 sep 2026):
-- **Regla vigente según la Cámara:** límite general de 5 días de detención para ejecutar expulsiones administrativas.
-- **Texto aprobado por la Comisión de Constitución (3 sep):** la ley fijaría el plazo máximo de detención, que «no podrá ser inferior a cinco ni superior a treinta días». La detención podría renovarse hasta tres veces seguidas, por un plazo igual o menor, a petición fundada de la autoridad administrativa y con autorización judicial. Los diputados Fries y Barraza hicieron reserva de constitucionalidad.
-- **Texto votado en la Sala (22 sep), según la nota de la Cámara:** hasta 30 días corridos, renovable hasta tres veces con autorización judicial previa. Hasta 10 días si la detención es para una detención previa o una extradición pasiva. Una disposición transitoria obliga a presentar en 6 meses un proyecto que regule su aplicación.
-- **[FALTA DATO]: cita textual del mensaje y del informe.** Los documentos oficiales (camara.cl, verDoc INICIATIVA 18541 e INFORMEPLEY 28238) no se pueden leer como texto: el mensaje es un PDF escaneado y el informe es un archivo binario. Hay que descargarlos para transcribirlos. Mientras tanto, la descripción de arriba viene de la Cámara y no es el texto legal.
+### 7.3 Qué cambiaba en el art. 19 N° 7, letra c) (cita textual)
+Fuentes:
+- **Texto vigente:** Constitución Política, texto de BCN LeyChile (`leychile.cl/Consulta/obtxml?opt=7&idNorma=242302`, versión del 6-abr-2026).
+- **Mensaje y texto aprobado:** Informe de la Comisión de Constitución de la Cámara, boletín 18.314-07, fechado el 9-sep-2026 (camara.cl, `verDoc.aspx?prmID=28238&prmTIPO=INFORMEPLEY`). El informe transcribe el texto del mensaje en su sección II.
+
+**Párrafo segundo de la letra c)**
+
+| Versión | Texto |
+|---|---|
+| Vigente | «Si la autoridad hiciere arrestar o detener a alguna persona, deberá, dentro de las cuarenta y ocho horas siguientes, dar aviso al juez competente, poniendo a su disposición al afectado. El juez podrá, por resolución fundada, ampliar este plazo hasta por cinco días, y hasta por diez días, en el caso que se investigaren hechos calificados por la ley como conductas terroristas.» |
+| Mensaje (8-jun-2026) | Sin cambios. |
+| Aprobado por la comisión (9-sep-2026) | Intercala, a continuación de «conductas terroristas», la frase: «o cuando la detención tenga por objeto permitir que se solicite la detención previa de la persona detenida o se inicie un procedimiento de extradición pasiva». Esta frase entró como indicación del Ejecutivo. |
+
+**Párrafo final de la letra c)**
+
+| Versión | Texto |
+|---|---|
+| Vigente | «Este lapso de cuarenta y ocho horas no se considerará para efectos de materialización de expulsiones administrativas. En este último caso, corresponderá a la ley fijar el plazo máximo, el que no podrá, en todo caso, exceder de cinco días corridos;» |
+| Mensaje (8-jun-2026) | «Este lapso de cuarenta y ocho horas no se considerará para efectos de la materialización de expulsiones administrativas. Corresponderá a la ley fijar el plazo máximo, el que no podrá ser inferior a cinco ni superior a sesenta días corridos, renovable por sesenta días hasta por dos veces consecutivas, lo que deberá ordenarse fundadamente. La ley contendrá mecanismos de impugnación judicial para las renovaciones.» |
+| Aprobado por la comisión y votado en la Sala | «El plazo de cuarenta y ocho horas no será aplicable tratándose de la materialización de expulsiones administrativas. Corresponderá a la ley fijar el plazo máximo, el cual no podrá ser inferior a cinco ni superior a treinta días corridos. El plazo podrá renovarse hasta por tres veces consecutivas, por un período igual o inferior al anteriormente decretado, cuando sea estrictamente necesario para asegurar la ejecución de una medida de expulsión. La renovación deberá ser autorizada judicialmente, en los casos y en la forma que determine la ley, previa solicitud fundada de la autoridad administrativa.» |
+
+**Artículo transitorio aprobado (disposición quincuagésima séptima):** «El Presidente de la República deberá enviar al Congreso Nacional, dentro de los seis meses siguientes a la publicación de esta reforma al literal c) del numeral 7° del artículo 19, un proyecto de ley que adecúe la ley N° 21.325, de Migración y Extranjería y la Ley N° 19.696, que establece el Código Procesal Penal, a lo dispuesto en ella.»
+
+**Lo que cambia, en cifras (sin evaluar)**
+- Plazo máximo que puede fijar la ley:
+  - Vigente: hasta 5 días.
+  - Mensaje: de 5 a 60 días, renovable 2 veces por 60 días cada vez.
+  - Texto votado: de 5 a 30 días, renovable hasta 3 veces por un período igual o menor.
+- Máximo teórico, sumando las renovaciones:
+  - Mensaje: 60 + 2 × 60 = 180 días.
+  - Texto votado: 30 + 3 × 30 = 120 días.
+  - Es un cálculo nuestro a partir del texto. La ley de implementación podría fijar menos.
+- Control judicial de las renovaciones:
+  - Mensaje: «mecanismos de impugnación judicial».
+  - Texto votado: «autorizada judicialmente».
+
+**Datos del informe**
+- Votación en general en la comisión: 9 a favor, 3 en contra y 1 abstención.
+- Diputada informante: Lorena Fries.
+- Hubo reservas de constitucionalidad.
+- La comisión trató el proyecto en 7 sesiones, entre el 7 de julio y el 9 de septiembre de 2026.
+- El informe registra un pareo en la comisión. No hay datos de pareos en la Sala.
+
+**Fe de erratas de prensa (contexto):** un medio informó «60 días» como el plazo rechazado. Esa cifra corresponde al mensaje; la Sala votó el texto de la comisión, con 30 días.
 
 ### 7.4 Estado de la insistencia (art. 68) · ficha del Senado, consulta del 12-dic-2026
 - 22-sep: la Cámara rechaza la idea de legislar y envía el oficio N° 21.588 al Presidente (art. 68).
