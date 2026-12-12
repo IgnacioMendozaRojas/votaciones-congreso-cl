@@ -1,4 +1,11 @@
 partido,bloque,a_favor,en_contra,abstencion,ausente_o_no_voto,total,posicion
+PNL,Cambio por Chile,8,0,0,0,8,Si
+Republicano,Cambio por Chile,28,0,0,0,28,Si
+Demócratas,Chile Grande y Unido,1,0,0,0,1,Si
+Evópoli,Chile Grande y Unido,2,0,0,0,2,Si
+RN,Chile Grande y Unido,11,0,0,0,11,Si
+UDI,Chile Grande y Unido,13,0,0,0,13,Si
+PDG,Partido de la Gente,14,0,0,0,14,Si
 DC,Unidad por Chile,0,7,0,0,7,No
 FA,Unidad por Chile,0,14,0,2,16,No
 Indep.,Unidad por Chile,11,14,0,0,25,No
@@ -9,11 +16,4 @@ PR,Unidad por Chile,0,1,0,0,1,No
 PS,Unidad por Chile,0,9,0,1,10,No
 FRVS,"Verdes, Regionalistas y Humanistas",0,0,1,0,1,Abstencion
 Humanistas,"Verdes, Regionalistas y Humanistas",0,1,0,0,1,No
-PDG,Partido de la Gente,14,0,0,0,14,Si
-Demócratas,Chile Grande y Unido,1,0,0,0,1,Si
-Evópoli,Chile Grande y Unido,2,0,0,0,2,Si
-RN,Chile Grande y Unido,11,0,0,0,11,Si
-UDI,Chile Grande y Unido,13,0,0,0,13,Si
-PNL,Cambio por Chile,8,0,0,0,8,Si
-Republicano,Cambio por Chile,28,0,0,0,28,Si
 PSC,Sin bloque,2,0,0,1,3,Si

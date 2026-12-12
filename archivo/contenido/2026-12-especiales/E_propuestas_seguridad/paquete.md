@@ -227,4 +227,4 @@ Fuentes:
 
 ### 7.6 Advertencias del complemento
 - El quórum de 4/7 se calcula sobre los diputados en ejercicio en cada fecha. El 19-ene-2026 una votación de reforma constitucional se aprobó con 88 votos, lo que es consistente con menos de 155 en ejercicio ese día. Lo dejamos sin verificar.
-- **Inconsistencia detectada (no corregida aquí).** `analysis.bloques_orden()`, que usan los paquetes A y B para ordenar sus tablas P1, devuelve el orden inverso al fijo (empieza por Unidad por Chile y termina en Cambio por Chile). Por eso las tablas A3 ya publicadas en el paquete A empiezan por Unidad por Chile. Esta tabla E3 usa el orden fijo correcto. Hay que decidir si se corrige la función.
+- Orden de bloques corregido el 12-dic-2026: ahora `config/partidos.yaml` (`bloques_orden`) sigue el orden fijo, y las tablas A3 se regeneraron. Solo cambió el orden de las filas; las cifras son las mismas.

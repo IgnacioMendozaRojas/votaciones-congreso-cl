@@ -32,11 +32,11 @@ partidos:
 # Orden fijo de bloques en los gráficos (y por lo tanto su color). No cambiar el orden
 # a la ligera: el color sigue al bloque, no a su posición en un ranking.
 bloques_orden:
+  - "Cambio por Chile"
+  - "Chile Grande y Unido"
+  - "Partido de la Gente"
   - "Unidad por Chile"
   - "Verdes, Regionalistas y Humanistas"
-  - "Partido de la Gente"
-  - "Chile Grande y Unido"
-  - "Cambio por Chile"
   - "Sin bloque"
 
 bloques_corto:
