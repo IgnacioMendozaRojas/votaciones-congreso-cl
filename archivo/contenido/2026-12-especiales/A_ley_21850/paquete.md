@@ -46,26 +46,26 @@ Por bloque:
 
 | bloque | a_favor | en_contra | abstencion | ausente_o_no_voto | total | posicion |
 |---|---|---|---|---|---|---|
+| Cambio por Chile | 38 | 0 | 0 | 0 | 38 | Si |
+| Chile Grande y Unido | 35 | 0 | 0 | 0 | 35 | Si |
+| Partido de la Gente | 14 | 0 | 0 | 1 | 15 | Si |
 | Unidad por Chile | 0 | 57 | 0 | 4 | 61 | No |
 | Verdes, Regionalistas y Humanistas | 0 | 1 | 1 | 0 | 2 | Dividido |
-| Partido de la Gente | 14 | 0 | 0 | 1 | 15 | Si |
-| Chile Grande y Unido | 35 | 0 | 0 | 0 | 35 | Si |
-| Cambio por Chile | 38 | 0 | 0 | 0 | 38 | Si |
 | Sin bloque | 3 | 1 | 0 | 0 | 4 | Si |
 
 Por bancada (comité), ordenadas por bloque:
 
 | bancada | bloque_de_la_bancada | a_favor | en_contra | abstencion | ausente_o_no_voto | total | posicion |
 |---|---|---|---|---|---|---|---|
+| Comité Partido Nacional Libertarios | Cambio por Chile | 8 | 0 | 0 | 0 | 8 | Si |
+| Comité Partido Republicano | Cambio por Chile | 30 | 0 | 0 | 0 | 30 | Si |
+| Renovación Nacional, Evopoli e Independientes | Chile Grande y Unido | 16 | 0 | 0 | 0 | 16 | Si |
+| Unión Demócrata Independiente | Chile Grande y Unido | 19 | 0 | 0 | 0 | 19 | Si |
+| Comité Partido de la Gente | Partido de la Gente | 14 | 0 | 0 | 1 | 15 | Si |
 | Comité Comunista e Independientes | Unidad por Chile | 0 | 11 | 0 | 1 | 12 | No |
 | Frente Amplio | Unidad por Chile | 0 | 16 | 0 | 2 | 18 | No |
 | Partido Por la Democracia e Independientes | Unidad por Chile | 0 | 10 | 0 | 0 | 10 | No |
 | Socialista, Liberal, Radical e Independientes | Unidad por Chile | 0 | 14 | 0 | 1 | 15 | No |
-| Comité Partido de la Gente | Partido de la Gente | 14 | 0 | 0 | 1 | 15 | Si |
-| Renovación Nacional, Evopoli e Independientes | Chile Grande y Unido | 16 | 0 | 0 | 0 | 16 | Si |
-| Unión Demócrata Independiente | Chile Grande y Unido | 19 | 0 | 0 | 0 | 19 | Si |
-| Comité Partido Nacional Libertarios | Cambio por Chile | 8 | 0 | 0 | 0 | 8 | Si |
-| Comité Partido Republicano | Cambio por Chile | 30 | 0 | 0 | 0 | 30 | Si |
 | Comité Democracia Cristiana, Federación Regionalista Verde Social e Independientes | Bancada mixta o por definir | 1 | 8 | 1 | 0 | 10 | No |
 | Por definir | Bancada mixta o por definir | 2 | 0 | 0 | 0 | 2 | Si |
 
@@ -73,6 +73,13 @@ Por partido (formato P1, `A3_P1_votacion_por_partido.csv`):
 
 | partido | bloque | a_favor | en_contra | abstencion | ausente_o_no_voto | total | posicion |
 |---|---|---|---|---|---|---|---|
+| PNL | Cambio por Chile | 8 | 0 | 0 | 0 | 8 | Si |
+| Republicano | Cambio por Chile | 28 | 0 | 0 | 0 | 28 | Si |
+| Demócratas | Chile Grande y Unido | 1 | 0 | 0 | 0 | 1 | Si |
+| Evópoli | Chile Grande y Unido | 2 | 0 | 0 | 0 | 2 | Si |
+| RN | Chile Grande y Unido | 11 | 0 | 0 | 0 | 11 | Si |
+| UDI | Chile Grande y Unido | 13 | 0 | 0 | 0 | 13 | Si |
+| PDG | Partido de la Gente | 14 | 0 | 0 | 0 | 14 | Si |
 | DC | Unidad por Chile | 0 | 7 | 0 | 0 | 7 | No |
 | FA | Unidad por Chile | 0 | 14 | 0 | 2 | 16 | No |
 | Indep. | Unidad por Chile | 11 | 14 | 0 | 0 | 25 | No |
@@ -83,13 +90,6 @@ Por partido (formato P1, `A3_P1_votacion_por_partido.csv`):
 | PS | Unidad por Chile | 0 | 9 | 0 | 1 | 10 | No |
 | FRVS | Verdes, Regionalistas y Humanistas | 0 | 0 | 1 | 0 | 1 | Abstencion |
 | Humanistas | Verdes, Regionalistas y Humanistas | 0 | 1 | 0 | 0 | 1 | No |
-| PDG | Partido de la Gente | 14 | 0 | 0 | 0 | 14 | Si |
-| Demócratas | Chile Grande y Unido | 1 | 0 | 0 | 0 | 1 | Si |
-| Evópoli | Chile Grande y Unido | 2 | 0 | 0 | 0 | 2 | Si |
-| RN | Chile Grande y Unido | 11 | 0 | 0 | 0 | 11 | Si |
-| UDI | Chile Grande y Unido | 13 | 0 | 0 | 0 | 13 | Si |
-| PNL | Cambio por Chile | 8 | 0 | 0 | 0 | 8 | Si |
-| Republicano | Cambio por Chile | 28 | 0 | 0 | 0 | 28 | Si |
 | PSC | Sin bloque | 2 | 0 | 0 | 1 | 3 | Si |
 
 ## A4 · Calendario de vigencia (solo lo que dice la ley)
