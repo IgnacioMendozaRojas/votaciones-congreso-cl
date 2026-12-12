@@ -111,3 +111,120 @@ Nota de contraste (dato, no juicio):
 6. Un conteo de urgencias alto refleja el uso de un instrumento del Ejecutivo. No es una medida de atraso por sí solo.
 7. El quórum de 4/7 se calculó sobre 155 diputados en ejercicio (155 con registro en esa votación).
 8. Las citas de la sección 4 vienen de prensa enlazada y no se reproducen desde una fuente oficial. Deben ir atribuidas como «según Emol / The Clinic».
+
+## 7. Complemento · votación 90083 (boletín 18314-07, 22 sep 2026)
+
+**Resultado.** 88 Sí, 28 No, 19 abstenciones y 20 «No vota». Total: 155.
+- Los totales están verificados de tres formas, que coinciden: los votos individuales del repo, los totales de `data/votaciones.csv` y el detalle de la API de la Cámara (`retornarVotacionDetalle?prmVotacionId=90083`).
+- Quórum: reforma constitucional, 4/7 de los diputados en ejercicio (155) = 88,57, es decir, 89 votos. Resultado: **Rechazado**.
+
+### 7.1 Votación por partido (formato P1) · `E3_P1_votacion_90083_por_partido.csv`
+
+| partido | bloque | a_favor | en_contra | abstencion | ausente_o_no_voto | total | posicion |
+|---|---|---|---|---|---|---|---|
+| Indep. | Cambio por Chile | 2 | 0 | 0 | 0 | 2 | Si |
+| PNL | Cambio por Chile | 8 | 0 | 0 | 0 | 8 | Si |
+| Republicano | Cambio por Chile | 26 | 0 | 0 | 2 | 28 | Si |
+| Demócratas | Chile Grande y Unido | 1 | 0 | 0 | 0 | 1 | Si |
+| Evópoli | Chile Grande y Unido | 2 | 0 | 0 | 0 | 2 | Si |
+| Indep. | Chile Grande y Unido | 7 | 0 | 0 | 1 | 8 | Si |
+| RN | Chile Grande y Unido | 10 | 0 | 0 | 1 | 11 | Si |
+| UDI | Chile Grande y Unido | 12 | 0 | 0 | 1 | 13 | Si |
+| Indep. | Partido de la Gente | 1 | 0 | 0 | 0 | 1 | Si |
+| PDG | Partido de la Gente | 6 | 0 | 6 | 2 | 14 | Dividido |
+| DC | Unidad por Chile | 4 | 0 | 0 | 3 | 7 | Si |
+| FA | Unidad por Chile | 0 | 13 | 0 | 3 | 16 | No |
+| Indep. | Unidad por Chile | 3 | 4 | 5 | 1 | 13 | Dividido |
+| PC | Unidad por Chile | 0 | 6 | 0 | 2 | 8 | No |
+| PL | Unidad por Chile | 2 | 0 | 0 | 0 | 2 | Si |
+| PPD | Unidad por Chile | 0 | 0 | 3 | 1 | 4 | Abstencion |
+| PR | Unidad por Chile | 1 | 0 | 0 | 0 | 1 | Si |
+| PS | Unidad por Chile | 0 | 4 | 4 | 2 | 10 | Dividido |
+| FRVS | Verdes, Regionalistas y Humanistas | 1 | 0 | 0 | 0 | 1 | Si |
+| Humanistas | Verdes, Regionalistas y Humanistas | 0 | 1 | 0 | 0 | 1 | No |
+| Indep. | Sin bloque | 1 | 0 | 1 | 0 | 2 | Dividido |
+| PCCH | Sin bloque | 1 | 0 | 0 | 1 | 2 | Si |
+| **Total** | | **88** | **28** | **19** | **20** | **155** | |
+
+- **Posición**: la opción que reúne más del 50 % de los votos emitidos del grupo (Sí, No o Abstención). Si ninguna lo logra, «Dividido».
+- **Partido y bloque**: los vigentes de cada diputado según los datos del repo. Los independientes se separan por bloque.
+
+### 7.2 ¿Qué hay dentro de «No vota»? · `E4_no_vota_90083_desglose.csv`
+- La API de la votación no informa pareos: no hay campo para ellos, y `TotalDispensado` vale 0. Si hubo pareos, la API no permite verlos.
+- Los 20 «No vota» se cruzaron con la asistencia de la sesión 68 (ordinaria, 22-sep, de 10:02 a 13:37; la votación fue a las 13:00). Fuente: `data/asistencia/2026.csv`, API de la Cámara.
+
+| categoría (asistencia de la sesión) | Cambio por Chile | Chile Grande y Unido | Partido de la Gente | Unidad por Chile | Sin bloque | Total |
+|---|---|---|---|---|---|---|
+| Presente en la sesión, sin voto registrado | 0 | 0 | 1 | 4 | 0 | 5 |
+| Licencia médica (art. 42) | 0 | 1 | 1 | 3 | 0 | 5 |
+| Permiso especial de Comités Parlamentarios | 1 | 1 | 0 | 3 | 0 | 5 |
+| Impedimento grave (art. 42) | 0 | 0 | 0 | 1 | 1 | 2 |
+| Actividad oficial con el Presidente de la República (art. 9) | 1 | 0 | 0 | 1 | 0 | 2 |
+| Ausente sin justificación registrada | 0 | 1 | 0 | 0 | 0 | 1 |
+| **Total** | **2** | **3** | **2** | **12** | **1** | **20** |
+
+Verdes, Regionalistas y Humanistas no tiene diputados en «No vota».
+
+Resumen: 15 de los 20 estaban ausentes de la sesión con una justificación registrada, 1 estaba ausente sin justificación y 5 estaban presentes en la sesión pero sin voto registrado. «Presente en la sesión» no significa que estuviera en la Sala al momento de votar. El CSV no incluye nombres.
+
+### 7.3 Qué cambiaba en el art. 19 N° 7, letra c) (cita textual)
+Fuentes:
+- **Texto vigente:** Constitución Política, texto de BCN LeyChile (`leychile.cl/Consulta/obtxml?opt=7&idNorma=242302`, versión del 6-abr-2026).
+- **Mensaje y texto aprobado:** Informe de la Comisión de Constitución de la Cámara, boletín 18.314-07, fechado el 9-sep-2026 (camara.cl, `verDoc.aspx?prmID=28238&prmTIPO=INFORMEPLEY`). El informe transcribe el texto del mensaje en su sección II.
+
+**Párrafo segundo de la letra c)**
+
+| Versión | Texto |
+|---|---|
+| Vigente | «Si la autoridad hiciere arrestar o detener a alguna persona, deberá, dentro de las cuarenta y ocho horas siguientes, dar aviso al juez competente, poniendo a su disposición al afectado. El juez podrá, por resolución fundada, ampliar este plazo hasta por cinco días, y hasta por diez días, en el caso que se investigaren hechos calificados por la ley como conductas terroristas.» |
+| Mensaje (8-jun-2026) | Sin cambios. |
+| Aprobado por la comisión (9-sep-2026) | Intercala, a continuación de «conductas terroristas», la frase: «o cuando la detención tenga por objeto permitir que se solicite la detención previa de la persona detenida o se inicie un procedimiento de extradición pasiva». Esta frase entró como indicación del Ejecutivo. |
+
+**Párrafo final de la letra c)**
+
+| Versión | Texto |
+|---|---|
+| Vigente | «Este lapso de cuarenta y ocho horas no se considerará para efectos de materialización de expulsiones administrativas. En este último caso, corresponderá a la ley fijar el plazo máximo, el que no podrá, en todo caso, exceder de cinco días corridos;» |
+| Mensaje (8-jun-2026) | «Este lapso de cuarenta y ocho horas no se considerará para efectos de la materialización de expulsiones administrativas. Corresponderá a la ley fijar el plazo máximo, el que no podrá ser inferior a cinco ni superior a sesenta días corridos, renovable por sesenta días hasta por dos veces consecutivas, lo que deberá ordenarse fundadamente. La ley contendrá mecanismos de impugnación judicial para las renovaciones.» |
+| Aprobado por la comisión y votado en la Sala | «El plazo de cuarenta y ocho horas no será aplicable tratándose de la materialización de expulsiones administrativas. Corresponderá a la ley fijar el plazo máximo, el cual no podrá ser inferior a cinco ni superior a treinta días corridos. El plazo podrá renovarse hasta por tres veces consecutivas, por un período igual o inferior al anteriormente decretado, cuando sea estrictamente necesario para asegurar la ejecución de una medida de expulsión. La renovación deberá ser autorizada judicialmente, en los casos y en la forma que determine la ley, previa solicitud fundada de la autoridad administrativa.» |
+
+**Artículo transitorio aprobado (disposición quincuagésima séptima):** «El Presidente de la República deberá enviar al Congreso Nacional, dentro de los seis meses siguientes a la publicación de esta reforma al literal c) del numeral 7° del artículo 19, un proyecto de ley que adecúe la ley N° 21.325, de Migración y Extranjería y la Ley N° 19.696, que establece el Código Procesal Penal, a lo dispuesto en ella.»
+
+**Lo que cambia, en cifras (sin evaluar)**
+- Plazo máximo que puede fijar la ley:
+  - Vigente: hasta 5 días.
+  - Mensaje: de 5 a 60 días, renovable 2 veces por 60 días cada vez.
+  - Texto votado: de 5 a 30 días, renovable hasta 3 veces por un período igual o menor.
+- Máximo teórico, sumando las renovaciones:
+  - Mensaje: 60 + 2 × 60 = 180 días.
+  - Texto votado: 30 + 3 × 30 = 120 días.
+  - Es un cálculo nuestro a partir del texto. La ley de implementación podría fijar menos.
+- Control judicial de las renovaciones:
+  - Mensaje: «mecanismos de impugnación judicial».
+  - Texto votado: «autorizada judicialmente».
+
+**Datos del informe**
+- Votación en general en la comisión: 9 a favor, 3 en contra y 1 abstención.
+- Diputada informante: Lorena Fries.
+- Hubo reservas de constitucionalidad.
+- La comisión trató el proyecto en 7 sesiones, entre el 7 de julio y el 9 de septiembre de 2026.
+- El informe registra un pareo en la comisión. No hay datos de pareos en la Sala.
+
+**Fe de erratas de prensa (contexto):** un medio informó «60 días» como el plazo rechazado. Esa cifra corresponde al mensaje; la Sala votó el texto de la comisión, con 30 días.
+
+### 7.4 Estado de la insistencia (art. 68) · ficha del Senado, consulta del 12-dic-2026
+- 22-sep: la Cámara rechaza la idea de legislar y envía el oficio N° 21.588 al Presidente (art. 68).
+- 06-oct: se da cuenta del oficio con el que el Presidente pide que el proyecto pase al Senado.
+- 07-oct: se da cuenta en el Senado y el proyecto pasa a la **Comisión de Constitución, Legislación, Justicia y Reglamento**.
+- Urgencia actual: discusión inmediata. Mensajes en el Senado: 412-374 (27-oct), 452-374 (10-nov), 470-374 (18-nov), 483-374 (24-nov) y 507-374 (1-dic).
+- **Sin votación en el Senado.** Etapa: «Insistencia / Informe de comisión». Al 12-dic suma 66 días desde la cuenta del 7-oct.
+- Lo que sigue según la nota de la Cámara: el Senado debe aprobarlo por 2/3. Si lo aprueba, vuelve a la Cámara, que solo puede rechazarlo con los 2/3 de sus miembros presentes.
+
+### 7.5 Contexto: otras reformas constitucionales en la Sala desde el 11-mar-2026
+- En los datos del repo, desde el 11-mar-2026 **la única votación con quórum de reforma constitucional en la Sala es la 90083**. Fue rechazada por no alcanzar el quórum: 1 de 1.
+- Antes del periodo, el 19-ene-2026 (legislatura anterior), la reforma constitucional 18032-07 (Gendarmería) tuvo 4 votaciones: 2 aprobadas y 2 rechazadas. Las rechazadas no lo fueron por quórum: una salió 50-53 y la otra 54-54.
+- Contexto más amplio: desde el 11-mar, **11 votaciones de proyectos de ley fueron rechazadas pese a tener más votos Sí que No + Abstención**, porque exigían un quórum especial. Son 10 de quórum calificado y 1 de reforma constitucional. Proyectos: 17690-07, 17522-12, 18216-05, 18525-06, 18314-07, 18643-05 (2) y 18702-05 (4).
+
+### 7.6 Advertencias del complemento
+- El quórum de 4/7 se calcula sobre los diputados en ejercicio en cada fecha. El 19-ene-2026 una votación de reforma constitucional se aprobó con 88 votos, lo que es consistente con menos de 155 en ejercicio ese día. Lo dejamos sin verificar.
+- **Inconsistencia detectada (no corregida aquí).** `analysis.bloques_orden()`, que usan los paquetes A y B para ordenar sus tablas P1, devuelve el orden inverso al fijo (empieza por Unidad por Chile y termina en Cambio por Chile). Por eso las tablas A3 ya publicadas en el paquete A empiezan por Unidad por Chile. Esta tabla E3 usa el orden fijo correcto. Hay que decidir si se corrige la función.
