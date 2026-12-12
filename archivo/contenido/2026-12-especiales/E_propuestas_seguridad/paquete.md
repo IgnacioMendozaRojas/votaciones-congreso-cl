@@ -111,3 +111,82 @@ Nota de contraste (dato, no juicio):
 6. Un conteo de urgencias alto refleja el uso de un instrumento del Ejecutivo. No es una medida de atraso por sí solo.
 7. El quórum de 4/7 se calculó sobre 155 diputados en ejercicio (155 con registro en esa votación).
 8. Las citas de la sección 4 vienen de prensa enlazada y no se reproducen desde una fuente oficial. Deben ir atribuidas como «según Emol / The Clinic».
+
+## 7. Complemento · votación 90083 (boletín 18314-07, 22 sep 2026)
+
+**Resultado.** 88 Sí, 28 No, 19 abstenciones y 20 «No vota». Total: 155.
+- Los totales están verificados de tres formas, que coinciden: los votos individuales del repo, los totales de `data/votaciones.csv` y el detalle de la API de la Cámara (`retornarVotacionDetalle?prmVotacionId=90083`).
+- Quórum: reforma constitucional, 4/7 de los diputados en ejercicio (155) = 88,57, es decir, 89 votos. Resultado: **Rechazado**.
+
+### 7.1 Votación por partido (formato P1) · `E3_P1_votacion_90083_por_partido.csv`
+
+| partido | bloque | a_favor | en_contra | abstencion | ausente_o_no_voto | total | posicion |
+|---|---|---|---|---|---|---|---|
+| Indep. | Cambio por Chile | 2 | 0 | 0 | 0 | 2 | Si |
+| PNL | Cambio por Chile | 8 | 0 | 0 | 0 | 8 | Si |
+| Republicano | Cambio por Chile | 26 | 0 | 0 | 2 | 28 | Si |
+| Demócratas | Chile Grande y Unido | 1 | 0 | 0 | 0 | 1 | Si |
+| Evópoli | Chile Grande y Unido | 2 | 0 | 0 | 0 | 2 | Si |
+| Indep. | Chile Grande y Unido | 7 | 0 | 0 | 1 | 8 | Si |
+| RN | Chile Grande y Unido | 10 | 0 | 0 | 1 | 11 | Si |
+| UDI | Chile Grande y Unido | 12 | 0 | 0 | 1 | 13 | Si |
+| Indep. | Partido de la Gente | 1 | 0 | 0 | 0 | 1 | Si |
+| PDG | Partido de la Gente | 6 | 0 | 6 | 2 | 14 | Dividido |
+| DC | Unidad por Chile | 4 | 0 | 0 | 3 | 7 | Si |
+| FA | Unidad por Chile | 0 | 13 | 0 | 3 | 16 | No |
+| Indep. | Unidad por Chile | 3 | 4 | 5 | 1 | 13 | Dividido |
+| PC | Unidad por Chile | 0 | 6 | 0 | 2 | 8 | No |
+| PL | Unidad por Chile | 2 | 0 | 0 | 0 | 2 | Si |
+| PPD | Unidad por Chile | 0 | 0 | 3 | 1 | 4 | Abstencion |
+| PR | Unidad por Chile | 1 | 0 | 0 | 0 | 1 | Si |
+| PS | Unidad por Chile | 0 | 4 | 4 | 2 | 10 | Dividido |
+| FRVS | Verdes, Regionalistas y Humanistas | 1 | 0 | 0 | 0 | 1 | Si |
+| Humanistas | Verdes, Regionalistas y Humanistas | 0 | 1 | 0 | 0 | 1 | No |
+| Indep. | Sin bloque | 1 | 0 | 1 | 0 | 2 | Dividido |
+| PCCH | Sin bloque | 1 | 0 | 0 | 1 | 2 | Si |
+| **Total** | | **88** | **28** | **19** | **20** | **155** | |
+
+- **Posición**: la opción que reúne más del 50 % de los votos emitidos del grupo (Sí, No o Abstención). Si ninguna lo logra, «Dividido».
+- **Partido y bloque**: los vigentes de cada diputado según los datos del repo. Los independientes se separan por bloque.
+
+### 7.2 ¿Qué hay dentro de «No vota»? · `E4_no_vota_90083_desglose.csv`
+- La API de la votación no informa pareos: no hay campo para ellos, y `TotalDispensado` vale 0. Si hubo pareos, la API no permite verlos.
+- Los 20 «No vota» se cruzaron con la asistencia de la sesión 68 (ordinaria, 22-sep, de 10:02 a 13:37; la votación fue a las 13:00). Fuente: `data/asistencia/2026.csv`, API de la Cámara.
+
+| categoría (asistencia de la sesión) | Cambio por Chile | Chile Grande y Unido | Partido de la Gente | Unidad por Chile | Sin bloque | Total |
+|---|---|---|---|---|---|---|
+| Presente en la sesión, sin voto registrado | 0 | 0 | 1 | 4 | 0 | 5 |
+| Licencia médica (art. 42) | 0 | 1 | 1 | 3 | 0 | 5 |
+| Permiso especial de Comités Parlamentarios | 1 | 1 | 0 | 3 | 0 | 5 |
+| Impedimento grave (art. 42) | 0 | 0 | 0 | 1 | 1 | 2 |
+| Actividad oficial con el Presidente de la República (art. 9) | 1 | 0 | 0 | 1 | 0 | 2 |
+| Ausente sin justificación registrada | 0 | 1 | 0 | 0 | 0 | 1 |
+| **Total** | **2** | **3** | **2** | **12** | **1** | **20** |
+
+Verdes, Regionalistas y Humanistas no tiene diputados en «No vota».
+
+Resumen: 15 de los 20 estaban ausentes de la sesión con una justificación registrada, 1 estaba ausente sin justificación y 5 estaban presentes en la sesión pero sin voto registrado. «Presente en la sesión» no significa que estuviera en la Sala al momento de votar. El CSV no incluye nombres.
+
+### 7.3 Qué cambiaba en el art. 19 N° 7
+Fuentes oficiales disponibles hoy (noticias de camara.cl, 3 y 22 sep 2026):
+- **Regla vigente según la Cámara:** límite general de 5 días de detención para ejecutar expulsiones administrativas.
+- **Texto aprobado por la Comisión de Constitución (3 sep):** la ley fijaría el plazo máximo de detención, que «no podrá ser inferior a cinco ni superior a treinta días». La detención podría renovarse hasta tres veces seguidas, por un plazo igual o menor, a petición fundada de la autoridad administrativa y con autorización judicial. Los diputados Fries y Barraza hicieron reserva de constitucionalidad.
+- **Texto votado en la Sala (22 sep), según la nota de la Cámara:** hasta 30 días corridos, renovable hasta tres veces con autorización judicial previa. Hasta 10 días si la detención es para una detención previa o una extradición pasiva. Una disposición transitoria obliga a presentar en 6 meses un proyecto que regule su aplicación.
+- **[FALTA DATO]: cita textual del mensaje y del informe.** Los documentos oficiales (camara.cl, verDoc INICIATIVA 18541 e INFORMEPLEY 28238) no se pueden leer como texto: el mensaje es un PDF escaneado y el informe es un archivo binario. Hay que descargarlos para transcribirlos. Mientras tanto, la descripción de arriba viene de la Cámara y no es el texto legal.
+
+### 7.4 Estado de la insistencia (art. 68) · ficha del Senado, consulta del 12-dic-2026
+- 22-sep: la Cámara rechaza la idea de legislar y envía el oficio N° 21.588 al Presidente (art. 68).
+- 06-oct: se da cuenta del oficio con el que el Presidente pide que el proyecto pase al Senado.
+- 07-oct: se da cuenta en el Senado y el proyecto pasa a la **Comisión de Constitución, Legislación, Justicia y Reglamento**.
+- Urgencia actual: discusión inmediata. Mensajes en el Senado: 412-374 (27-oct), 452-374 (10-nov), 470-374 (18-nov), 483-374 (24-nov) y 507-374 (1-dic).
+- **Sin votación en el Senado.** Etapa: «Insistencia / Informe de comisión». Al 12-dic suma 66 días desde la cuenta del 7-oct.
+- Lo que sigue según la nota de la Cámara: el Senado debe aprobarlo por 2/3. Si lo aprueba, vuelve a la Cámara, que solo puede rechazarlo con los 2/3 de sus miembros presentes.
+
+### 7.5 Contexto: otras reformas constitucionales en la Sala desde el 11-mar-2026
+- En los datos del repo, desde el 11-mar-2026 **la única votación con quórum de reforma constitucional en la Sala es la 90083**. Fue rechazada por no alcanzar el quórum: 1 de 1.
+- Antes del periodo, el 19-ene-2026 (legislatura anterior), la reforma constitucional 18032-07 (Gendarmería) tuvo 4 votaciones: 2 aprobadas y 2 rechazadas. Las rechazadas no lo fueron por quórum: una salió 50-53 y la otra 54-54.
+- Contexto más amplio: desde el 11-mar, **11 votaciones de proyectos de ley fueron rechazadas pese a tener más votos Sí que No + Abstención**, porque exigían un quórum especial. Son 10 de quórum calificado y 1 de reforma constitucional. Proyectos: 17690-07, 17522-12, 18216-05, 18525-06, 18314-07, 18643-05 (2) y 18702-05 (4).
+
+### 7.6 Advertencias del complemento
+- El quórum de 4/7 se calcula sobre los diputados en ejercicio en cada fecha. El 19-ene-2026 una votación de reforma constitucional se aprobó con 88 votos, lo que es consistente con menos de 155 en ejercicio ese día. Lo dejamos sin verificar.
+- **Inconsistencia detectada (no corregida aquí).** `analysis.bloques_orden()`, que usan los paquetes A y B para ordenar sus tablas P1, devuelve el orden inverso al fijo (empieza por Unidad por Chile y termina en Cambio por Chile). Por eso las tablas A3 ya publicadas en el paquete A empiezan por Unidad por Chile. Esta tabla E3 usa el orden fijo correcto. Hay que decidir si se corrige la función.
