@@ -12,7 +12,21 @@ Datos de votaciones: última votación registrada el 2 dic 2026 (repo actualizad
 
 ## B2 · Contenido según el mensaje
 - Reajuste general de 4,6 % en dos etapas: 2,3 % desde el 1 de diciembre de 2026 y 2,3 % desde el 1 de septiembre de 2027 (camara.cl, 1 dic 2026).
-- Incluye aguinaldos, bonos y otras normas (camara.cl). Detalle de montos: [FALTA DATO oficial]; la prensa los informa, pero no se publican sin el texto del mensaje.
+- Si la inflación acumulada a noviembre supera el 4,6 %, la diferencia se suma al tramo del 1 de septiembre de 2027 (camara.cl, 1 dic 2026).
+- Aguinaldos, bonos de escolaridad y de vacaciones, y aporte a bienestar: se reajustan en 4,6 % (camara.cl).
+- Bono especial por término de negociación: $180.000 o $90.000, según tramo (camara.cl).
+- Montos que se derivan del reajuste: monto de la Ley 21.806 × 1,046, redondeado al peso. El resultado coincide con lo que publica la prensa (CNN Chile, 1 dic).
+
+| beneficio | tramo | Ley 21.806 | × 1,046 = proyecto 18940 |
+|---|---|---|---|
+| Aguinaldo de Navidad 2026 | renta menor | $71.206 | $74.481 |
+| Aguinaldo de Navidad 2026 | renta mayor | $37.666 | $39.399 |
+| Bono de vacaciones (ene 2027) | renta menor | $112.915 | $118.109 |
+| Bono de vacaciones (ene 2027) | renta mayor | $56.457 | $59.054 |
+| Aguinaldo de Fiestas Patrias 2027 | renta menor | $91.682 | $95.899 |
+| Aguinaldo de Fiestas Patrias 2027 | renta mayor | $63.645 | $66.573 |
+
+Fuentes de la base: hacienda.cl (Navidad) y prensa (vacaciones y Fiestas Patrias), para la Ley 21.806. Antes de publicar la tabla, contrastar la base con el texto de la Ley 21.806 en BCN. Los tramos de renta del proyecto nuevo no se informan en la fuente oficial: **[FALTA DATO]** umbrales de tramo 2026–27.
 
 ## B3 · Estado y votaciones
 - 3 dic 2026: la Comisión de Hacienda aprobó la idea de legislar por unanimidad; la votación en particular sigue el lunes 14 (camara.cl).
