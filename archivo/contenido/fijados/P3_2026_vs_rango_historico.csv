@@ -1,0 +1,13 @@
+metrica,etiqueta,min_2002_2022,max_2002_2022,valor_2026,fuera_de_rango
+votaciones_por_dia,Votaciones por día de sesión,5.7,12.0,17.9,True
+pct_aprobadas,% aprobadas,77.8,90.0,69.1,True
+pct_renidas_5,% definidas por 5 votos o menos,1.0,11.7,16.2,True
+empates,Empates,0.0,11.0,22.0,True
+pct_votaciones_disputadas,% disputadas,34.3,51.1,79.6,True
+disciplina_media_pct_vota_distinto,% de votos distintos a su partido,4.8,8.4,4.0,True
+pct_en_top5_proyectos,% en los 5 proyectos más votados,30.7,43.0,52.2,True
+votaciones_madrugada,Votaciones entre 00:00 y 06:00,0.0,96.0,134.0,True
+pct_mujeres_al_inicio,% mujeres,12.7,35.1,33.5,False
+edad_promedio_al_inicio,Edad promedio,47.6,50.3,47.7,False
+participacion_media,Participación media %,65.3,83.2,83.6,True
+pct_acuerdo_dos_pactos,% en que los 2 pactos más grandes votaron igual,12.8,27.7,7.3,True
