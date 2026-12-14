@@ -65,7 +65,7 @@ def descargar(f: dict) -> dict:
             fila["estado"] = r.status_code
             if r.status_code != 200:
                 fila["nota"] = f"HTTP {r.status_code}"
-                time.sleep(2)
+                time.sleep(30 if r.status_code == 429 else 2)
                 continue
             data = b""
             for chunk in r.iter_content(1 << 16):
@@ -95,6 +95,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--paquete", default="")
     ap.add_argument("--id", default="")
+    ap.add_argument("--todo", action="store_true", help="volver a bajar también lo que ya está ok")
     a = ap.parse_args()
     cfg = yaml.safe_load(MANIFIESTO.read_text(encoding="utf-8"))
     DOMINIOS.update(cfg["dominios_permitidos"])
@@ -109,7 +110,11 @@ def main() -> int:
     previas = []
     if LOG.exists():
         with LOG.open(encoding="utf-8") as fh:
-            previas = [r for r in csv.DictReader(fh) if r["id"] not in {f["id"] for f in fuentes}]
+            previas = list(csv.DictReader(fh))
+    if not a.todo:  # por defecto solo baja lo nuevo o lo que falló antes
+        ya_ok = {r["id"] for r in previas if r["nota"] == "ok"}
+        fuentes = [f for f in fuentes if f["id"] not in ya_ok]
+    previas = [r for r in previas if r["id"] not in {f["id"] for f in fuentes}]
     filas = []
     for f in fuentes:
         fila = descargar(f)

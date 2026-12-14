@@ -3,11 +3,15 @@ dominios_permitidos:
 - cead.spd.gob.cl
 - cfachile.cl
 - cms.hacienda.cl
+- data.unodc.org
 - dataunodc.un.org
+- dataverse.nl
 - freedomhouse.org
 - observatorio.ministeriodesarrollosocial.gob.cl
 - parlgov.org
 - si3.bcentral.cl
+- static.cepchile.cl
+- thedocs.worldbank.org
 - unctad.org
 - www.cbc.cl
 - www.cepchile.cl
@@ -19,6 +23,7 @@ dominios_permitidos:
 - www.rug.nl
 - www.sea.gob.cl
 - www.servel.cl
+- www.tcd.ie
 fuentes:
 - id: dipres_efp_2000_2009
   paquete: K
@@ -154,32 +159,32 @@ fuentes:
   min_bytes: 300
 - id: wb_GE.EST
   paquete: N
-  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/GE.EST?format=json&per_page=20000&date=1960:2026
+  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/GE.EST?format=json&per_page=20000&date=1960:2026&source=3
   archivo: wb_GE.EST.json
   min_bytes: 300
 - id: wb_RQ.EST
   paquete: N
-  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/RQ.EST?format=json&per_page=20000&date=1960:2026
+  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/RQ.EST?format=json&per_page=20000&date=1960:2026&source=3
   archivo: wb_RQ.EST.json
   min_bytes: 300
 - id: wb_RL.EST
   paquete: N
-  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/RL.EST?format=json&per_page=20000&date=1960:2026
+  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/RL.EST?format=json&per_page=20000&date=1960:2026&source=3
   archivo: wb_RL.EST.json
   min_bytes: 300
 - id: wb_CC.EST
   paquete: N
-  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/CC.EST?format=json&per_page=20000&date=1960:2026
+  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/CC.EST?format=json&per_page=20000&date=1960:2026&source=3
   archivo: wb_CC.EST.json
   min_bytes: 300
 - id: wb_PV.EST
   paquete: N
-  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/PV.EST?format=json&per_page=20000&date=1960:2026
+  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/PV.EST?format=json&per_page=20000&date=1960:2026&source=3
   archivo: wb_PV.EST.json
   min_bytes: 300
 - id: wb_VA.EST
   paquete: O
-  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/VA.EST?format=json&per_page=20000&date=1960:2026
+  url: https://api.worldbank.org/v2/country/CHL;PER;COL;ARG;URY;MEX;BRA;CHN;VEN;CUB;VNM;KOR;POL;DEU;ESP;GBR;USA/indicator/VA.EST?format=json&per_page=20000&date=1960:2026&source=3
   archivo: wb_VA.EST.json
   min_bytes: 300
 - id: imf_GGXWDG_NGDP
@@ -239,7 +244,7 @@ fuentes:
   min_bytes: 200
 - id: unodc_homicidio
   paquete: S
-  url: https://dataunodc.un.org/sites/dataunodc.un.org/files/data_cts_intentional_homicide.xlsx
+  url: https://data.unodc.org/sites/dataportal.unodc.org/files/data_cts_intentional_homicide.xlsx
   archivo: unodc_homicidio.xlsx
   min_bytes: 10000
 - id: idx_ine_enusc
@@ -353,3 +358,186 @@ fuentes:
   paquete: Q
   url: https://www.latinobarometro.org/latContents.jsp
   archivo: idx_latinobarometro.html
+- id: bcch_ir_emp_2023
+  paquete: R
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_REM_M_EMP_2023?cbFechaInicio=2017&cbFechaTermino=2026&cbFrecuencia=MONTHLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ir_emp_2023.html
+  min_bytes: 2000
+- id: bcch_ir_v12_2023_emp
+  paquete: R
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_V12_REM_M_2023_EMP?cbFechaInicio=2017&cbFechaTermino=2026&cbFrecuencia=MONTHLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ir_v12_2023_emp.html
+  min_bytes: 2000
+- id: bcch_ipc_div_2023
+  paquete: R
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_PRECIOS/MN_CAP_PRECIOS/IPC_DIV_2023?cbFechaInicio=2023&cbFechaTermino=2026&cbFrecuencia=MONTHLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ipc_div_2023.html
+  min_bytes: 2000
+- id: bcch_ipc_div_2018
+  paquete: R
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_PRECIOS/MN_CAP_PRECIOS/IPC_DIV_2018?cbFechaInicio=2018&cbFechaTermino=2026&cbFrecuencia=MONTHLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ipc_div_2018.html
+  min_bytes: 2000
+- id: bcch_ipc_g_2023
+  paquete: R
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_PRECIOS/MN_CAP_PRECIOS/IPC_G_2023?cbFechaInicio=2023&cbFechaTermino=2026&cbFrecuencia=MONTHLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ipc_g_2023.html
+  min_bytes: 2000
+- id: bcch_ipc_g_2018
+  paquete: R
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_PRECIOS/MN_CAP_PRECIOS/IPC_G_2018?cbFechaInicio=2018&cbFechaTermino=2026&cbFrecuencia=MONTHLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ipc_g_2018.html
+  min_bytes: 2000
+- id: bcch_ipc_emp_2023
+  paquete: R
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_PRECIOS/MN_CAP_PRECIOS/IPC_EMP_2023?cbFechaInicio=2017&cbFechaTermino=2026&cbFrecuencia=MONTHLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ipc_emp_2023.html
+  min_bytes: 2000
+- id: bcch_desocupacion_m
+  paquete: R
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TD_M?cbFechaInicio=2017&cbFechaTermino=2026&cbFrecuencia=MONTHLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_desocupacion_m.html
+  min_bytes: 2000
+- id: bcch_tpm
+  paquete: N
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_EST_MACRO_IV/PEM_TPMyTASAS/PEM_TPMyTASAS?cbFechaInicio=2017&cbFechaTermino=2026&cbFrecuencia=MONTHLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_tpm.html
+  min_bytes: 2000
+- id: bcch_ccnn2018_p0_v2
+  paquete: N
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_CCNN/MN_CCNN76/CCNN2018_P0_V2?cbFechaInicio=2018&cbFechaTermino=2026&cbFrecuencia=QUARTERLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ccnn2018_p0_v2.html
+  min_bytes: 2000
+- id: bcch_ccnn2018_p2
+  paquete: N
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_CCNN/MN_CCNN76/CCNN2018_P2?cbFechaInicio=2018&cbFechaTermino=2026&cbFrecuencia=QUARTERLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ccnn2018_p2.html
+  min_bytes: 2000
+- id: bcch_ccnn2018_p2v
+  paquete: N
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_CCNN/MN_CCNN76/CCNN2018_P2V?cbFechaInicio=2018&cbFechaTermino=2026&cbFrecuencia=QUARTERLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ccnn2018_p2v.html
+  min_bytes: 2000
+- id: bcch_ccnn2018_s4_p4_trim
+  paquete: N
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_CCNN/MN_CCNN76/CCNN2018_S4_P4_TRIM?cbFechaInicio=2018&cbFechaTermino=2026&cbFrecuencia=QUARTERLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_ccnn2018_s4_p4_trim.html
+  min_bytes: 2000
+- id: bcch_bp_cf_pasivos
+  paquete: N
+  url: https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_BDP/MN_BDP42/BP6M_CF_PAS?cbFechaInicio=2017&cbFechaTermino=2026&cbFrecuencia=QUARTERLY&cbCalculo=NONE&cbFechaBase=
+  archivo: bcch_bp_cf_pasivos.html
+  min_bytes: 2000
+- id: wb_pink_sheet_mensual
+  paquete: N
+  url: https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx
+  archivo: wb_cmo_historical_monthly.xlsx
+  min_bytes: 100000
+- id: mds_cba_201812
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2018/Valor_CBA_y_LPs_18.12.pdf
+  archivo: mds_cba_2018_12.pdf
+  min_bytes: 20000
+- id: mds_cba_201912
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2019/Valor_CBA_y_LPs_19.12.pdf
+  archivo: mds_cba_2019_12.pdf
+  min_bytes: 20000
+- id: mds_cba_202012
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2020/Valor_CBA_y_LPs_20.12.pdf
+  archivo: mds_cba_2020_12.pdf
+  min_bytes: 20000
+- id: mds_cba_202112
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2021/Valor_CBA_y_LPs_21.12.pdf
+  archivo: mds_cba_2021_12.pdf
+  min_bytes: 20000
+- id: mds_cba_202212
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2022/Valor_CBA_y_LPs_22.12.pdf
+  archivo: mds_cba_2022_12.pdf
+  min_bytes: 20000
+- id: mds_cba_202312
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2023/Valor_CBA_y_LPs_23.12.pdf
+  archivo: mds_cba_2023_12.pdf
+  min_bytes: 20000
+- id: mds_cba_202412
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2024/Valor_CBA_y_LPs_24.12.pdf
+  archivo: mds_cba_2024_12.pdf
+  min_bytes: 20000
+- id: mds_cba_202512
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2025/Valor_CBA_y_LPs_25.12.pdf
+  archivo: mds_cba_2025_12.pdf
+  min_bytes: 20000
+- id: mds_cba_202601
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_01.pdf
+  archivo: mds_cba_2026_01.pdf
+  min_bytes: 20000
+- id: mds_cba_202610
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_10.pdf
+  archivo: mds_cba_2026_10.pdf
+  min_bytes: 20000
+- id: mds_cba_202611
+  paquete: R
+  url: https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/cba/nueva_serie/2026/Informe_CBA_2026_11.pdf
+  archivo: mds_cba_2026_11.pdf
+  min_bytes: 20000
+- id: ine_ene_nacional_328
+  paquete: R
+  url: https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2025/nacional/ene-nacional-328.pdf
+  archivo: ine_ene_nacional_328.pdf
+  min_bytes: 20000
+- id: ine_informalidad_33
+  paquete: R
+  url: https://www.ine.gob.cl/docs/default-source/informalidad-y-condiciones-laborales/boletines/2025/ene-informalidad-33.pdf
+  archivo: ine_informalidad_33.pdf
+  min_bytes: 20000
+- id: ine_ir_oct2026
+  paquete: R
+  url: https://www.ine.gob.cl/docs/default-source/sueldos-y-salarios/boletines/espa%c3%b1ol/ir-icl-base-anual-2023-100/2026/octubre-2026.pdf
+  archivo: ine_ir_icl_oct2026.pdf
+  min_bytes: 20000
+- id: ine_ipc_nov2026
+  paquete: R
+  url: https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/boletines/espa%C3%B1ol/2026/boletin-%C3%ADndice-de-precios-al-consumidor-noviembre-2026.pdf
+  archivo: ine_ipc_nov2026.pdf
+  min_bytes: 20000
+- id: cep_base_1994_2026
+  paquete: Q
+  url: https://static.cepchile.cl/uploads/cepchile/2026/11/05-112745_4uag_base_consolidada_1994_2026_09092026.csv.zip
+  archivo: cep_base_consolidada_1994_2026.csv.zip
+  min_bytes: 100000
+- id: cep_diccionario
+  paquete: Q
+  url: https://static.cepchile.cl/uploads/cepchile/2026/11/05-113708_miw0_diccionario_base_consolidada_hasta_96.xlsx
+  archivo: cep_diccionario.xlsx
+  min_bytes: 5000
+- id: latinobarometro_informe_2026
+  paquete: Q
+  url: https://www.latinobarometro.org/documents/informe-latinobarometro-2026.pdf
+  archivo: latinobarometro_informe_2026.pdf
+  min_bytes: 100000
+- id: maddison_dataverse_meta
+  paquete: P
+  url: https://dataverse.nl/api/datasets/:persistentId/?persistentId=doi:10.34894/INZBF2
+  archivo: maddison_dataverse_meta.json
+  min_bytes: 500
+- id: idx_servel_centro_datos
+  paquete: L
+  url: https://www.servel.cl/centro-de-datos/
+  archivo: idx_servel_centro_datos.html
+- id: idx_cfa_publicaciones
+  paquete: K
+  url: https://cfachile.cl/publicaciones
+  archivo: idx_cfa_publicaciones.html
+- id: gallagher_election_indices
+  paquete: O
+  url: https://www.tcd.ie/Political_Science/about/people/michael_gallagher/ElSystems/Docts/ElectionIndices.pdf
+  archivo: gallagher_election_indices.pdf
+  min_bytes: 100000
