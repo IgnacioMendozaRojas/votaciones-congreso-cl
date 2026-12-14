@@ -19,3 +19,15 @@ Script: `src/congreso/paquete_k.py` (`PYTHONPATH=src python -m congreso.paquete_
 
 ## Fecha de corte del paquete
 Datos leídos el 13-dic-2026.
+
+## Afirmaciones públicas sobre la «caja» 2026 (`k_afirmaciones.csv`)
+Tres por lado, las más citadas en marzo–abril de 2026. Cita textual breve, quién, cargo, medio, fecha y URL. Son declaraciones, no datos: el post debe contrastarlas con `otros_activos_tesoro_musd` (DIPRES), que es la medida oficial más cercana a la «caja» (46,28 MUS$ al 31-dic-2025).
+
+## Contexto de los retiros del FEES 2019–2021 (`k_contexto_fees.csv`)
+Los retiros los ejecuta el Ministerio de Hacienda dentro del marco de la Ley de Presupuestos de cada año y las normas del FEES; los gastos que financiaron se aprobaron por ley en el Congreso (Ley 21.225, Ley 21.288, leyes de Presupuestos). Se incluye la votación en la Cámara de esas leyes desde `data/historico` (opendata.camara.cl). Para las leyes de Presupuestos se muestra la primera votación registrada del boletín: verificar que sea la votación en general.
+
+## Otros activos del Tesoro Público
+`otros_activos_tesoro_musd` es el subtotal OATP del reporte de activos del Tesoro (DIPRES). Es la medida oficial que se usa en el debate como «caja fiscal».
+
+## 2009
+FEES y FRP desde el Informe Anual de Fondos Soberanos 2009. Deuda neta 2009 = −(posición financiera neta del Gobierno Central Consolidado, +3 % del PIB) según comunicado DIPRES: cobertura y redondeo distintos a la serie 2010–2025; se verificará con la descarga del flujo.

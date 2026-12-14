@@ -1,6 +1,5 @@
 transicion,indicador,que_falta
-2010.0,deuda_neta_pct_pib,"La serie del informe de estadísticas parte en dic-2010; falta dic-2009 (Excel histórico de la Oficina de la Deuda Pública, hacienda.cl)"
-2010.0,fees_musd / frp_musd,Informe Anual Fondos Soberanos 2009 (hacienda.cl bloquea la lectura automática)
+2010.0,deuda_neta_pct_pib,"Cifra de 2009 viene de un comunicado DIPRES (Gobierno Central Consolidado, redondeada); verificar con Estadísticas de las Finanzas Públicas 2000-2009 (descarga por el flujo)"
 2014.0,activos_tesoro_total_musd,La serie del reporte de activos del Tesoro parte en 2014
 2022.0,meta_estructural_pct_pib,No visible en el extracto del estudio 2022/32
 2026.0,meta_estructural_pct_pib,Decreto de política fiscal vigente para 2025 (por leer)
