@@ -104,7 +104,7 @@ FALTA = [
     (2022, "meta_estructural_pct_pib", "No visible en el extracto del estudio 2022/32"),
     (2026, "meta_estructural_pct_pib", "Decreto de política fiscal vigente para 2025 (por leer)"),
     (None, "emisiones_deuda_anio", "Autorización de endeudamiento de cada Ley de Presupuestos y emisiones efectivas (Oficina de la Deuda Pública)"),
-    (None, "prueba_de_estres", "Sensibilidades del IFP / CFA (cobre, crecimiento, tasas): por extraer"),
+    (None, "prueba_de_estres_tasas", "Sin sensibilidad oficial a alza de tasas; informe CFA no descargado (HTTP 429)"),
     (None, "afirmaciones_caja_2026", "2-3 afirmaciones de cada lado con fuente primaria (Cuenta Pública, Hacienda, actas de comisión): por reunir"),
 ]
 

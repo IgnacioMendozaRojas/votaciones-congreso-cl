@@ -31,3 +31,9 @@ Los retiros los ejecuta el Ministerio de Hacienda dentro del marco de la Ley de 
 
 ## 2009
 FEES y FRP desde el Informe Anual de Fondos Soberanos 2009. Deuda neta 2009 = −(posición financiera neta del Gobierno Central Consolidado, +3 % del PIB) según comunicado DIPRES: cobertura y redondeo distintos a la serie 2010–2025; se verificará con la descarga del flujo.
+
+## Prueba de estrés (`K4_prueba_estres.csv`)
+Usa solo sensibilidades publicadas por DIPRES:
+- **Crecimiento:** IFP 3T2026. Con menor crecimiento, la deuda llegaría a 46,3 % del PIB en 2031, sobre el nivel prudente de 45 %.
+- **Cobre:** IFP 4T2025, Cuadro R.7.3. DIPRES publicó solo escenarios de precio **mayor** al supuesto (US$5,15/lb). No hay un escenario oficial de caída del cobre, y no se inventa uno.
+- **Tasas:** ni el IFP ni el CFA publicaron una sensibilidad a alza de tasas (hueco). El informe del CFA no se pudo bajar: respondió 429.

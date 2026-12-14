@@ -1,0 +1,9 @@
+escenario,indicador,horizonte,valor,unidad,fuente
+Base (IFP 3T26),deuda_bruta_pct_pib,2031,"44,0",% PIB,"DIPRES, IFP 3T2026 (oct-2026), resumen p. 17; data/externo/raw/K/ifp_3t2026.pdf; transcrita"
+Mayor crecimiento,deuda_bruta_pct_pib,2031,"41,8",% PIB,"DIPRES, IFP 3T2026, p. 17-18; transcrita"
+Menor crecimiento,deuda_bruta_pct_pib,2031,"46,3",% PIB,"DIPRES, IFP 3T2026, p. 17-18 (único escenario que supera el nivel prudente de 45 % del PIB); transcrita"
+Mayor crecimiento,balance_efectivo_vs_base,promedio anual 2028-2031,"+0,17",pp del PIB,"DIPRES, IFP 3T2026, p. 18; transcrita"
+Menor crecimiento,balance_efectivo_vs_base,promedio anual 2028-2031,"-0,42",pp del PIB,"DIPRES, IFP 3T2026, p. 18; transcrita"
+Cobre US$5,50/lb (base IFP 4T25: US$5,15),recaudacion_adicional_gmp10,2026+2027,715.933,millones de $ 2026,"DIPRES, IFP 4T2025, Recuadro 7, Cuadro R.7.3 (p. 112-113); transcrita"
+Cobre US$5,82/lb,recaudacion_adicional_gmp10,2026+2027,1.365.817,millones de $ 2026,"DIPRES, IFP 4T2025, Cuadro R.7.3; transcrita"
+Cobre US$6,15/lb,recaudacion_adicional_gmp10,2026+2027,1.995.251,millones de $ 2026,"DIPRES, IFP 4T2025, Cuadro R.7.3; transcrita"
