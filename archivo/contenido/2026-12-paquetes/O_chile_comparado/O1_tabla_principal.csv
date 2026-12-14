@@ -1,0 +1,9 @@
+pais,nombre,sistema_gobierno,sistema_electoral,umbral_legal,censura_constructiva,disolucion_parlamento,vdem_libdem_2015,vdem_libdem_2025,duracion_media_gabinete_anios,nep_escanos,confianza_parlamento
+CHL,Chile,Presidencial,Proporcional D'Hondt en 28 distritos (3 a 8 escaños),No,No (solo acusación constitucional),No,"0,84","0,78",,"pendiente (Gallagher, ronda 2)",pendiente (WVS 7)
+DEU,Alemania,Parlamentario,Proporcional personalizado (mixto),5 % nacional o 3 mandatos directos,Sí (art. 67 GG),Limitada (arts. 63 y 68 GG),"0,84","0,78","3,43","pendiente (Gallagher, ronda 2)",pendiente (WVS 7)
+ESP,España,Parlamentario,Proporcional D'Hondt en 52 circunscripciones,3 % por circunscripción,Sí (art. 113 CE),Sí (art. 115 CE),"0,76","0,74","2,41","pendiente (Gallagher, ronda 2)",pendiente (WVS 7)
+GBR,Reino Unido,Parlamentario,Mayoría relativa en distritos uninominales,No,No (moción de no confianza simple),Sí (a petición del Primer Ministro),"0,79","0,69","2,45","pendiente (Gallagher, ronda 2)",pendiente (WVS 7)
+USA,Estados Unidos,Presidencial,Mayoría relativa en distritos uninominales,No,No,No,"0,85","0,57",,"pendiente (Gallagher, ronda 2)",pendiente (WVS 7)
+URY,Uruguay,Presidencial,Proporcional (D'Hondt nacional por lemas),No,"No (censura a ministros, art. 147)","Sí, condicionada (art. 148)","0,83","0,79",,"pendiente (Gallagher, ronda 2)",pendiente (WVS 7)
+PER,Perú,Presidencial,Proporcional D'Hondt; bicameral desde 2026,5 % de votos válidos y mínimo de escaños,"No (censura a ministros, art. 132)","Sí, si se censura o niega confianza a dos gabinetes (art. 134)","0,69","0,51",,"pendiente (Gallagher, ronda 2)",pendiente (WVS 7)
+COL,Colombia,Presidencial,Proporcional (cifra repartidora) por departamento,Cámara: 50 % del cuociente; Senado: 3 %,"No (moción de censura a ministros, art. 135)",No,"0,55","0,56",,"pendiente (Gallagher, ronda 2)",pendiente (WVS 7)
