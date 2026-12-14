@@ -39,3 +39,28 @@ def freedom_house() -> pd.DataFrame:
 def vdem() -> pd.DataFrame:
     return pd.read_csv("data/externo/vdem/vdem_v16_subset.csv").rename(
         columns={"country_text_id": "pais", "year": "anio"}).astype({"anio": int})
+
+
+MESES = {"Ene": 1, "Feb": 2, "Mar": 3, "Abr": 4, "May": 5, "Jun": 6, "Jul": 7, "Ago": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dic": 12}
+
+
+def bcch(paquete: str, archivo: str) -> pd.DataFrame:
+    """Cuadro de la Base de Datos Estadísticos del Banco Central (HTML de si3.bcentral.cl) en formato largo:
+    serie, periodo (texto), fecha (inicio del mes o trimestre), valor."""
+    import io
+    t = (RAW / paquete / archivo).read_text(errors="ignore")
+    d = pd.read_html(io.StringIO(t), decimal=",", thousands=".")[0].drop(columns=["Unnamed: 0"], errors="ignore")
+    d = d.melt(id_vars="Serie", var_name="periodo", value_name="valor").rename(columns={"Serie": "serie"})
+    d["valor"] = pd.to_numeric(d.valor, errors="coerce")
+
+    def fecha(p):
+        p = str(p)
+        if "." in p and p.split(".")[0] in MESES:
+            m, a = p.split(".")
+            return pd.Timestamp(int(a), MESES[m], 1)
+        if "." in p:  # trimestre romano: I.2018
+            q, a = p.split(".")
+            return pd.Timestamp(int(a), {"I": 1, "II": 4, "III": 7, "IV": 10}[q], 1)
+        return pd.NaT
+    d["fecha"] = d.periodo.map(fecha)
+    return d.dropna(subset=["valor"])
