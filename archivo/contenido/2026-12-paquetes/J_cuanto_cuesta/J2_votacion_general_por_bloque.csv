@@ -1,0 +1,49 @@
+clave,boletin,votacion_id,bloque,a_favor,en_contra,abstencion,ausente_o_no_voto,total,posicion
+G1,18137-05,88489,Cambio por Chile,37,0,0,1,38,Si
+G1,18137-05,88489,Chile Grande y Unido,33,0,0,2,35,Si
+G1,18137-05,88489,Partido de la Gente,14,0,0,1,15,Si
+G1,18137-05,88489,Unidad por Chile,20,3,36,2,61,Abstencion
+G1,18137-05,88489,"Verdes, Regionalistas y Humanistas",1,0,1,0,2,Dividido
+G1,18137-05,88489,Sin bloque,4,0,0,0,4,Si
+G2,18230-13,89033,Cambio por Chile,36,0,1,1,38,Si
+G2,18230-13,89033,Chile Grande y Unido,35,0,0,0,35,Si
+G2,18230-13,89033,Partido de la Gente,14,0,0,1,15,Si
+G2,18230-13,89033,Unidad por Chile,47,1,9,4,61,Si
+G2,18230-13,89033,"Verdes, Regionalistas y Humanistas",1,0,1,0,2,Dividido
+G2,18230-13,89033,Sin bloque,3,0,1,0,4,Si
+G3,18384-08,89344,Cambio por Chile,31,0,0,7,38,Si
+G3,18384-08,89344,Chile Grande y Unido,31,0,1,3,35,Si
+G3,18384-08,89344,Partido de la Gente,12,0,0,3,15,Si
+G3,18384-08,89344,Unidad por Chile,13,31,8,9,61,No
+G3,18384-08,89344,"Verdes, Regionalistas y Humanistas",0,1,0,1,2,No
+G3,18384-08,89344,Sin bloque,2,2,0,0,4,Dividido
+G4,18524-05,89630,Cambio por Chile,38,0,0,0,38,Si
+G4,18524-05,89630,Chile Grande y Unido,33,0,0,2,35,Si
+G4,18524-05,89630,Partido de la Gente,14,0,0,1,15,Si
+G4,18524-05,89630,Unidad por Chile,49,0,0,12,61,Si
+G4,18524-05,89630,"Verdes, Regionalistas y Humanistas",2,0,0,0,2,Si
+G4,18524-05,89630,Sin bloque,3,0,0,1,4,Si
+G5,18401-31,89420,Cambio por Chile,30,0,0,8,38,Si
+G5,18401-31,89420,Chile Grande y Unido,29,0,0,6,35,Si
+G5,18401-31,89420,Partido de la Gente,10,0,0,5,15,Si
+G5,18401-31,89420,Unidad por Chile,49,0,0,12,61,Si
+G5,18401-31,89420,"Verdes, Regionalistas y Humanistas",0,0,0,2,2,No votó
+G5,18401-31,89420,Sin bloque,3,0,0,1,4,Si
+G6,18684-05,90329,Cambio por Chile,35,0,0,3,38,Si
+G6,18684-05,90329,Chile Grande y Unido,32,0,0,3,35,Si
+G6,18684-05,90329,Partido de la Gente,15,0,0,0,15,Si
+G6,18684-05,90329,Unidad por Chile,51,0,0,10,61,Si
+G6,18684-05,90329,"Verdes, Regionalistas y Humanistas",2,0,0,0,2,Si
+G6,18684-05,90329,Sin bloque,4,0,0,0,4,Si
+G7,18216-05,88893,Cambio por Chile,38,0,0,0,38,Si
+G7,18216-05,88893,Chile Grande y Unido,35,0,0,0,35,Si
+G7,18216-05,88893,Partido de la Gente,14,0,0,1,15,Si
+G7,18216-05,88893,Unidad por Chile,0,57,0,4,61,No
+G7,18216-05,88893,"Verdes, Regionalistas y Humanistas",0,1,1,0,2,Dividido
+G7,18216-05,88893,Sin bloque,3,1,0,0,4,Si
+G8,18885-05,91562,Cambio por Chile,33,1,0,4,38,Si
+G8,18885-05,91562,Chile Grande y Unido,32,0,0,3,35,Si
+G8,18885-05,91562,Partido de la Gente,12,0,0,3,15,Si
+G8,18885-05,91562,Unidad por Chile,43,2,0,16,61,Si
+G8,18885-05,91562,"Verdes, Regionalistas y Humanistas",1,0,0,1,2,Si
+G8,18885-05,91562,Sin bloque,4,0,0,0,4,Si
