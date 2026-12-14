@@ -24,7 +24,7 @@ Reglas: Hechos primero, opinión nunca · Cifras concretas, no adjetivos · Fuen
 ```
 Aprobado 121 a 11: Modifica la ley N° 20.898, con el objeto de ampliar el régimen excepcional de regularización de viviendas y….
 
-Votaron a favor en mayoría: DC, Indep., PC, PL, PPD, PR, PS, Humanistas, PDG, Demócratas, Evópoli, RN, UDI, PNL, Republicano, PCCH. En contra en mayoría: FA. No votaron: FRVS.
+Votaron a favor en mayoría: PNL, Republicano, Demócratas, Evópoli, RN, UDI, PDG, DC, Indep., PC, PL, PPD, PR, PS, Humanistas, PCCH. En contra en mayoría: FA. No votaron: FRVS.
 
 ¿Tú cómo habrías votado y por qué?
 

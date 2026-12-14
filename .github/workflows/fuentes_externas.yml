@@ -1,0 +1,49 @@
+name: fuentes_externas
+
+# Descarga las fuentes listadas en config/fuentes_externas.yaml (solo dominios permitidos)
+# y las guarda en data/externo/ con un registro (data/externo/descargas_log.csv).
+# Solo se lanza a mano: Actions -> fuentes_externas -> Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      paquete:
+        description: "Paquetes separados por coma (K,R,N,O,S,P,L,Q). Vacío = todos"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyyaml
+      - name: Descargar
+        env:
+          PAQUETE: ${{ github.event.inputs.paquete }}
+        run: python scripts/descargar_fuentes.py --paquete "$PAQUETE"  # solo baja lo nuevo o lo que falló antes
+      - name: Guardar en el repo
+        env:
+          PAQUETE: ${{ github.event.inputs.paquete }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/externo
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Fuentes externas: descarga $(date -u +%F) [${PAQUETE:-todos}]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1

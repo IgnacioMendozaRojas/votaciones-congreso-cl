@@ -1,0 +1,3469 @@
+
+
+
+<!DOCTYPE html>
+<html class="ltr notranslate" dir="ltr" lang="es-CL" translate="no">
+<head>
+    <meta charset="utf-8" />
+    <meta name="google" content="notranslate" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta content="initial-scale=1.0, width=device-width" name="viewport" />
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Base de Datos Estad&#237;sticos (BDE) </title>
+
+    <link rel="shortcut icon" href="/Siete/favicon.ico" />
+
+    <link rel="stylesheet" href="/Siete/Includes/jquery-ui-1.13.2/jquery-ui.min.css">
+    <link rel="stylesheet" href="/Siete/Includes/css/custom.min.css">
+    <link rel="stylesheet" href="/Siete/Includes/bootstrap-table-1.16/bootstrap-table.min.css">
+    <link rel="stylesheet" href="/Siete/Includes/bootstrap-table-1.16/extensions/fixed-columns/bootstrap-table-fixed-columns.min.css">
+    <link rel="stylesheet" href="/Siete/Includes/datepicker/bootstrap-datepicker.min.css">
+
+    <link href="/Siete/Includes/css/base.css" rel="stylesheet"/>
+<link href="/Siete/Includes/css/app.css" rel="stylesheet"/>
+<link href="/Siete/Includes/css/cuadro-search.css" rel="stylesheet"/>
+<link href="/Siete/Includes/datatables-2.3.8/dataTables.bootstrap4.min.css" rel="stylesheet"/>
+
+
+    <link rel="stylesheet" href="/Siete/Includes/css/fontawesome-5.9.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/Siete/Includes/css/bcch/cssv2.css">
+    <link rel="stylesheet" href="/Siete/Includes/js/slick/slick.css">
+    <link rel="stylesheet" href="/Siete/Includes/js/slick/slick-theme.css">
+    <link rel="stylesheet" href="/Siete/Includes/css/ux.css">
+    <link rel="stylesheet" href="/Siete/Includes/css/layout-modern.css" />
+
+    <script>
+        var ExceptionPages = {
+            Default: '/Exception',
+            ExceptionPage400: '/Siete/ES/Exception/Error400',
+            ExceptionPage403: '/Siete/ES/Exception/Error403',
+            ExceptionPage404: '/Siete/ES/Exception/Error404',
+            ExceptionPage500: '/Siete/ES/Exception/Error500'
+        }
+
+        var Labels = {
+            _aceptar: "Aceptar",
+            _cancelar: "Cancelar",
+        }
+
+        var Config = {
+            SeparadorDecimales: ",",
+            SeparadorMiles: ".",
+            HomeSistemas: "https://si3.bcentral.cl/siete/",
+            IntMaxValue: parseInt("2147483647"),
+            IntMinValue: parseInt("-2147483648"),
+            lngDate: "es",
+            formatDate: "dd-mm-yyyy"
+
+        }
+    </script>
+
+    <style>
+
+        .x-icon-loading
+        {
+          width: 32px; height: 32px;
+          background-image: url('https://si3.bcentral.cl/siete/Includes/css/images/ajax-loader_2.gif');
+          display: inline-block;
+        }
+
+    </style>
+    <!-- Google Tag Manager -->
+    <script>
+            (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+            'gtm.start':
+            new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-K4X5MWB');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <script src="https://www.google.com/recaptcha/api.js?render=6Ldk7hstAAAAADUEovM6RfhoAw1qcSxKLIRIaYWV" async defer></script>
+
+</head>
+
+<body class="layout-modern">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4X5MWB"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+
+
+    
+    <!--<div class="topBar">
+        <ul class="ar">-->
+    
+    <!--<li><a href="https://si3.bcentral.cl/Siete/es/Siete/API?respuesta=" target="_blank">API BDE</a></li>
+            <li class="separa">|</li>
+            <li><a href="https://www.bcentral.cl/es" name="homeBCCh">Web BCCh</a></li>
+            <li class="separa">|</li>
+            <li><a href="javascript:void(0)" onclick="ChangeLang()">English</a></li>
+            <li class="separa">|</li>
+            <li><a href="https://www.bcentral.cl/contacto-central" target="_blank">Cont&#225;ctenos</a></li>
+            <li class="separa">|</li>
+            <li><a target="_blank" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/index.html">Glosario</a></li>
+            <li class="separa">|</li>
+            <li><a target="_blank" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/index_faq.html">Preguntas Frecuentes</a></li>
+            <li class="separa">|</li>
+            <li><a target="_blank" href="https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terminos_condiciones.html">Condiciones uso BDE</a></li>
+        </ul>
+    </div>-->
+    <!--<div class="header-main">
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-light" style="justify-content: flex-end;">
+
+
+            <button class="navbar-toggler first-button" type="button" data-toggle="collapse" data-target="#navbar01"
+                    aria-controls="navbar01" aria-expanded="false" aria-label="Toggle navigation">
+                <div class="animated-icon1"><span></span><span></span><span></span></div>
+            </button>
+
+            <div class="collapse navbar-collapse " id="navbar01">
+                <a class="navbar-brand" href="https://www.bcentral.cl/es"><img src="~/Includes/css/images/layout_set_logo.png" /></a>
+                <div class="mainTitle">
+                    <h4>Base de Datos Estad&#237;sticos (BDE)</h4>
+                </div>
+
+                <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="https://si3.bcentral.cl/siete/">Inicio</a>
+                    </li>-->
+    
+    <!--<li class="nav-item">
+        <a class="nav-link" href="https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx">Indicadores Diarios</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="https://si3.bcentral.cl/SetGraficos">Set de Gr&#225;ficos</a>
+    </li>-->
+    
+    
+    
+    
+    
+    
+    <!--</ul>
+
+                <ul class="navbar-nav mt-2 mt-lg-0">
+                    <li class="nav-item vam ar" style="margin-left: 10px">
+                        <div class="row ar">
+                            <form class="form-inline" method="post" action="/Siete/ES/Siete/Search" onsubmit="return validateSearch();" id="frmBusca" autocomplete="off">
+                                <input name="__RequestVerificationToken" type="hidden" value="pCr3i6I30icht3IERK9Yo8tDnmTSJ0xKP-qVRGS7XncWa9ZyfMZb7BTq7fCpGrRnPyaa3cuD8dzh8AKXPx_enP00jA81" />
+
+
+
+                                        <div class="nav-item" style="">
+                                            <div class=" nav-link">
+                                                Nuevo buscador de datos estad&#237;sticos
+                                            </div>
+                                            <div class="input-group mb-3">
+                                                <input type="text" name="criterio" id="criterio" class="form-control" placeholder="Escriba aqu&#237;" onkeypress="return buscar_cross_browser(event);"
+                                                       aria-label="Escriba aqu&#237;">
+                                                <div class="input-group-append">
+                                                    <button id="buttonBuscar" class="btn btn-danger" style="background-color: #9b814d;border-color: #9b814d;" type="button" onclick="link_ir();">
+                                                        <i class="iconBase iconBuscar"></i>
+                                                    </button>
+                                                    &nbsp;
+                                                    &nbsp;
+                                                    &nbsp;
+                                                </div>
+                                            </div>
+                                        </div>
+                            </form>
+
+                                <div class="nav-item" style="">
+                                    <div class=" nav-link">&nbsp;</div>
+                                    <div class="row ar">
+                                        <div class="col-sm-6 ac bt"><button id="btnIngresar" style="width: 125px" class="btn btn-corp btn-green" type="button">Iniciar sesi&#243;n</button></div>
+                                        <div class="col-sm-6 ac bt"><button id="btnRegistro" style="width: 125px; margin-left: 5px" class="btn btn-corp btn-reset" type="button">Registrarse</button></div>
+
+
+                                    </div>
+                                </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <input name="__RequestVerificationToken" type="hidden" value="lDcPt-d9PFT6z0VRjHldvEGaAshq9gKPuoiFaSyDXS71k9Ti5e6GyUqTAYoxW1lz-PR6juJ9NgxQGuv2Y-yLx_L15nY1" />
+
+            </div>
+        </nav>
+    </div>-->
+
+    
+
+<div class="layout-modern-utility-bar">
+    <div class="layout-modern-shell layout-modern-utility-inner">
+        <div class="layout-modern-utility-group">
+                   
+                <a class="utility-chip" href="javascript:void(0)" onclick="ChangeLang()">EN</a>
+        </div>
+    </div>
+</div>
+
+    
+
+
+<header class="layout-modern-header">
+    <nav class="navbar navbar-expand-lg navbar-dark layout-modern-navbar">
+        <div class="layout-modern-shell layout-modern-navbar-inner">
+            <div class="layout-modern-brand">
+                <a class="logo-link" href="https://www.bcentral.cl/es">
+                    <img alt="Logo Banco Central de Chile"
+                         class="logo-topbar"
+                         src="/Siete/Includes/css/images/layout_set_logo_2.png" />
+                </a>
+                
+            </div>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar01"
+                    aria-controls="navbar01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbar01">
+                <ul class="navbar-nav mx-auto layout-modern-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="https://si3.bcentral.cl/siete/">Inicio BDE</a>
+                        </li>
+                                        <li class="nav-item dropdown layout-modern-resource-item">
+                        <a class="nav-link dropdown-toggle layout-modern-resource-toggle" href="#" id="navbarRecursos" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Recursos</a>
+                        <div class="dropdown-menu layout-modern-dropdown" aria-labelledby="navbarRecursos">
+                                    <a class="dropdown-item" href="https://si3.bcentral.cl/Siete/ES/Siete/API?respuesta=" target="_blank" rel="noopener noreferrer">API BDE</a>
+                                    <a class="dropdown-item" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/Busqueda_ES.html" target="_blank" rel="noopener noreferrer">Estad&#237;sticas A-Z</a>
+                                    <a class="dropdown-item" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/index.html" target="_blank" rel="noopener noreferrer">Glosario</a>
+                                    <a class="dropdown-item" href="https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx" target="_blank" rel="noopener noreferrer">Indicadores Diarios</a>
+                                    <a class="dropdown-item" href="https://si3.bcentral.cl/InformativoDiario/Informativo/Home" target="_blank" rel="noopener noreferrer">Informativo de operaciones financieras</a>
+                                    <a class="dropdown-item" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/Metodolog_BDE.html" target="_blank" rel="noopener noreferrer">Metodolog&#237;as</a>
+                                    <a class="dropdown-item" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/index_faq.html" target="_blank" rel="noopener noreferrer">Preguntas Frecuentes</a>
+                                    <a class="dropdown-item" href="https://si3.bcentral.cl/SetGraficos" target="_blank" rel="noopener noreferrer">Set de Gr&#225;ficos</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.bcentral.cl/contacto-central" target="_blank">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terminos_condiciones.html" target="_blank">Condiciones uso BDE</a>
+                    </li>
+                </ul>
+
+                <div class="layout-modern-auth">
+                        <button id="btnRegistro" class="layout-modern-register" type="button">Registrarse</button>
+                        <button id="btnIngresar" class="layout-modern-user-button" type="button" aria-label="Iniciar sesi&#243;n" title="Iniciar sesi&#243;n">
+                            <i class="fas fa-user"></i>
+                        </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+    
+
+
+
+
+<link rel="stylesheet" href="/Siete/Includes/css/landing-bde.css" />
+<header class="landing-bde__hero landing-bde__hero--slim" style="background-image: linear-gradient(rgba(48,68,109,.65), rgba(48,68,109,.65)), url(&#39;/Siete/Includes/img/landing/4da530c22f1a4563ad2b590947550b24.jpg&#39;)">
+    <div class="landing-bde__shell">
+        <div class="landing-bde__hero-content">
+            <h1>Base de Datos Estad&#237;sticos (BDE)</h1>
+            <form class="landing-bde__search" method="post" action="/Siete/ES/Siete/Search" autocomplete="off">
+                <input name="__RequestVerificationToken" type="hidden" value="8fPOye-FINdBG_L2PlAceYNNBzKZqLZxkXDRvs3Hl6qs2mKo_BKFgS0xiI6ETooAR6HVVCviPcKPTfZOrRuBdyzakzo1" />
+                <label for="criterio">Buscar</label>
+                <div>
+                    <input type="text" name="criterio" id="criterio" placeholder="Buscar por nombre de serie, tema o c&#243;digo" role="combobox" aria-autocomplete="list" aria-controls="landing-search-suggestions" aria-expanded="false" />
+                    <button type="submit" aria-label="Buscar">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <ul id="landing-search-suggestions" class="landing-bde__search-suggestions" role="listbox" hidden></ul>
+            </form>
+        </div>
+    </div>
+</header>
+<script>
+    (function () {
+        var root = document.querySelector(".landing-bde__hero--slim");
+        if (!root) {
+            return;
+        }
+        var searchForm = root.querySelector(".landing-bde__search");
+        var searchInput = root.querySelector("#criterio");
+        var suggestionList = root.querySelector("#landing-search-suggestions");
+        if (!searchForm || !searchInput || !suggestionList) {
+            return;
+        }
+        var maxSuggestions = 5;
+        var suggestionEndpoint = '/Siete/ES/Landing/Sugerencias';
+        var suggestionRequest;
+        var suggestionTimer;
+        var suggestionSequence = 0;
+        var activeSuggestionIndex = -1;
+        var suggestions = [];
+        var elasticSearchEnabled = 'yes' === 'yes';
+        var elasticServerUrl = 'https://si3.bcentral.cl/Search';
+        var searchLanguage = 'ES';
+
+        function executeLandingSearch() {
+            var criterio = searchInput.value.trim();
+            if (!criterio) {
+                return false;
+            }
+            if (elasticSearchEnabled && elasticServerUrl) {
+                window.open(elasticServerUrl + "/Buscar/Index/?st=" + encodeURIComponent(criterio) + "&Idioma=" + searchLanguage, "_blank");
+                return false;
+            }
+            return true;
+        }
+
+        function hideSuggestions() {
+            activeSuggestionIndex = -1;
+            suggestions = [];
+            suggestionList.hidden = true;
+            searchInput.setAttribute("aria-expanded", "false");
+            searchInput.removeAttribute("aria-activedescendant");
+            while (suggestionList.firstChild) {
+                suggestionList.removeChild(suggestionList.firstChild);
+            }
+        }
+
+        function setActiveSuggestion(index) {
+            var options = suggestionList.querySelectorAll("[role='option']");
+            activeSuggestionIndex = index;
+            Array.prototype.forEach.call(options, function (option, optionIndex) {
+                option.setAttribute("aria-selected", optionIndex === index ? "true" : "false");
+            });
+            searchInput.setAttribute("aria-activedescendant", options[index].id);
+            options[index].scrollIntoView(false);
+        }
+
+        function selectSuggestion(index) {
+            if (index < 0 || index >= suggestions.length) {
+                return;
+            }
+            searchInput.value = suggestions[index];
+            hideSuggestions();
+            if (executeLandingSearch()) {
+                searchForm.submit();
+            }
+        }
+
+        function renderSuggestions(results) {
+            hideSuggestions();
+            results.slice(0, maxSuggestions).forEach(function (result, index) {
+                var label = result.texto || ('es' === "en"
+                    ? (result.englishTitle || result.spanishTitle || result.serieId)
+                    : (result.spanishTitle || result.englishTitle || result.serieId));
+                if (!label) {
+                    return;
+                }
+                var option = document.createElement("li");
+                var suggestionIndex = suggestions.length;
+                option.id = "landing-search-suggestion-" + index;
+                option.setAttribute("role", "option");
+                option.setAttribute("aria-selected", "false");
+                option.textContent = label;
+                option.addEventListener("mousedown", function (event) {
+                    event.preventDefault();
+                    selectSuggestion(suggestionIndex);
+                });
+                suggestions.push(label);
+                suggestionList.appendChild(option);
+            });
+            if (suggestions.length) {
+                suggestionList.hidden = false;
+                searchInput.setAttribute("aria-expanded", "true");
+            }
+        }
+
+        function requestSuggestions() {
+            var criterio = searchInput.value.trim();
+            var requestId = ++suggestionSequence;
+            if (suggestionRequest) {
+                suggestionRequest.abort();
+            }
+            if (criterio.length < 1 || maxSuggestions === 0) {
+                hideSuggestions();
+                return;
+            }
+            var request = new XMLHttpRequest();
+            suggestionRequest = request;
+            request.open("POST", suggestionEndpoint, true);
+            request.setRequestHeader("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+            request.onreadystatechange = function () {
+                var response;
+                if (request.readyState !== 4 || requestId !== suggestionSequence || request.status !== 200) {
+                    return;
+                }
+                try {
+                    response = JSON.parse(request.responseText);
+                } catch (ignore) {
+                    return;
+                }
+                if (!response.error && response.results && Object.prototype.toString.call(response.results) === "[object Array]") {
+                    renderSuggestions(response.results);
+                }
+            };
+            request.send("criterio=" + encodeURIComponent(criterio) + "&max=" + encodeURIComponent(maxSuggestions));
+        }
+
+        searchInput.addEventListener("input", function () {
+            suggestionSequence += 1;
+            if (suggestionRequest) {
+                suggestionRequest.abort();
+            }
+            hideSuggestions();
+            window.clearTimeout(suggestionTimer);
+            suggestionTimer = window.setTimeout(requestSuggestions, 250);
+        });
+        searchInput.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowDown" && suggestions.length) {
+                event.preventDefault();
+                setActiveSuggestion((activeSuggestionIndex + 1) % suggestions.length);
+            } else if (event.key === "ArrowUp" && suggestions.length) {
+                event.preventDefault();
+                setActiveSuggestion((activeSuggestionIndex + suggestions.length - 1) % suggestions.length);
+            } else if (event.key === "Enter" && activeSuggestionIndex >= 0) {
+                event.preventDefault();
+                selectSuggestion(activeSuggestionIndex);
+            } else if (event.key === "Escape") {
+                hideSuggestions();
+            }
+        });
+        searchInput.addEventListener("blur", function () {
+            window.setTimeout(hideSuggestions, 150);
+        });
+        searchForm.addEventListener("submit", function (event) {
+            if (!executeLandingSearch()) {
+                event.preventDefault();
+            }
+        });
+    }());
+</script>
+
+
+    <script src="/Siete/Includes/js/jquery-3.6.0.min.js"></script>
+<script src="/Siete/Includes/jquery-ui-1.13.2/jquery-ui.min.js"></script>
+<script src="/Siete/Includes/js/popper.min.js"></script>
+<script src="/Siete/Includes/bootstrap-4.3.1/js/bootstrap.min.js"></script>
+<script src="/Siete/Includes/bootstrap-table-1.16/bootstrap-table.min.js"></script>
+<script src="/Siete/Includes/bootstrap-table-1.16/extensions/fixed-columns/bootstrap-table-fixed-columns.min.js"></script>
+<script src="/Siete/Includes/js/plugins.js"></script>
+<script src="/Siete/Includes/js/vendor/store.json2.min.js"></script>
+<script src="/Siete/Includes/datatables-2.3.8/dataTables.min.js"></script>
+<script src="/Siete/Includes/datatables-2.3.8/dataTables.bootstrap4.min.js"></script>
+
+    <script src="/Siete/Includes/js/utils.js"></script>
+<script src="/Siete/Includes/js/app.js"></script>
+<script src="/Siete/Includes/js/site.js"></script>
+<script src="/Siete/Includes/js/bde-watermark.js"></script>
+
+
+    <script src="/Siete/Includes/js/slick/slick.min.js"></script>
+
+    <main class="layout-modern-main is-cuadro-modern">
+        
+
+
+<link rel="stylesheet" href="/Siete/Includes/css/cuadro-modern.css" />
+
+
+<script type="text/javascript">
+
+    var $table;
+    const KeySave = "ED_TD_M";
+    var valuesGraph = [];
+
+    ; (function ($) {
+        $(function () {
+
+            CallMenuTree();
+            SetActiveLink();
+            EnableModernSidebarTree();
+
+            $("#frmActionsCuadro select").on("change", function () {
+                SetActionCuadro();
+            });
+
+        });
+    })(jQuery);
+
+    var rtime;
+    var timeout = false;
+    var delta = 200;
+    var gridFixedSize = 550;
+    var gridSize = 900;
+
+    function SetResize() {
+        var fsInitial = $("#fsTable").width();
+        var IsActiveSidebar = $("#sidebar").css('marginLeft') == "0px";
+
+        if (IsActiveSidebar) {
+            $("#divCont").css({ "max-width": "78%", "min-width": "78%" });
+        } else {
+            $("#divCont").css({ "max-width": "100%", "min-width": "100%" });
+        }
+
+        SetTable(true);
+
+        $(window).resize(function () {
+            rtime = new Date();
+            if (timeout === false) {
+                timeout = true;
+                setTimeout(ResizeEnd, delta);
+            }
+        });
+    }
+
+    function ResizeEnd() {
+        if (new Date() - rtime < delta) {
+            setTimeout(ResizeEnd, delta);
+        } else {
+            timeout = false;
+            var size = $(window).width();
+            var fsInitial = $("#fsTable").width();
+
+            var IsActiveSidebar = $("#sidebar").css('marginLeft') == "0px";
+
+            if (IsActiveSidebar) {
+
+                $("#divCont").css({ "max-width": "78%", "min-width": "78%" });
+
+            } else {
+                $("#divCont").css({ "max-width": "100%", "min-width": "100%" });
+            }
+
+            SetTable(true);
+        }
+    }
+
+    function SetTable(IsFixed) {
+
+        $table = $('#grilla');
+
+        try {
+            $table.bootstrapTable('destroy');
+        } catch (e) {
+
+        }
+
+        // Ajustar ancho de columna de series en phone para ganar espacio de datos
+        var isPhone = window.innerWidth < 540;
+        $table.find('thead th').eq(1).attr('data-width', isPhone ? '140' : '250');
+
+        $table.bootstrapTable({
+            onPageChange: function () {
+                EnableClickcheck();
+                EnableCheckAll();
+                EnableGridRowHoverSync();
+                checkFromStore("ED_TD_M");
+            },
+            fixedColumns: IsFixed,
+            fixedNumber: 2,
+            fixedRightNumber: 0
+        });
+
+        if (IsFixed) {
+            ScrollRight();
+        } else {
+            // En pantallas pequenas abrir con el dato mas reciente (scroll a la derecha)
+            ScrollRight();
+        }
+
+        if ($('.fixed-table-body').length == 1) {
+            $("span.sname").each(function () {
+                $(this).addClass("snameFix");
+            })
+        }
+
+        setTimeout(function () {
+            EnableClickcheck();
+            EnableCheckAll();
+            EnableGridRowHoverSync();
+            checkFromStore("ED_TD_M");
+        }, 90);
+    }
+
+    function ScrollRight() {
+        try {
+            var last = $(".col:last").offset().left;
+            setTimeout(function () { $(".fixed-table-body:eq(0)").animate({ scrollLeft: last + 100000 }, 0); }, 1000);
+        }
+        catch (err) {
+
+        }
+    }
+
+    function LoadCuadroBT(IsFixed) {
+
+        $table = $('#grilla');
+
+        if (!IsFixed) {
+            $table.bootstrapTable('destroy');
+        }
+
+        $table.bootstrapTable({
+            fixedColumns: IsFixed,
+            fixedNumber: 2,
+            fixedRightNumber: 0
+        });
+    }
+
+    function GetInfoCuadro() {
+
+        var opt = {
+            title: "Metadatos",
+            url: "/Siete/ES/Siete/GetInfoCuadroPanel",
+            params: {
+                __RequestVerificationToken: getVToken(),
+                codCuadro: "ED_TD_M"
+            },
+            size: "modal-lg",
+            callback: function () {
+
+            }
+        }
+
+        //GetModalContent(opt);
+        GetSidePanelContent(opt);
+    }
+
+    function SetActiveLink() {
+
+        var IsValidItemMenu = "False".bool();
+
+        if (IsValidItemMenu) {
+            var activeElement = document.getElementById("MN_EMP_REM_DEM13None");
+
+            if (activeElement) {
+                $(activeElement).addClass("mActive");
+            }
+        }
+        else {
+            $(".linkMenuRoot").each(function () {
+
+                var data = $(this).data("cuadroid");
+
+                if ("ED_TD_M" == data) {
+                    $(this).addClass("mActive");
+                }
+            })
+
+            $(".linkMenu").each(function () {
+
+                var data = $(this).data("cuadroid");
+
+                if ("ED_TD_M" == data) {
+                    $(this).addClass("mActive");
+                }
+            });
+
+            $(".cuadro-sidebar-link").each(function () {
+
+                var data = $(this).data("cuadroid");
+
+                if ("ED_TD_M" == data) {
+                    $(this).addClass("mActive");
+                }
+            });
+        }
+
+        if ($(".mActive").parents("ul").length > 1) {
+
+            $(".mActive").parents("ul").show();
+
+            var $parentMenu = $(".mActive").parents(".parentMenu");
+
+            $parentMenu.find("ul:visible").each(function () {
+
+                $(this).parent(".itemMenu").find(".icon-mt-plus:eq(0)").addClass("active");
+            })
+        }
+
+    }
+
+    function EnableModernSidebarTree() {
+
+        $(".cuadro-sidebar-toggle").off("click.modernTree").on("click.modernTree", function () {
+            var $toggle = $(this);
+            var $children = $toggle.siblings("ul").first();
+            var $icon = $toggle.find(".cuadro-sidebar-icon").first();
+
+            if (!$children.length) {
+                return;
+            }
+
+            $children.slideToggle(120);
+            $icon.toggleClass("fa-chevron-right fa-chevron-down");
+        });
+
+    }
+
+    function SetActionCuadro() {
+
+        var cbFrecuencia = $("#cbFrecuencia").val() || "";
+        var cbFechaInicio = $("#cbFechaInicio").val() || "";
+        var cbFechaDiaria = $("#cbFechaDiaria").val() || "";
+        var cbFechaTermino = $("#cbFechaTermino").val() || "";
+        var cbCalculo = $("#cbCalculo").val() || "";
+
+        var location = window.location;
+        var params = $("#frmActionsCuadro").serialize();
+
+        if (parseInt(cbFechaInicio) > parseInt(cbFechaTermino)) {
+
+            showBlockUIError("Ingrese una fecha de inicio menor a la fecha de término.")
+            $("#frmActionsCuadro").reset();
+            return false;
+        }
+
+        var newUrl = window.location.href.split('?')[0] + "?" + params;
+
+        window.location.href = newUrl;
+
+    }
+
+    function IndizarCuadro() {
+
+        var opt = {
+            title: "Fecha Base 100",
+            url: "/Siete/ES/Siete/IndizarCuadro",
+            params: {
+                __RequestVerificationToken: getVToken(),
+                codCuadro: "ED_TD_M",
+                calendarFormat: "dd-MM-yyyy",
+                fechaBase: "01-01-2017",
+                frecuencia: "MONTHLY",
+                dateMin: "01-01-2017",
+                dateMax: "01-01-2017",
+                fechaValidaInicio: "01-01-1986",
+                fechaValidaFin: "01-02-2010"
+            },
+            size: "modal-sm",
+            callback: function () {
+
+            }
+        }
+
+        GetModalContent(opt);
+    }
+
+    function GetFavoritos() {
+        var opt = {
+            title: "Compartir Link",
+            url: "/Siete/ES/Siete/GetFavoritos",
+            params: {
+                __RequestVerificationToken: getVToken(),
+                codCuadro: "ED_TD_M",
+                URL: window.location.href
+            },
+            size: "modal-lg",
+            callback: function () {
+
+            }
+        }
+
+        GetModalContent(opt);
+    }
+
+    function EnableClickcheck() {
+
+        $(".chkGrid").click(function () {
+            $.saveItem($(this));
+            UpdateCheckAllState();
+        })
+    }
+
+    function UpdateCheckAllState() {
+        var $headerCheck = $(".chkGridAll");
+        if ($headerCheck.length === 0) {
+            return;
+        }
+
+        // El master refleja la pagina actual: bootstra-table solo renderiza las filas visibles en el DOM
+        var $checks = $("#tbodyGrid .chkGrid");
+        if ($checks.length === 0) {
+            $headerCheck.prop("checked", false);
+            return;
+        }
+
+        $headerCheck.prop("checked", $checks.length === $checks.filter(":checked").length);
+    }
+
+    function EnableCheckAll() {
+        $(document).off("change.chkGridAll", ".chkGridAll").on("change.chkGridAll", ".chkGridAll", function () {
+            var isChecked = $(this).is(":checked");
+
+            $(".chkGridAll").prop("checked", isChecked);
+
+            // Selecciona/deselecciona TODAS las series del cuadro (incluidas las de otras paginas).
+            // bootstrap-table solo renderiza la pagina actual en el DOM, por eso la lista completa
+            // se construye desde el metadata del servidor (cuadroSeriesMeta) y se persiste en el store.
+            if (isChecked) {
+                var items = $.map(cuadroSeriesMeta, function (s) {
+                    return {
+                        serie_id: s.serie_id,
+                        header_id: s.header_id,
+                        name: s.name,
+                        nameEng: s.nameEng,
+                        index: s.index,
+                        calculo: s.calculo,
+                        frecuencia: s.frecuencia,
+                        key: s.key,
+                        observed: s.observed,
+                        decimales: s.decimales,
+                        page: GetPageGrid()
+                    };
+                });
+                SetStore("ED_TD_M", { cuadro_id: "ED_TD_M", items: items });
+            } else {
+                ClearStore("ED_TD_M");
+            }
+            // Refleja el estado visual en la pagina actual
+            $("#tbodyGrid .chkGrid").prop("checked", isChecked);
+            UpdateCheckAllState();
+        });
+
+        UpdateCheckAllState();
+    }
+
+    function EnableGridRowHoverSync() {
+        var rowSelector = ".fixed-table-body tbody tr, .fixed-table-body-columns tbody tr";
+
+        $(document)
+            .off("mouseenter.gridHover", rowSelector)
+            .on("mouseenter.gridHover", rowSelector, function () {
+                var rowIndex = $(this).index();
+                $(rowSelector).removeClass("grid-row-hover-sync");
+                $(rowSelector).filter(function () {
+                    return $(this).index() === rowIndex;
+                }).addClass("grid-row-hover-sync");
+            })
+            .off("mouseleave.gridHover", rowSelector)
+            .on("mouseleave.gridHover", rowSelector, function () {
+                $(rowSelector).removeClass("grid-row-hover-sync");
+            });
+    }
+
+    function checkFromStore(CodigoCuadro) {
+
+        var items = [];
+
+        try {
+            items = store.get(CodigoCuadro).items || [];
+        }
+        catch (err) {
+            items = [];
+        }
+
+        $.each(items, function (x, y) {
+            $('#tbodyGrid *[data-serie="' + y.serie_id + '"]').prop("checked", true);
+        });
+
+        UpdateCheckAllState();
+    }
+
+    
+
+    function AddBasket() {
+
+
+
+        var cuadro = GetStore("ED_TD_M", { cuadro_id: 0, items: [] });
+
+        // Extraer URL del link a CuadroSearch desde el DOM para cada serie
+
+        var items = [];
+
+        for (var i = 0; i < cuadro.items.length; i++) {
+
+            var item = cuadro.items[i];
+
+            var checkbox = document.querySelector('.chkGrid[data-serie="' + item.serie_id + '"]');
+
+            if (checkbox) {
+
+                var row = checkbox.closest('tr');
+
+                var link = row && row.querySelector('.cuadro-series-link');
+
+                item.url = link ? link.getAttribute('href') : '';
+
+            } else {
+
+                item.url = '';
+
+            }
+
+            items.push(item);
+
+        }
+
+        var params = {
+
+            __RequestVerificationToken: getVToken(),
+
+            idCuadro: "ED_TD_M",
+
+            Frecuencia: $("#cbFrecuencia").val() || "",
+
+            FrecuenciaText: $("#cbFrecuencia option:selected").text(),
+
+            AnioDesde: $("#cbFechaInicio").val() || "",
+
+            AnioHasta: $("#cbFechaTermino").val() || "",
+
+            AnioDiario: $("#cbFechaDiaria").val() || "0",
+
+            Calculo: $("#cbCalculo").val() || "",
+
+            CalculoText: $("#cbCalculo option:selected").text(),
+
+            Series: JSON.stringify(items),
+
+        }
+
+
+
+        var before = function () { }
+
+
+
+        var callback = function () {
+
+            if (xJSONResult.error) {
+
+                showBlockUIError(xJSONResult.error);
+
+                return false;
+
+            }
+
+            showBlockUI(xJSONResult.message);
+
+            return false;
+
+        }
+
+
+
+        xJsonObj("/Siete/ES/Siete/CanastaHubAddSelectedSeries", params, before, callback);
+
+
+    }
+
+
+
+    function ViewBasket() {
+
+
+
+        var params = {
+
+            __RequestVerificationToken: getVToken(),
+
+            action: "ExisteCanastaHub"
+
+        };
+
+
+
+        var callback = function () {
+
+
+
+            if (xJSONResult.active) {
+
+                 LinkRedirect("/Siete/ES/Siete/CanastaHub");
+
+            }
+
+            else {
+
+                showBlockUI(xJSONResult.message);
+
+                return false;
+
+            }
+
+        }
+
+
+
+        xJsonObj("/Siete/ES/Siete/ActionSiete", params, function () { }, callback);
+
+    }
+
+    function RemoveBasket() {
+
+        var params = {
+            __RequestVerificationToken: getVToken(),
+            
+            action: "ExisteCanastaHub"
+        };
+
+        var callback = function () {
+
+            if (xJSONResult.active) {
+                $("#msgDeleteBasket").html(xJSONResult.message);
+                $('#modalDeleteBasket').modal('toggle');
+            }
+            else {
+                showBlockUI(xJSONResult.message);
+                return false;
+            }
+        }
+
+        xJsonObj("/Siete/ES/Siete/ActionSiete", params, function () { }, callback);
+    }
+
+    function GraficarCuadro() {
+        var cuadro = GetStore("ED_TD_M", { cuadro_id: 0, items: [] });
+        if (cuadro.items.length == 0) {
+            showBlockUIError("No hay series seleccionadas");
+            return false;
+        }
+
+        if (cuadro.items.length > 15) {
+            showBlockUIError("El gráfico acepta un máximo de 15 series.");
+            return false;
+        }
+
+        // Items ricos: copia del store + frecuencia/calculo globales + url del link a
+        // CuadroSearch (patrón AddBasket) + rango de observaciones (data-firstobs/-lastobs)
+        var items = [];
+        for (var i = 0; i < cuadro.items.length; i++) {
+            var item = cuadro.items[i];
+            var checkbox = document.querySelector('.chkGrid[data-serie="' + item.serie_id + '"]');
+            if (checkbox) {
+                var row = checkbox.closest('tr');
+                var link = row && row.querySelector('.cuadro-series-link');
+                item.url = link ? link.getAttribute('href') : '';
+                item.firstObservation = checkbox.getAttribute('data-firstobs') || '';
+                item.lastObservation = checkbox.getAttribute('data-lastobs') || '';
+            } else {
+                item.url = '';
+                item.firstObservation = '';
+                item.lastObservation = '';
+            }
+            item.frecuencia = $("#cbFrecuencia").val() || '';
+            item.calculo = $("#cbCalculo").val() || '';
+            items.push(item);
+        }
+
+        var params = {
+            __RequestVerificationToken: getVToken(),
+            origen: 'Cuadro',
+            idCuadro: '',
+            titulo: "Empleo y desocupación desestacionalizados, nacional, mensual",
+            seriesJson: JSON.stringify(items),
+            decimales: "1",
+            frecuencia: $("#cbFrecuencia").val(),
+            calculo: $("#cbCalculo").val(),
+            fechaInicio: $("#cbFechaInicio").val(),
+            fechaFin: $("#cbFechaTermino").val(),
+            fechaDiaria: $("#cbFechaDiaria").val(),
+            fechaMinima: "1986",
+            fechaMaxima: "2010",
+            fechaBase: "01-01-2017",
+            decimales: "1"
+        };
+
+        var before = function () { }
+        var callback = function () {
+            if (xJSONResult && xJSONResult.url) {
+                window.open(xJSONResult.url, '_blank');
+            } else {
+                showBlockUIError(xJSONResult && xJSONResult.error ? xJSONResult.error : 'Error al crear la sesión de gráfico');
+            }
+        }
+        xJsonObj("/Siete/ES/Siete/CreateGraficoCuadroSearchSession", params, before, callback);
+    }
+
+    function ExportarExcelCuadro() {
+
+        $('#modalExport').modal('toggle');
+    }
+
+    function ChangeCapitulo() {
+        var selected = $('#cbCategoriaCuadro').val();
+
+        if (!selected) {
+            return false;
+        }
+
+        var parts = selected.split('|');
+
+        if (parts.length < 3 || !parts[0] || !parts[1] || !parts[2]) {
+            return false;
+        }
+
+        var url = "/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM";
+
+        var currentPath = window.location.pathname;
+        var marker = "/Siete/Cuadro";
+        var markerIndex = currentPath.toLowerCase().indexOf(marker.toLowerCase());
+        var url = markerIndex >= 0 ? currentPath.substring(0, markerIndex + marker.length) : "/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM";
+        var idItemMenu = parts.length > 3 && parts[3] ? parts[3] : "";
+        var redirect = url + "/" + parts[0] + "/" + parts[1] + "/" + parts[2];
+
+        if (idItemMenu && idItemMenu !== "None") {
+            redirect += "/" + idItemMenu;
+        }
+
+        LinkRedirect(redirect);
+    }
+
+</script>
+
+
+
+
+
+
+
+
+<div class="wrapper d-flex align-items-stretch cuadro-modern" style="overflow-x: hidden;">
+
+    <nav id="sidebar">
+        <div class="p-4">
+            <div class="custom-menu">
+                <button type="button"
+                        id="sidebarCollapse"
+                        class="btn btn-primary"
+                        aria-label="Ocultar men&#250;"
+                        title="Ocultar men&#250;"
+                        data-open-label="Mostrar men&#250;"
+                        data-close-label="Ocultar men&#250;">
+                    <svg class="cuadro-sidebar-edge-tab-bg" viewBox="0 0 45 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <path d="M 0,0 C 0,25 30,21 30,40 C 30,59 0,55 0,80 Z"></path>
+                        <path class="cuadro-sidebar-edge-tab-border" d="M 0,0 C 0,25 30,21 30,40 C 30,59 0,55 0,80"></path>
+                    </svg>
+                    <i class="fas fa-chevron-left cuadro-sidebar-toggle-icon" aria-hidden="true"></i>
+                    <span class="sr-only">Ocultar men&#250;</span>
+                </button>
+            </div>
+
+                <div class="cuadro-category-selector">
+                    <label for="cbCategoriaCuadro">Seleccionar categor&#237;a</label>
+
+                    <select id="cbCategoriaCuadro" class="form-control control-corp" onchange="ChangeCapitulo()">
+                            <option value="CAP_CCNN|MN_CCNN76|CCNN2018_IMACEC_01_A" >Cuentas Nacionales</option>
+                            <option value="CAP_DERYSPOT|MN_DERYSPOT|DER_RES_POS_01" >Derivados y Spot</option>
+                            <option value="CAP_TIPO_CAMBIO|MN_TIPO_CAMBIO4|DOLAR_OBS_ADO" >D&#243;lar Observado y Tipos de Cambio</option>
+                            <option value="CAP_EI|MN_EI11|EI_CREC_TRI" >Econom&#237;a Internacional</option>
+                            <option value="CAP_ESTADIST_EXPERIM|MN_EXPERIM01|EST_EXP_001" >Estad&#237;sticas Experimentales</option>
+                            <option value="CAP_DYB|MN_ESTAD_MON55|EM_CDEU_BI_A" >Estad&#237;sticas Monetarias y Financieras</option>
+                            <option value="CAP_EST_HIST|MN_EST_HIST|EST_HIST_BAL_02" >Estad&#237;sticas Hist&#243;ricas</option>
+                            <option value="CAP_EXP_ECO|MN_EXP_EC11|EXE_BCCH_01" >Expectativas Econ&#243;micas</option>
+                            <option value="CAP_FIN_PUB|MN_FIN_PUB_1|GOB_TOT_1" >Finanzas P&#250;blicas</option>
+                            <option value="CAP_ESTADIST_GENERO|MN_GENERO1|EST_GEN_POB_01" >G&#233;nero</option>
+                            <option value="CAP_IND_VIVIENDA|MN_IND_VIVIENDA|EM_CDEU_BI_VIV" >Indicadores Mercado de la Vivienda</option>
+                            <option value="CAP_IND_SEC|MN_IND_SEC20|EST_EXP_001" >Indicadores Sectoriales</option>
+                            <option value="CAP_MERC_CAPT|MN_MERC_CAPT|EM_48At_DIARIA_2" >Mercado de Capitales</option>
+                            <option value="CAP_EMP_REM_DEM|MN_EMP_REM_DEM13|ED_TDNRM2" selected='selected'>Mercado Laboral y Demograf&#237;a</option>
+                            <option value="CAP_EST_OMA|MN_EST_OMA|EM_OMA_30" >Operaciones de Mercado Abierto</option>
+                            <option value="CAP_PRECIOS|MN_CAP_PRECIOS|UF_IVP_DIARIO" >Precios</option>
+                            <option value="CAP_ESTADIST_MACRO|MN_EST_MACRO_IV|PEM_TC" >Principales Estad&#237;sticas Macro</option>
+                            <option value="CAP_ESTADIST_REGIONAL|MN_REGIONAL1|CCNN2018_PIB_REGIONAL_T" >Regionales</option>
+                            <option value="CAP_BDP|MN_BDP42|BP6M_RES01" >Sector Externo</option>
+                            <option value="CAP_TASA_INTERES|MN_TASA_INTERES_09|TPM_C1" >Tasas de Inter&#233;s</option>
+                    </select>
+                </div>
+
+            <div class="cuadro-tree-card">
+                <h1><span class="logo">Contenidos</span></h1>
+
+                
+
+
+
+
+    <ul id="treeModern" class="cuadro-sidebar-tree-modern">
+                <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Fuerza de Trabajo, Empleo y Desocupaci&#243;n 
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Encuesta Nacional de Empleo (INE)
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a4" data-cuadroid="ED_TDNRM2" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TDNRM2/a4&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Tasas de desocupaci&#243;n, nacional y por regi&#243;n 
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638735689422711043" data-cuadroid="ED_TASAJ2" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TASAJ2/638735689422711043&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Tasas de desocupaci&#243;n, nacional y por g&#233;nero
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638735689960214084" data-cuadroid="ED_TASAJ" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TASAJ/638735689960214084&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Tasas de desocupaci&#243;n, nacional y por g&#233;nero, cifras ajustadas
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a6" data-cuadroid="ED_FTM2" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_FTM2/a6&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Fuerza de trabajo nacional, empleo, desocupaci&#243;n e inactivos
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638735690473366251" data-cuadroid="ED_FT_GEN" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_FT_GEN/638735690473366251&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Fuerza de trabajo nacional y por g&#233;nero
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638735690741968586" data-cuadroid="ED_FT_GEN2" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_FT_GEN2/638735690741968586&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Fuerza de trabajo nacional y por g&#233;nero, cifras ajustadas
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a8b" data-cuadroid="ED_OREM3" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_OREM3/a8b&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Ocupaci&#243;n por rama de actividad econ&#243;mica (CIIU)
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a12" data-cuadroid="ED_OCAT" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_OCAT/a12&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Ocupados, por categor&#237;a en la ocupaci&#243;n
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a14" data-cuadroid="ED_OGOM2" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_OGOM2/a14&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Ocupados, por grupo de ocupaci&#243;n
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a16" data-cuadroid="ED_EMDEGS_M" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_EMDEGS_M/a16&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Empleo y desocupaci&#243;n Regi&#243;n Metropolitana de Santiago
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    &#205;ndice de avisos laborales de internet (BCCh)
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a221" data-cuadroid="ED_IND_AVS" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_AVS/a221&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    IALI Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638007336550346709" data-cuadroid="ED_IND_AVS_R" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_AVS_R/638007336550346709&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    IALI por regi&#243;n
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638007336971551507" data-cuadroid="ED_IND_AVS_O" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_AVS_O/638007336971551507&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    IALI por grupo ocupacional
+                </a>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Remuneraciones 
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    &#205;ndice de remuneraciones y costos laborales
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Series referenciales
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638532110333037937" data-cuadroid="ED_VAR_REM_M_2023" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_VAR_REM_M_2023/638532110333037937&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Variaci&#243;n mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638532110546939033" data-cuadroid="ED_V12_REM_M_2023" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_V12_REM_M_2023/638532110546939033&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Variaci&#243;n anual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638532110891789445" data-cuadroid="ED_IND_REM_M_2023" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_REM_M_2023/638532110891789445&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    &#205;ndice
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Actividad econ&#243;mica
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638913966882726148" data-cuadroid="ED_IND_REM_M_2023_ACT" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_REM_M_2023_ACT/638913966882726148&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    &#205;ndice nominal de remuneraciones (IR)
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638913967350973810" data-cuadroid="ED_IND_CL_M_2023_ACT" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_CL_M_2023_ACT/638913967350973810&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    &#205;ndice nominal de costos laborales (ICL)
+                </a>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Series empalmadas
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638532111131889661" data-cuadroid="ED_VAR_REM_M_2023_EMP" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_VAR_REM_M_2023_EMP/638532111131889661&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Variaci&#243;n mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638532111257940138" data-cuadroid="ED_V12_REM_M_2023_EMP" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_V12_REM_M_2023_EMP/638532111257940138&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Variaci&#243;n anual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638532111366490864" data-cuadroid="ED_IND_REM_M_EMP_2023" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_REM_M_EMP_2023/638532111366490864&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    &#205;ndice
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Actividad econ&#243;mica
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638918167665830291" data-cuadroid="ED_IND_REM_M_EMP_ACT" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_REM_M_EMP_ACT/638918167665830291&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    &#205;ndice nominal de remuneraciones (IR)
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638918168623475116" data-cuadroid="ED_IND_CL_M_EMP_ACT" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_CL_M_EMP_ACT/638918168623475116&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    &#205;ndice nominal de costos laborales (ICL)
+                </a>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Demograf&#237;a 
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13d2" data-cuadroid="ED_DEM_PNSEXA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_DEM_PNSEXA/d2&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Poblaci&#243;n nacional, por sexo  
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13638506931500090890" data-cuadroid="eg_evt_rs" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/eg_evt_rs/638506931500090890&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Esperanza de vida al nacer, por sexo
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Informaci&#243;n hist&#243;rica
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Fuerza de Trabajo, Empleo y Desocupaci&#243;n
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13ML_HIST" data-cuadroid="ML_HIST" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ML_HIST/ML_HIST&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Fuerza de Trabajo, Empleo y Desocupaci&#243;n 
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Tasas de desocupaci&#243;n, nacional y por regi&#243;n 
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Per&#237;odo 2010-2018
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b26" data-cuadroid="ED_TDNRM_HIST1" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TDNRM_HIST1/b26&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Censo 2017
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b0" data-cuadroid="ED_TDNRM_HIST" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TDNRM_HIST/b0&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Censo 2002
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Per&#237;odo 2008-2010
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b4" data-cuadroid="ED_TDNRM" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TDNRM/b4&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b5" data-cuadroid="ED_TDNRA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TDNRA/b5&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Per&#237;odo 1986-2009
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b7" data-cuadroid="ED_TDARM" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TDARM/b7&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b8" data-cuadroid="ED_TDARA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TDARA/b8&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                     Fuerza de trabajo nacional, empleo, desocupaci&#243;n e inactivos
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b10" data-cuadroid="ED_FTM" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_FTM/b10&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                     Mensual 
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b11" data-cuadroid="ED_FTA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_FTA/b11&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                     Anual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Ocupaci&#243;n por rama de actividad econ&#243;mica
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13637237505606326048" data-cuadroid="ED_OREM2" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_OREM2/637237505606326048&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual CIIU Rev.3
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b13" data-cuadroid="ED_OREM" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_OREM/b13&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b14" data-cuadroid="ED_OREA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_OREA/b14&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Ocupados, por categor&#237;a en la ocupaci&#243;n
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b181" data-cuadroid="ED_OCATH" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_OCATH/b181&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b182" data-cuadroid="ED_OCATHA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_OCATHA/b182&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Ocupados, por grupo de ocupaci&#243;n  
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b201" data-cuadroid="ED_OGOM" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_OGOM/b201&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b202" data-cuadroid="ED_OGOA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_OGOA/b202&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Indice general de remuneraciones y costo de la mano de obra
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13REM_HIST" data-cuadroid="REM_HIST" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/REM_HIST/REM_HIST&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Indice general de remuneraciones y costo de la mano de obra   
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Base a&#241;o 2016=100
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Series referenciales
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13637274900212912881" data-cuadroid="ED_VAR_REM_M_2016" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_VAR_REM_M_2016/637274900212912881&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Variaci&#243;n mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13637274901328103426" data-cuadroid="ED_V12_REM_M_2016" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_V12_REM_M_2016/637274901328103426&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Variaci&#243;n anual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13c3a" data-cuadroid="ED_IND_REM_M_2016" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_REM_M_2016/c3a&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    &#205;ndice
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Series empalmadas
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13637274902579189666" data-cuadroid="ED_VAR_REM_M_2016_EMP" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_VAR_REM_M_2016_EMP/637274902579189666&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Variaci&#243;n mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13637274903277445473" data-cuadroid="ED_V12_REM_M_2016_EMP" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_V12_REM_M_2016_EMP/637274903277445473&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Variaci&#243;n anual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13c3b" data-cuadroid="ED_IND_REM_M_EMP_2016" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_REM_M_EMP_2016/c3b&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    &#205;ndice
+                </a>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Base a&#241;o 2009=100
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13c4" data-cuadroid="ED_IND_REM_M2" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_REM_M2/c4&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Base a&#241;o 2006=100
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13c7" data-cuadroid="ED_IND_REM_M" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_REM_M/c7&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13c8" data-cuadroid="ED_IND_REM_A" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_REM_A/c8&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual 
+                </a>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-down cuadro-sidebar-icon"></i>
+                    Informaci&#243;n descontinuada
+                </button>
+                <ul style="display: block;">
+                            <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-down cuadro-sidebar-icon"></i>
+                    Fuerza de trabajo, empleo y desocupaci&#243;n
+                </button>
+                <ul style="display: block;">
+                            <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Desocupaci&#243;n por rama de actividad econ&#243;mica
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b16" data-cuadroid="ED_DREM" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_DREM/b16&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b17" data-cuadroid="ED_DREA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_DREA/b17&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Cesantes por rama de actividad econ&#243;mica
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a10" data-cuadroid="ED_DREM2" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_DREM2/a10&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual CIIU Rev.3
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a10b" data-cuadroid="ED_DREM3" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_DREM3/a10b&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual CIIU Rev.4
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-down cuadro-sidebar-icon"></i>
+                    Empleo y desocupaci&#243;n desestacionalizados 
+                </button>
+                <ul style="display: block;">
+                            <li class="cuadro-sidebar-node is-active">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link mActive" id="MN_EMP_REM_DEM13b22" data-cuadroid="ED_TD_M" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TD_M/b22&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b23" data-cuadroid="ED_TD_A" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TD_A/b23&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual 
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Horas efectivas trabajadas
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a18" data-cuadroid="ED_HET_D" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_HET_D/a18&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual 
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Empleo en el Gran Santiago - Universidad de Chile (UCh)
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13637328485611558960" data-cuadroid="ED_EGS_V3" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_EGS_V3/637328485611558960&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Trimestral (2002 - 2022)
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a20" data-cuadroid="ED_EGS_V" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_EGS_V/a20&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Trimestral (1980 - 2020)
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13b25" data-cuadroid="ED_EGS_D" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_EGS_D/b25&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Trimestral (1960 - 2007)
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    &#205;ndice de vacantes de trabajo  
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a211" data-cuadroid="ED_IND_VACM" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_VACM/a211&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual 
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13a212" data-cuadroid="ED_IND_VACA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_IND_VACA/a212&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Remuneraciones
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Remuneraciones medias por actividad econ&#243;mica, nominales  
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13c14" data-cuadroid="ED_REM_MED_ACTM" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_REM_MED_ACTM/c14&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13c15" data-cuadroid="ED_REM_MED_ACTA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_REM_MED_ACTA/c15&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <button type="button" class="cuadro-sidebar-label cuadro-sidebar-toggle">
+                    <i class="fas fa-chevron-right cuadro-sidebar-icon"></i>
+                    Remuneraciones medias por grupo ocupacional, nominales  
+                </button>
+                <ul style="">
+                            <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13c21" data-cuadroid="ED_REM_MED_GRPM" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_REM_MED_GRPM/c21&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Mensual
+                </a>
+        </li>
+        <li class="cuadro-sidebar-node">
+                <a href="javascript:void(0)" class="cuadro-sidebar-link" id="MN_EMP_REM_DEM13c22" data-cuadroid="ED_REM_MED_GRPA" onclick="LinkRedirect(&#39;/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_REM_MED_GRPA/c22&#39;)">
+                    <i class="fas fa-table cuadro-sidebar-grid-icon"></i>
+                    Anual
+                </a>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+
+                </ul>
+        </li>
+
+    </ul>
+
+
+                
+            </div>
+        </div>
+    </nav>
+
+    <div class="p-4 p-md-5 pt-5" id="divCont" style="max-width: 81%; min-width:80%">
+        
+
+        <div class="cuadro-topbar">
+            
+
+
+<nav class="breadcrumb-cuadro" aria-label="breadcrumb">
+    <ol class="breadcrumb cuadro-breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="https://si3.bcentral.cl/siete/">Inicio</a>
+        </li>
+            <li class="breadcrumb-item">
+                    <a href="/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TDNRM2/a4" title="Mercado Laboral y Demograf&#237;a">Mercado Laboral y Demograf&#237;a</a>
+            </li>
+                    <li class="breadcrumb-item active" aria-current="page" title="Mensual">
+                Mensual
+            </li>
+    </ol>
+</nav>
+
+        </div>
+
+        
+
+
+<h2 class="panel-title" id="lgCuadro" data-descname="Empleo y desocupaci&#243;n desestacionalizados, nacional, mensual">
+    Empleo y desocupaci&#243;n desestacionalizados, nacional, mensual
+</h2>
+
+
+        <form class="" id="frmActionsCuadro">
+            <input name="__RequestVerificationToken" type="hidden" value="BPxJ6uSQt3Of-lxiQRS5da50BQ20nAN0yHt4MWLzsc4kjZYEhHVskpqJBOXmzdt1AVYUOtSF3OFeebsrPjUiD-c6hsk1" />
+
+
+
+            <div class="form-row">
+
+                    <div class="form-group col-md-2">
+                        <label for="cbFechaInicio">Fecha Inicio</label>
+                        <select id="cbFechaInicio" name="cbFechaInicio" class="form-control control-corp select-tabs-container">
+                                <option value="1986" >1986</option>
+                                <option value="1987" >1987</option>
+                                <option value="1988" >1988</option>
+                                <option value="1989" >1989</option>
+                                <option value="1990" >1990</option>
+                                <option value="1991" >1991</option>
+                                <option value="1992" >1992</option>
+                                <option value="1993" >1993</option>
+                                <option value="1994" >1994</option>
+                                <option value="1995" >1995</option>
+                                <option value="1996" >1996</option>
+                                <option value="1997" >1997</option>
+                                <option value="1998" >1998</option>
+                                <option value="1999" >1999</option>
+                                <option value="2000" >2000</option>
+                                <option value="2001" >2001</option>
+                                <option value="2002" >2002</option>
+                                <option value="2003" >2003</option>
+                                <option value="2004" >2004</option>
+                                <option value="2005" >2005</option>
+                                <option value="2006" >2006</option>
+                                <option value="2007" >2007</option>
+                                <option value="2008" >2008</option>
+                                <option value="2009" >2009</option>
+                                <option value="2010" >2010</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label for="cbFechaTermino">Fecha T&#233;rmino</label>
+                        <select id="cbFechaTermino" name="cbFechaTermino" class="form-control control-corp select-tabs-container">
+                                <option value="1986" >1986</option>
+                                <option value="1987" >1987</option>
+                                <option value="1988" >1988</option>
+                                <option value="1989" >1989</option>
+                                <option value="1990" >1990</option>
+                                <option value="1991" >1991</option>
+                                <option value="1992" >1992</option>
+                                <option value="1993" >1993</option>
+                                <option value="1994" >1994</option>
+                                <option value="1995" >1995</option>
+                                <option value="1996" >1996</option>
+                                <option value="1997" >1997</option>
+                                <option value="1998" >1998</option>
+                                <option value="1999" >1999</option>
+                                <option value="2000" >2000</option>
+                                <option value="2001" >2001</option>
+                                <option value="2002" >2002</option>
+                                <option value="2003" >2003</option>
+                                <option value="2004" >2004</option>
+                                <option value="2005" >2005</option>
+                                <option value="2006" >2006</option>
+                                <option value="2007" >2007</option>
+                                <option value="2008" >2008</option>
+                                <option value="2009" >2009</option>
+                                <option value="2010" >2010</option>
+                        </select>
+                    </div>
+
+
+
+                <div class="form-group col-md-2">
+                    <label for="cbFrecuencia">Frecuencia</label>
+                    <select id="cbFrecuencia" name="cbFrecuencia" style="" class="form-control control-corp select-tabs-container">
+                            <option value="MONTHLY" selected=&#39;selected&#39;>Mensual</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-md-4" style="">
+                    <label for="cbCalculo">C&#225;lculo</label>
+                    <div class="d-flex align-items-center">
+                        <select id="cbCalculo" name="cbCalculo" style="" class="form-control control-corp select-tabs-container">
+                                <option value="NONE" data-decimales="1" selected=&#39;selected&#39;>Serie original</option>
+                                <option value="INDEX" data-decimales="1" >&#205;ndice</option>
+                                <option value="PCT" data-decimales="1" >Var. c/r al per&#237;odo anterior</option>
+                                <option value="YTYPCT" data-decimales="1" >Var. mismo per&#237;odo a&#241;o anterior</option>
+                        </select>
+
+                    </div>
+                </div>
+
+                <input type="hidden" id="cbFechaBase" name="cbFechaBase" value="" />
+
+            </div>
+        </form>
+
+        <fieldset id="fsTable" class="x-fieldset">
+
+            
+
+
+<div class="cuadro-actions-wrap">
+    <div class="controls cuadro-controls">
+
+        <span class="control-tooltip">
+            <button type="button" onclick="AddBasket()" class="cuadro-control-button" aria-label="Agregar a canasta">
+                <i class="fas fa-tasks"></i><span class="btn-label"> Agregar a canasta</span>
+            </button>
+            <span class="tip">Agrega la(s) serie(s) seleccionada(s) a una canasta. Puedes reunir series de distintas categor&#237;as y frecuencias.</span>
+        </span><span class="pipe">|</span>
+
+        <span class="control-tooltip">
+            <button type="button" onclick="ViewBasket()" class="cuadro-control-button" aria-label="Ver canasta">
+                <i class="fas fa-list"></i><i class="fas fa-search cuadro-control-secondary-icon"></i><span class="btn-label"> Ver canasta</span>
+            </button>
+            <span class="tip">Muestra las series guardadas en la canasta.</span>
+        </span><span class="pipe">|</span>
+
+        <span class="control-tooltip">
+            <button type="button" onclick="RemoveBasket()" class="cuadro-control-button" aria-label="Eliminar canasta">
+                <i class="fas fa-trash-alt"></i><span class="btn-label"> Eliminar canasta</span>
+            </button>
+            <span class="tip">Elimina todas las series de la canasta.</span>
+        </span><span class="pipe">|</span>
+
+        <span class="control-tooltip">
+            <button type="button" onclick="GraficarCuadro()" class="cuadro-control-button btnGraph" aria-label="Graficar">
+                <i class="fas fa-chart-line"></i><span class="btn-label"> Graficar</span>
+            </button>
+            <span class="tip">Crea un gr&#225;fico con la(s) serie(s) seleccionada(s).</span>
+        </span><span class="pipe">|</span>
+
+            <span class="control-tooltip">
+                <button type="button" onclick="GetFileIQY()" class="cuadro-control-button" aria-label="Mi BDE">
+                    <i class="fas fa-download"></i><span class="btn-label"> Mi BDE</span>
+                </button>
+                <span class="tip">Descarga datos directamente en Excel mediante el complemento Mi BDE.</span>
+            </span><span class="pipe">|</span>
+        <span class="control-tooltip">
+            <button type="button" onclick="ExportarExcelCuadro()" class="cuadro-control-button" aria-label="Exportar a Excel">
+                <span class="excel-glyph" aria-hidden="true">X</span><span class="btn-label">Excel</span>
+            </button>
+            <span class="tip">Descarga los datos de la(s) serie(s) seleccionada(s) en formato Excel.</span>
+        </span><span class="pipe">|</span>
+
+
+            <span class="control-tooltip">
+                <button type="button" onclick="GetFavoritos()" class="cuadro-control-button" aria-label="Compartir">
+                    <i class="fas fa-link"></i><span class="btn-label"> Compartir</span>
+                </button>
+                <span class="tip">Genera un enlace para compartir.</span>
+            </span><span class="pipe">|</span>
+
+            <span class="control-tooltip">
+                <button type="button" onclick="GetInfoCuadro()" class="cuadro-control-button" aria-label="Metadatos">
+                    <i class="fas fa-info-circle"></i><span class="btn-label"> Metadatos</span>
+                </button>
+                <span class="tip">Revisa la informaci&#243;n descriptiva del cuadro.</span>
+            </span>
+
+    </div>
+</div>
+
+
+            <div class="container-fluid-no">
+                <table id="grilla"
+                       data-pagination="true"
+                       data-locale="es-CL"
+                       data-only-info-pagination="false"
+                       data-pagination-pre-text="Anterior"
+                       data-pagination-next-text="Siguiente"
+                       data-pagination-loop="false"
+                       data-show-extended-pagination="false"
+                       data-page-size="15"
+                       data-fixed-columns="true"
+                       data-fixed-number="2"
+                       class="table table-striped table-sm tableGrid "
+                       style="margin-top:10px">
+                    <thead>
+                        <tr>
+                            <th class="thData nw ac th-select-all">
+                                <input type="checkbox" id="chkGridAll" class="chkGridAll" aria-label="Seleccionar todas las series del cuadro" />
+                            </th>
+                            <th class="thData al" data-width="250">Serie</th>
+                        </tr>
+
+                    </thead>
+                    <tbody id="tbodyGrid">
+
+
+                                <tr data-grid-row="0">
+                                    <td class="nw ac">
+                                        <input type="checkbox" class="chkGrid"
+                                               data-index="0"
+                                               data-cuadro="ED_TD_M"
+                                               data-name="Ocupados serie original (promedios m&#243;viles trimestrales, miles de personas)"
+                                               data-nameeng="Employed original series (quarterly moving averages, in thousands of people)"
+                                               data-header="F049.OCU.PMT.INE1.01.M"
+                                               data-frecuencia=""
+                                               data-calc="NONE"
+                                               data-key="F049"
+                                               data-serie="F049.OCU.PMT.INE1.01.M"
+                                               data-observed="AVERAGED"
+                                               data-decimales="1"
+                                               data-firstobs=""
+                                               data-lastobs=""
+                                               value="false" />
+                                    </td>
+                                    <td>
+                                            <span class="sname"><a class="cuadro-series-link" href="/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TD_M?idSerie=F049.OCU.PMT.INE1.01.M&amp;cbFrecuencia=MONTHLY&amp;cbCalculo=NONE" target="_blank" rel="noopener noreferrer">Ocupados serie original (promedios móviles trimestrales, miles de personas)</a></span>
+                                    </td>
+                                </tr>
+                                <tr data-grid-row="1">
+                                    <td class="nw ac">
+                                        <input type="checkbox" class="chkGrid"
+                                               data-index="1"
+                                               data-cuadro="ED_TD_M"
+                                               data-name="Ocupados serie desestacionalizada (promedios m&#243;viles trimestrales, miles de personas)"
+                                               data-nameeng="Employed seasonally adjusted series (quarterly moving averages, in thousands of people)"
+                                               data-header="F049.OCU.PMD.INE1.01.M"
+                                               data-frecuencia=""
+                                               data-calc="NONE"
+                                               data-key="F049"
+                                               data-serie="F049.OCU.PMD.INE1.01.M"
+                                               data-observed="AVERAGED"
+                                               data-decimales="1"
+                                               data-firstobs=""
+                                               data-lastobs=""
+                                               value="false" />
+                                    </td>
+                                    <td>
+                                            <span class="sname"><a class="cuadro-series-link" href="/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TD_M?idSerie=F049.OCU.PMD.INE1.01.M&amp;cbFrecuencia=MONTHLY&amp;cbCalculo=NONE" target="_blank" rel="noopener noreferrer">Ocupados serie desestacionalizada (promedios móviles trimestrales, miles de personas)</a></span>
+                                    </td>
+                                </tr>
+                                <tr data-grid-row="2">
+                                    <td class="nw ac">
+                                        <input type="checkbox" class="chkGrid"
+                                               data-index="2"
+                                               data-cuadro="ED_TD_M"
+                                               data-name="Tasa de desocupaci&#243;n serie original (porcentaje)"
+                                               data-nameeng="Unemployment rate original series (percentage)"
+                                               data-header="F049.DES.TAS.INE1.10.M"
+                                               data-frecuencia=""
+                                               data-calc="NONE"
+                                               data-key="F049"
+                                               data-serie="F049.DES.TAS.INE1.10.M"
+                                               data-observed="AVERAGED"
+                                               data-decimales="1"
+                                               data-firstobs=""
+                                               data-lastobs=""
+                                               value="false" />
+                                    </td>
+                                    <td>
+                                            <span class="sname"><a class="cuadro-series-link" href="/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TD_M?idSerie=F049.DES.TAS.INE1.10.M&amp;cbFrecuencia=MONTHLY&amp;cbCalculo=NONE" target="_blank" rel="noopener noreferrer">Tasa de desocupación serie original (porcentaje)</a></span>
+                                    </td>
+                                </tr>
+                                <tr data-grid-row="3">
+                                    <td class="nw ac">
+                                        <input type="checkbox" class="chkGrid"
+                                               data-index="3"
+                                               data-cuadro="ED_TD_M"
+                                               data-name="Tasa de desocupaci&#243;n serie desestacionalizada (porcentaje)"
+                                               data-nameeng="Unemployment rate seasonally adjusted series (percentage)"
+                                               data-header="F049.DES.TAD.INE1.01.M"
+                                               data-frecuencia=""
+                                               data-calc="NONE"
+                                               data-key="F049"
+                                               data-serie="F049.DES.TAD.INE1.01.M"
+                                               data-observed="AVERAGED"
+                                               data-decimales="1"
+                                               data-firstobs=""
+                                               data-lastobs=""
+                                               value="false" />
+                                    </td>
+                                    <td>
+                                            <span class="sname"><a class="cuadro-series-link" href="/Siete/ES/Siete/Cuadro/CAP_EMP_REM_DEM/MN_EMP_REM_DEM13/ED_TD_M?idSerie=F049.DES.TAD.INE1.01.M&amp;cbFrecuencia=MONTHLY&amp;cbCalculo=NONE" target="_blank" rel="noopener noreferrer">Tasa de desocupación serie desestacionalizada (porcentaje)</a></span>
+                                    </td>
+                                </tr>
+
+                    </tbody>
+
+                </table>
+
+                <script>
+                    var cuadroSeriesMeta = [{"serie_id":"F049.OCU.PMT.INE1.01.M","header_id":"F049.OCU.PMT.INE1.01.M","name":"Ocupados serie original (promedios móviles trimestrales, miles de personas)","nameEng":"Employed original series (quarterly moving averages, in thousands of people)","calculo":"NONE","frecuencia":"","key":"F049","observed":"AVERAGED","decimales":1,"index":0},{"serie_id":"F049.OCU.PMD.INE1.01.M","header_id":"F049.OCU.PMD.INE1.01.M","name":"Ocupados serie desestacionalizada (promedios móviles trimestrales, miles de personas)","nameEng":"Employed seasonally adjusted series (quarterly moving averages, in thousands of people)","calculo":"NONE","frecuencia":"","key":"F049","observed":"AVERAGED","decimales":1,"index":1},{"serie_id":"F049.DES.TAS.INE1.10.M","header_id":"F049.DES.TAS.INE1.10.M","name":"Tasa de desocupación serie original (porcentaje)","nameEng":"Unemployment rate original series (percentage)","calculo":"NONE","frecuencia":"","key":"F049","observed":"AVERAGED","decimales":1,"index":2},{"serie_id":"F049.DES.TAD.INE1.01.M","header_id":"F049.DES.TAD.INE1.01.M","name":"Tasa de desocupación serie desestacionalizada (porcentaje)","nameEng":"Unemployment rate seasonally adjusted series (percentage)","calculo":"NONE","frecuencia":"","key":"F049","observed":"AVERAGED","decimales":1,"index":3}];
+                </script>
+            </div>
+
+
+
+        </fieldset>
+
+                <div class="alert alert-info mb-0" role="alert">
+                    <i class="iconBase iconNotes cursorp x-title-t" style="color:#182d4e;"></i> Notas
+
+                        <p class="mb-1">NC: No corresponde cálculo dado que uno de los valores para la determinación de la variación, es negativa.</p>
+                </div>
+
+    </div>
+
+</div>
+
+<script type="text/javascript">
+    function RemoveBasketExecute() {
+
+        var params = {
+            __RequestVerificationToken: getVToken(),
+            action: "RemoveBasketExecute"
+        };
+
+        var before = function () { }
+
+        var callback = function () {
+
+            CloseDialog();
+            SelfRedirect();
+        }
+
+        xJsonObj("/Siete/ES/Siete/ActionSiete", params, before, callback);
+    }
+</script>
+
+<!-- Modal -->
+<div class="modal fade" id="modalDeleteBasket" tabindex="-1" role="dialog" aria-labelledby="lblmodalDeleteBasket" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-error">
+                <h5 class="modal-title" id="lblmodalDeleteBasket">Eliminar canasta</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="msgDeleteBasket" class=""></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" onclick="RemoveBasketExecute()">Aceptar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function ExecuteExportExcel() {
+
+        if ($(".radioExport:checked").length == 0) {
+            showBlockUIError("Debe seleccionar una opción");
+            return false;
+        }
+
+        var IsVertical = $("#radioExportV").is(":checked");
+
+        var IsFullSeries = $("#checkExportFull").is(":checked");
+
+        $("#IsVertical").val(IsVertical);
+        $("#IsFullSeries").val(IsFullSeries);
+
+        var cuadro = GetStore("ED_TD_M", { cuadro_id: 0, items: [] });
+        var seriesStr = JSON.stringify(cuadro.items);
+
+        $("#Export_SeriesText").val(seriesStr);
+
+        $("#Export_FechaInicio").val($("#cbFechaInicio").val() || "");
+        $("#Export_FechaDiaria").val($("#cbFechaDiaria").val() || "");
+        $("#Export_FechaTermino").val($("#cbFechaTermino").val() || "");
+
+        $("#SoloSeries").val('N');
+
+        CloseDialog();
+
+        $("#frmExportExcel").submit();
+
+    }
+
+</script>
+
+<div class="modal fade" id="modalExport" tabindex="-1" role="dialog" aria-labelledby="lblmodalExport" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-primary">
+                <h5 class="modal-title" id="lblmodalExport">Base de Datos Estad&#237;sticos - Exportar serie(s) a excel</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="">
+
+                <fieldset class="x-fieldset">
+                    <legend class="bold">Exportar a Excel</legend>
+
+
+
+                    <div class="form-check" style=visibility:visible;>
+                        <input class="form-check-input radioExport"  type="radio" name="radioExport" id="radioExportH" value="true">
+                        <label class="form-check-label" for="radioExportH">Horizontal</label>
+                    </div>
+                    <div class="form-check" style=visibility:visible;>
+                        <input class="form-check-input radioExport"  type="radio" name="radioExport" id="radioExportV" value="true">
+                        <label class="form-check-label" for="radioExportV">Vertical</label>
+                    </div>
+                    <div class="form-check" style=visibility:hidden;height:0px;>
+                        <input class="form-check-input radioExport"  type="radio" name="checkExport" id="checkExportOneYear" value="true">
+                        <label class="form-check-label" for="checkExport">A&#241;o seleccionado</label>
+                    </div>
+                    <div class="form-check" style=visibility:hidden;height:0px;>
+                        <input class="form-check-input radioExport" type="radio" name="checkExport" id="checkExportFull" value="true">
+                        <label class="form-check-label" for="checkExport">Todos los a&#241;os (M&#225;x. 25 series)</label>
+                    </div>
+
+                </fieldset>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" onclick="ExecuteExportExcel();">Aceptar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form id="frmExportExcel" action="/Siete/ES/Siete/DownloadExcel" method="post" target="_blank">
+    <input name="__RequestVerificationToken" type="hidden" value="qYu3A_-MOr2M7i37EIaNBHtccOZDtgu5--nD-CmI0iIWsJNeH2LaqDkMIeSFC0hmZ1fcaXZg4X5ire8ONrhSPqDOU7Y1" />
+    <input type="hidden" id="IsVertical" name="IsVertical" value="false" />
+    <input type="hidden" id="IsFullSeries" name="IsFullSeries" value="false" />
+    <input type="hidden" id="codCuadro" name="codCuadro" value="ED_TD_M" />
+    <input type="hidden" id="Export_SeriesText" name="Series" value="" />
+    <input type="hidden" id="Export_frecuencia" name="frecuencia" value="MONTHLY" />
+    <input type="hidden" id="Export_calculo" name="calculo" value="NONE" />
+    <input type="hidden" id="Export_FechaInicio" name="fechaInicio" value="" />
+    <input type="hidden" id="Export_FechaDiaria" name="fechaDiaria" value="" />
+    <input type="hidden" id="Export_FechaTermino" name="fechaTermino" value="" />
+    <input type="hidden" id="SoloSeries" name="SoloSeries" value="" />
+</form>
+
+
+
+
+
+<script>
+
+
+        function GetFileIQY() {
+
+            $('#modalAddIn').modal('toggle');
+
+            var cuadro = GetStore("ED_TD_M", { cuadro_id: 0, items: [] });
+
+            var params = {
+            __RequestVerificationToken: getVToken(),
+                Series: JSON.stringify(cuadro.items),
+                idCuadro: "ED_TD_M",
+                action: "ValidateIQY"
+            };
+
+            var callback = function () {
+
+                if (xJSONResult.result != parseInt("1")) {
+                    showBlockUIError(xJSONResult.message);
+                    return false;
+                }
+
+                var decimales = $("#cbCalculo option:selected").data("decimales") || 0;
+
+                $("#iqyNumDecimales").val(decimales);
+                $("#iqySeries").val(JSON.stringify(cuadro.items));
+
+                $("#frmIQY").submit();
+            }
+
+            $("#btnIQYContinue").off();
+            $("#btnIQYContinue").on("click", function () {
+                xJsonObj("/Siete/ES/Siete/ActionSiete", params, function () { }, callback);
+            })
+
+            $("#btnIQYInstructions").on("click", function () {
+                $('#modalAddInHelp').modal('toggle');
+            })
+
+        }
+
+        
+
+</script>
+
+<div class="modal fade" id="modalAddIn" tabindex="-1" role="dialog" aria-labelledby="lblmodalAddIn" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-primary">
+                <h5 class="modal-title" id="lblmodalAddIn">Mi BDE</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="">
+
+                <fieldset class="x-fieldset">
+                    <legend class="bold">Informaci&#243;n</legend>
+
+                    <p>Para poder utilizar "Mi BDE", debe instalar un complemento Add-In para Excel.</p>
+
+                    <p class="ac">
+                        Si usted ya lo instal&#243; en su equipo, presione:
+                        <button type="button" style="margin-top: 4px !important;" 
+                                id="btnIQYContinue" class="db btn btn-primary btn-sm col-8 ma">
+                            Continuar
+                        </button>
+                    </p>
+
+                    <p class="ac">
+                        Para instalar complemento Add-In presione::
+                        <button type="button" style="margin-top: 4px !important;"
+                                id="btnIQYInstructions" class="db btn btn-primary btn-sm col-8 ma">
+                            Instrucciones y Descarga
+                        </button>
+                    </p>
+
+                    <p style="font-size: .6rem;margin-bottom: 3px;margin-top: 24px;">Para mayor informaci&#243;n sobre complementos de Office consulte en el siguiente enlace: <br /> <a href="https://docs.microsoft.com/es-es/office/dev/add-ins/">https://docs.microsoft.com/es-es/office/dev/add-ins/</a></p>
+
+                </fieldset>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalAddInHelp" tabindex="-1" role="dialog" aria-labelledby="lblmodalAddInHelp" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-primary">
+                <h5 class="modal-title" id="lblmodalAddInHelp">Instrucciones para instalación de Excel Add-In</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="">
+
+
+                <ol>
+                    <li>
+                        Presione el botón para Descargar archivo Add-In Excel.
+                        <a style="margin-top: 4px !important;margin-bottom: 5px;" id="" class="db btn btn-primary btn-sm col-6 " href="https://si3.bcentral.cl/estadisticas/principal1/aplicaciones/MiBDEExcelAddIn/Add.In.Setup.msi">
+                            Descarga
+                        </a>
+
+                    </li>
+                    <li style="margin-top: 5px;">
+                        Descargar el archivo "Add.In.Setup.msi".  Seleccionar Abrir. 
+                        <p><img src="/Siete/Includes/img/help-addin/1.png" class="img-fluid" alt="" style="margin-top: 5px;margin-bottom: 5px;"></p>
+                    </li>
+                    <li style="margin-top: 5px;margin-bottom: 5px;">
+                        En la ventana del instalador (WIzard), seguir instrucciones por defecto para instalar.
+                        <p><img src="/Siete/Includes/img/help-addin/2.png" class="img-fluid" style="border: solid;max-width: 75%;margin-top: 5px;margin-bottom: 5px;" alt=""></p>
+                    </li>
+                    
+                    <li style="margin-top: 5px;">
+                        La próxima vez que inicie Microsoft® Excel®, se mostrará la pestaña "BCCh" como se indica en el siguiente ejemplo:
+                        <p><img src="/Siete/Includes/img/help-addin/4.png" class="img-fluid" alt="" style="margin-top: 5px;margin-bottom: 5px;"></p>
+                    </li>
+                    <li>
+                        Ingrese  Año Inicial y Final en las celdas correpondientes de la hoja y dentro de la pestaña "BCCh" podrá utilizar la funcionalidad Mi BDE presionando botón OBTENER DATOS.
+                        <p><img src="/Siete/Includes/img/help-addin/5.png" class="img-fluid" alt="" style="margin-top: 5px;margin-bottom: 5px;"></p>
+                    </li>
+                </ol>
+
+                <p style="font-size: .6rem;margin-bottom: 3px;margin-top: 24px;" class="ac">
+                    Para mayor información sobre agregar o quitar complementos Office consulte en el siguiente enlace:
+                    <br /> <a target="_blank" href="https://support.microsoft.com/es-es/office/agregar-o-quitar-complementos-en-excel-0af570c4-5cf3-4fa9-9b88-403625a0b460">https://support.microsoft.com/es-es/office/agregar-o-quitar-complementos-en-excel</a>
+                </p>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Continuar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <form id="frmIQY" method="post" action="/Siete/ES/Siete/DownloadIQY" target="_blank">
+        <input name="__RequestVerificationToken" type="hidden" value="qOUakTZZQ6KCGgLq9KKde5PgFqzsWMxvZnNjGfZ3_6rqZaeIqOXAoJu09LRV1KHg_PuTfHJv4dyXCFqHs4PPd8O8dEo1" />
+
+        <input type="hidden" name="frecuencia" id="frecuencia_cua" value="MONTHLY" />
+        <input type="hidden" name="calculo" id="calculo_cua" value="NONE" />
+        <input type="hidden" name="idCuadro" value="ED_TD_M" />
+        <input type="hidden" name="fechaBase" value="01-01-2017" />
+        <input type="hidden" name="numDecimales" id="iqyNumDecimales" value="" />
+        <input type="hidden" name="Series" id="iqySeries" value="" />
+
+    </form>
+
+
+
+
+
+
+
+<script type="text/javascript">
+    ; (function ($) {
+        $(function () {
+
+            SetResize();
+
+            $.fn.hasScrollBar = function () {
+                return this.get(0).scrollHeight > this.height();
+            }
+
+            var IsMobile = "False".bool();
+
+            $(window).on("orientationchange", function () {
+
+                if (IsMobile) {
+                    setTimeout(function () {
+                        SetResize();
+                    }, 300);
+                }
+
+            });
+
+        });
+    })(jQuery);
+</script>
+
+
+    </main>
+
+    <script>
+        Config.IsIPAD = "False".bool()
+    </script>
+
+    
+
+
+<div class="layout-footer" role="contentinfo">
+    <div class="layout-modern-shell layout-footer__inner">
+        <div class="layout-footer__brand">
+            <a class="layout-footer__logo-link" href="https://www.bcentral.cl/es">
+                <img class="layout-footer__logo-link" src="/Siete/Includes/css/images/layout_set_logo_2.png" />
+            </a>
+            <div class="layout-footer__social" aria-label="Redes sociales">
+                <a class="layout-footer__social-link" href="https://x.com/bcch_stat?s=21" target="_blank" rel="noopener noreferrer" aria-label="X- Estad&#237;sticas BCCh" onclick="javascript:marcaje_google_analytics(this, 'FOOT-X- Estad&#237;sticas BCCh', 'clic link')">
+                    <svg class="layout-footer__social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path fill="currentColor" d="M18.9 2h3.3l-7.2 8.2L23.5 22h-6.6l-5.2-6.8L5.8 22H2.5l7.7-8.8L2 2h6.8l4.7 6.2L18.9 2Zm-1.2 17.9h1.8L7.8 4H5.9l11.8 15.9Z" />
+                    </svg>
+                </a>
+                <a class="layout-footer__social-link" href="https://www.instagram.com/bcch_stat/" target="_blank" rel="noopener noreferrer" aria-label="Instagram - Estad&#237;sticas BCCh" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Instagram - Estad&#237;sticas BCCh', 'clic link')">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                </a>
+                <a class="layout-footer__social-link" href="https://www.linkedin.com/showcase/estadisticas-banco-central-de-chile/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn - Estad&#237;sticas BCCh" onclick="javascript:marcaje_google_analytics(this, 'FOOT-LinkedIn - Estad&#237;sticas BCCh', 'clic link')">
+                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+
+            <nav class="layout-footer__column" aria-label="Enlaces de Inter&#233;s">
+                <h3 class="layout-footer__title">Enlaces de Inter&#233;s</h3>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/Busqueda_ES.html" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Principales Estad&#237;sticas A-Z', 'clic link')">Principales Estad&#237;sticas A-Z</a>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Indicadores Diarios', 'clic link')">Indicadores Diarios</a>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/InformativoDiario/Informativo/Home" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Informativo Diario de Operaciones Financieras', 'clic link')">Informativo Diario de Operaciones Financieras</a>
+                        <a class="layout-footer__link" href="https://www.bcentral.cl/areas/estadisticas/comercio-exterior-de-bienes/monitor-comercio-exterior" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Monitor de Comercio Exterior', 'clic link')">Monitor de Comercio Exterior</a>
+                        <a class="layout-footer__link" href="https://www.siid.cl/web/siid" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Repositorio de Derivados (SIID-TR)', 'clic link')">Repositorio de Derivados (SIID-TR)</a>
+            </nav>
+            <nav class="layout-footer__column" aria-label="Herramientas">
+                <h3 class="layout-footer__title">Herramientas</h3>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/Siete/es/Siete/API?respuesta=" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-API BDE', 'clic link')">API BDE</a>
+                        <a class="layout-footer__link" href="https://www.bcentral.cl/web/banco-central/calendario-estadistico" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Calendario estad&#237;stico', 'clic link')">Calendario estad&#237;stico</a>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/index.html" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Glosario Econ&#243;mico Financiero', 'clic link')">Glosario Econ&#243;mico Financiero</a>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/Metodolog_BDE.html" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Metodolog&#237;as', 'clic link')">Metodolog&#237;as</a>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/SetGraficos" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Set de gr&#225;ficos', 'clic link')">Set de gr&#225;ficos</a>
+            </nav>
+            <nav class="layout-footer__column" aria-label="Aplicaciones M&#243;viles">
+                <h3 class="layout-footer__title">Aplicaciones M&#243;viles</h3>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/app_regional.html" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-App Regional', 'clic link')">App Regional</a>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/BDE_movil.html" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-BDE M&#243;vil', 'clic link')">BDE M&#243;vil</a>
+            </nav>
+            <nav class="layout-footer__column" aria-label="Ayuda">
+                <h3 class="layout-footer__title">Ayuda</h3>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/estadisticas/Principal1/Web_Services/terminos_condiciones.html" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Condiciones de uso BDE', 'clic link')">Condiciones de uso BDE</a>
+                        <a class="layout-footer__link" href="https://www.bcentral.cl/contacto-central" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Cont&#225;ctenos', 'clic link')">Cont&#225;ctenos</a>
+                        <a class="layout-footer__link" href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/index_faq.html" target="_blank" rel="noopener noreferrer" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Preguntas frecuentes', 'clic link')">Preguntas frecuentes</a>
+            </nav>
+    </div>
+
+    <div class="layout-footer__pattern" aria-hidden="true"></div>
+</div>
+
+
+    
+    <!--<footer id="footer" class="footer" style="">
+
+        <div class="container-corp position-relative">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 col-12">
+                        <div class="footer-section">
+                            <ul class="footer-links">
+
+                                <li class="footer-item">
+                                    <a title="Central en tu Vida" class="footer-link iconoExterno " href="https://www.centralentuvida.cl/" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Central en tu Vida', 'clic link')">Central en tu Vida</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Billetes y Monedas" class="footer-link iconoExterno " href="https://www.billetesymonedas.cl/" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Central en tu Vida', 'clic link')">Billetes y Monedas</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Museo Numism&#225;tico" class="footer-link iconoExterno " href="https://www.museobancocentral.cl/" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Central en tu Vida', 'clic link')">Museo Numism&#225;tico</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Base de Datos Estad&#237;sticos" class="footer-link iconoExterno " href="https://si3.bcentral.cl/siete" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Central en tu Vida', 'clic link')">Base de Datos Estad&#237;sticos</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Biblioteca" class="footer-link iconoExterno " href="https://portalbiblioteca.bcentral.cl/" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Central en tu Vida', 'clic link')">Biblioteca</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Repositorio Digital" class="footer-link iconoExterno " href="https://repositoriodigital.bcentral.cl/" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Central en tu Vida', 'clic link')">Repositorio Digital</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Glosario" class="footer-link iconoExterno " href="https://si3.bcentral.cl/estadisticas/Principal1/enlaces/aplicaciones/index.html" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Central en tu Vida', 'clic link')">Glosario</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-12">
+                        <div class="footer-section">
+                            <ul class="footer-links">
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Oportunidades de Trabajo" class="footer-link  " href="https://www.bcentral.cl/web/banco-central/el-banco/trabaja-en-el-bc/oportunidades-de-trabajo" target="_self" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Oportunidades de Trabajo', 'clic link')">Oportunidades de Trabajo</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Transparencia Activa" class="footer-link  " href="https://www.bcentral.cl/web/banco-central/el-banco/transparencia/transparencia-activa" target="_self" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Oportunidades de Trabajo', 'clic link')">Transparencia Activa</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Acceso a la Informaci&#243;n" class="footer-link  " href="https://www.bcentral.cl/web/banco-central/el-banco/transparencia/acceso-a-la-informacion" target="_self" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Oportunidades de Trabajo', 'clic link')">Acceso a la Informaci&#243;n</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Ley de Lobby" class="footer-link  " href="https://www.bcentral.cl/web/banco-central/ley-del-lobby" target="_self" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Oportunidades de Trabajo', 'clic link')">Ley de Lobby</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Ley Org&#225;nica Constitucional" class="footer-link iconoExterno " href="https://www.leychile.cl/Navegar?idNorma=30216" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Oportunidades de Trabajo', 'clic link')">Ley Org&#225;nica Constitucional</a>
+                                </li>
+
+
+
+
+                                <li class="footer-item">
+                                    <a title="Estrategia Nacional ALA/CFT" class="footer-link iconoExterno " href="https://www.estrategiaantilavado.cl/" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Oportunidades de Trabajo', 'clic link')">Estrategia Nacional ALA/CFT</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-12">
+                        <div class="footer-section">
+                            <ul class="footer-links">
+
+                                <li class="footer-item">
+                                    <a title="Cont&#225;ctenos" class="footer-link  " href="https://www.bcentral.cl/contacto-central" target="_self" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Contacto', 'clic link')">Cont&#225;ctenos</a>
+                                </li>
+
+                                <li class="footer-item">
+                                    <a title="Preguntas Frecuentes" class="footer-link  " href="https://www.bcentral.cl/web/banco-central/preguntas-frecuentes" target="_self" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Contacto', 'clic link')">Preguntas Frecuentes</a>
+                                </li>
+
+                                <li class="footer-item">
+                                    <a title="Cat&#225;logo de pinturas" class="footer-link iconoExterno " href="https://coleccion.bcentral.cl/web/coleccion-de-pinturas" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Contacto', 'clic link')">Cat&#225;logo de pinturas</a>
+                                </li>
+
+                                <li class="footer-item">
+                                    <a title="Recorrido virtual Edificio BCCh" class="footer-link iconoExterno " href="https://my.matterport.com/show/?m=isFyFcFnTJe" target="_blank" data-senna-off="true" onclick="javascript: marcaje_google_analytics(this, 'FOOT-Contacto', 'clic link')"
+                                        style="width: 280px;display: inline-block;">Recorrido virtual Edificio BCCh</a>
+                                </li>
+
+                                <li class="footer-item">
+                                    <a title="Recorrido virtual Museo" class="footer-link iconoExterno " href="https://www.museobancocentral.cl/tour_virtual.html" target="_blank" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Contacto', 'clic link')">Recorrido virtual Museo</a>
+                                </li>
+
+                                <li class="footer-item">
+                                    <a title="Suscripci&#243;n" class="footer-link  " href="https://www.bcentral.cl/web/banco-central/suscripcion" target="_self" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Contacto', 'clic link')">Suscripci&#243;n</a>
+                                </li>
+
+                                <li class="footer-item">
+                                    <a title="Condiciones de uso" class="footer-link  " href="https://www.bcentral.cl/web/banco-central/condiciones-de-uso" target="_self" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Contacto', 'clic link')">Condiciones de uso</a>
+                                </li>
+
+                                <li class="footer-item">
+                                    <a title="Mapa web" class="footer-link  " href="https://www.bcentral.cl/web/banco-central/mapa-web" target="_self" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Contacto', 'clic link')">Mapa web</a>
+                                </li>
+
+                                <li class="footer-item">
+                                    <a title="Transmisi&#243;n en vivo" class="footer-link iconoExterno " href="https://www.youtube.com/watch?v=uXVmVXBtSiM" target="_self" data-senna-off="true" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Contacto', 'clic link')">Transmisi&#243;n en vivo</a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-12">
+                        <div class="footer-rrss ac">
+                            <ul style="width: 340px;">
+
+                                <li class="social-item">
+                                    <a class="social-link iconoExterno" href="https://www.youtube.com/user/BancoCentralChile" target="_blank" data-senna-off="true" title="Youtube" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Youtube', 'clic link')">
+                                        <img alt="Youtube" disablewebedit="True" src="~/Includes/css/images/youtube.png">
+                                    </a>
+                                </li>
+
+                                <li class="social-item">
+                                    <a class="social-link iconoExterno" href="https://www.flickr.com/photos/bancocentraldechile/" target="_blank" data-senna-off="true" title="Flickr" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Youtube', 'clic link')">
+                                        <img alt="Flickr" disablewebedit="True" src="~/Includes/css/images/flickr.png">
+                                    </a>
+                                </li>
+
+                                <li class="social-item">
+                                    <a class="social-link iconoExterno" href="https://twitter.com/bcentralchile" target="_blank" data-senna-off="true" title="Twitter" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Youtube', 'clic link')">
+                                        <img alt="Twitter" disablewebedit="True" src="~/Includes/css/images/twitter.png">
+                                    </a>
+                                </li>
+
+                                <li class="social-item">
+                                    <a class="social-link iconoExterno" href="https://www.instagram.com/bancocentralchile/" target="_blank" data-senna-off="true" title="Instagram" onclick="javascript:marcaje_google_analytics(this, 'FOOT-Youtube', 'clic link')">
+                                        <img alt="Instagram" disablewebedit="True" src="~/Includes/css/images/instagram.png" />
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>-->
+    
+    
+
+    
+
+    <!--<div class="mb-3 mt-8">
+        <a class="footer-logo db" onclick="">
+            <img alt="Banco Central de Chile" class="visible-desk" src="~/Includes/css/images/logoFooter.png" style="height: 87px;">
+        </a>-->
+    
+    
+    <!--</div>
+
+                <div class="col-12">
+                    <span class="db ar" style="font-size: .55rem;text-align: right;color: #7d7c7c;">v1.0.2.0</span>
+                </div>
+
+            </div>
+        </div>
+    </div>-->
+    
+    <!--</footer>-->
+
+<script type="text/javascript">
+
+        ; (function ($) {
+            $(function () {
+
+                callMenuButton();
+                fullHeight();
+                KeepAlive();
+
+                moment.locale(Config.lngDate);
+
+                SetLogo();
+
+                $(window).resize(function () {
+                    SetLogo();
+                });
+
+            });
+        })(jQuery);
+
+        function SetLogo() {
+
+            var width = $(".wrapper").width();
+
+
+            if (!$(".navbar-collapse").hasClass("show")) {
+
+                if (width >= 975) {
+
+                    $(".logoMovil").hide();
+                } else {
+                    $(".logoMovil").show();
+                }
+            }
+
+            if ($(".wrapper").length == 0) {
+                width = $(".container-fluid").width();
+
+                if (width >= 975 || $(".navbar-brand img").is(":visible")) {
+
+                    $(".logoMovil").hide();
+                } else {
+                    $(".logoMovil").show();
+                }
+            }
+
+            if (width < 510) {
+                $(".logoMovil").css("top", "44px");
+            } else {
+                $(".logoMovil").css("top", "24px");
+            }
+        }
+
+        function ChangeLang() {
+            var appBase = '/Siete'.replace(/\/$/, '');
+            var path = window.location.pathname;
+            var rest = path;
+            if (appBase && path.toLowerCase().indexOf(appBase.toLowerCase()) === 0) {
+                rest = path.substring(appBase.length) || '/';
+            }
+            var match = rest.match(/^\/(es|en)(\/|$)/i);
+            var target = match && match[1].toLowerCase() === "es" ? "EN" : "ES";
+            var newRest = match
+                ? rest.replace(/^\/(es|en)/i, "/" + target)
+                : "/" + target + (rest === '/' ? '' : rest);
+
+            LinkRedirect(appBase + newRest + window.location.search + window.location.hash);
+        }
+
+        function validateSearch() {
+
+            var criterio = $.trim($("#criterio").val());
+
+            if (criterio == "") {
+                showBlockUIError("Debe ingresar un criterio de búsqueda");
+                return false;
+            } else {
+                //console.log("ok");
+                return true;
+            }
+        }
+
+        function GetContacto() {
+
+            var opt = {
+                title: "Cont&#225;ctenos",
+                url: "/Siete/ES/Main/GetContacto",
+                params: {
+                    __RequestVerificationToken: getVToken()
+                },
+                size: "modal-lg",
+                callback: function () {
+
+                }
+            }
+
+            GetModalContent(opt);
+        }
+
+        function GetMisEstadisticas() {
+
+            var opt = {
+                title: "Mis Estad&#237;sticas",
+                url: "/Siete/ES/Main/GetMisEstadisticas",
+                params: {
+                    __RequestVerificationToken: getVToken()
+                },
+                size: "modal-lg",
+                callback: function () {
+
+                }
+            }
+
+            GetModalContent(opt);
+        }
+
+
+        function KeepAlive() {
+
+            var time_out = parseInt("180000");
+            setInterval('GetKeepAlive()', time_out);
+
+        }
+
+        function GetKeepAlive() {
+            var params = {
+                __RequestVerificationToken: getVToken(),
+                action: "KeepAlive"
+            };
+
+            var before = function () { }
+
+            var callback = function () { }
+
+            xJsonObj("/Siete/ES/Siete/ActionSiete", params, before, callback);
+        }
+
+</script>
+
+    <script>
+
+    function buscar_cross_browser(e) {
+        var texto_a_buscar = '';
+        //texto_a_buscar = document.form1.txtBoxBuscador.value; // PRUEBAS 29-Jun-2011
+        texto_a_buscar = document.getElementById("criterio").value;
+
+        texto_a_buscar = trim(texto_a_buscar);
+
+        var tecla = (document.all) ? e.keyCode : e.which;
+        //alert('tecla: ' + tecla);
+
+        if (IsCaracterEspecial(tecla)) {
+            return false;
+        }
+
+        else if (tecla == 13) {
+            if (texto_a_buscar.length > 0 && texto_a_buscar.length < 255) {
+                // Texto es igual a blanco o texto Mayor a 255
+                if ("yes" == "yes")
+                {
+                    link_ir();
+                }
+                else
+                {
+                    $('#frmBusca').submit();
+                }
+
+            }
+            return false;
+        }
+        return true;
+    }
+
+    function IsCaracterEspecial(tecla) {
+        // Función qie devuelve un true en caso que el caracter ingresado por teclado
+        //  sea un caracter especial, caso contrario devuelve un false
+        // La lista de caracteres válidos es la siguiente:
+        if ((tecla >= "a".charCodeAt(0) && tecla <= "z".charCodeAt(0))
+            || (tecla >= "A".charCodeAt(0) && tecla <= "Z".charCodeAt(0))
+            || (tecla >= "0".charCodeAt(0) && tecla <= "9".charCodeAt(0))
+            || (tecla == " ".charCodeAt(0))
+            || (tecla == 225)
+            || (tecla == 233)
+            || (tecla == 237)
+            || (tecla == 243)
+            || (tecla == 250)
+            || (tecla == 241)
+            // Todas las vocales en mayúsculas y con acento + Ñ
+            || (tecla == 193)
+            || (tecla == 201)
+            || (tecla == 205)
+            || (tecla == 211)
+            || (tecla == 218)
+            || (tecla == 209)
+            || (tecla == 13)
+            // Se acepta el punto en el buscador por texto libre como tmb
+            // en el que busca por código de serie
+            // 19-Ago-2010 Por FSánchez
+            || (tecla == 46)
+        ) {
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+
+    // Descripción: Función que elimina espacios en blanco
+    function trim(texto) {
+        return texto.replace(/^\s+/g, '').replace(/\s+$/g, '')
+    }
+
+    </script>
+
+
+
+    
+    <script type="text/javascript">
+    function link_ir() {
+
+        var idioma = "";
+
+        var IsEnglish = "False";
+
+        //alert("False");
+        //alert("es-CL");
+
+        if (IsEnglish.toLocaleLowerCase() === "true") {
+            idioma = "&Idioma=EN";
+        }
+        else
+        {
+            idioma = "&Idioma=ES";
+        }
+
+        //var valor_option = document.getElementById("option_order").value;
+        var link = "https://si3.bcentral.cl/Search/Buscar/Index/?st=" + document.getElementById('criterio').value + idioma; // + valor_option;
+
+        console.log(link);
+
+        //window.location.href = link;
+        window.open(link, '_blank');
+    }
+    </script>
+
+
+
+    <script src="/Siete/Includes/datepicker/bootstrap-datepicker.min.js"></script>
+<script src="/Siete/Includes/datepicker/bootstrap-datepicker.locales.js"></script>
+<script src="/Siete/Includes/js/highstock-v13.js"></script>
+<script src="/Siete/Includes/js/modules/exporting-v13.js"></script>
+<script src="/Siete/Includes/js/modules/accessibility-v13.js"></script>
+<script src="/Siete/Includes/js/modules/export-data-v13.js"></script>
+<script src="/Siete/Includes/js/modules/offline-exporting-v13.js"></script>
+<script src="/Siete/Includes/js/modules/series-label-v13.js"></script>
+<script src="/Siete/Includes/js/modules/pptxgen.bundle.js"></script>
+<script src="/Siete/Includes/js/export-csv.js"></script>
+<script src="/Siete/Includes/js/highcharts-ast-policy-v13.js"></script>
+
+
+    <style>
+        .logoMovil {
+            display: none;
+            position: absolute;
+            top: 24px;
+            width: auto;
+            max-height: 40px;
+            left: 12px;
+        }
+    </style>
+
+    <div class="">
+        <a href="https://si3.bcentral.cl/siete/"><img class="logoMovil" src="/Siete/Includes/css/images/layout_set_logo.png"></a>
+    </div>
+
+
+    
+
+
+<script type="text/javascript">
+
+    ; (function ($) {
+        $(function () {
+
+
+            $("#btnIngresar").on("click", GetIniciarSesion);
+            $("#btnRegistro").on("click", GetRegistrarse);
+
+        });
+    })(jQuery);
+
+
+    window.addEventListener('message', function (e) {
+
+        const data = e.data;
+
+        if (typeof data !== 'string') {
+            return;
+        }
+
+        let decoded;
+
+        try {
+            decoded = JSON.parse(data);
+        } catch {
+            return;
+        }
+
+        if (!decoded || !decoded.action) {
+            return;
+        }
+
+        if (decoded.action == 'closeDialog') {
+            DialogClose();
+        }
+
+        if (decoded.action == 'refresh') {
+            SelfRedirect();
+        }
+
+        if (decoded.action == 'modal') {
+            SetActiveModalSSO(decoded.key, decoded.user, decoded.tmp)
+        }
+
+        if (decoded.action == 'logout') {
+            LogoutSSO()
+        }
+
+        
+    });
+
+    function SetActiveModalSSO(index, user, tmp) {
+
+        DialogClose();
+
+        if (index === 1) {
+            GetIniciarSesion();
+        }
+
+        if (index === 2) {
+            GetRegistrarse();
+        }
+
+        if (index === 3) {
+            GetRecuperarPass();
+        }
+
+        if (index === 4) {
+            GetCambiaPass(user);
+        }
+    }
+
+    function GetIniciarSesion() {
+
+        DialogClose();
+        var urlLogin = "https://si3.bcentral.cl/ACuser/Account/Login/?idioma=ES&appId=cod_bde";
+
+        var $divModal = $("#modalLogin");
+
+        $divModal.modal({
+            keyboard: false,
+            backdrop: 'static'
+        })
+
+        $divModal.on('shown.bs.modal', function (e) {
+            $(this).find('iframe').attr('src', urlLogin)
+        })
+
+        $divModal.on('hidden.bs.modal', function (e) {
+            $(this).find('iframe').attr('src', "about:blank");
+        });
+    }
+
+    function GetRegistrarse() {
+
+
+        DialogClose();
+        var urlLogin = "https://si3.bcentral.cl/ACuser/Account/Registro/?idioma=ES&appId=cod_bde";
+
+        var $divModal = $("#modalRegister");
+
+        $divModal.modal({
+            keyboard: false,
+            backdrop: 'static'
+        })
+
+        $divModal.on('shown.bs.modal', function (e) {
+            $(this).find('iframe').attr('src', urlLogin);
+        })
+
+        $divModal.on('hidden.bs.modal', function (e) {
+            $(this).find('iframe').attr('src', "about:blank");
+        });
+    }
+
+    function GetRecuperarPass() {
+
+        DialogClose();
+        var urlLogin = "https://si3.bcentral.cl/ACuser/Account/Recuperar/?idioma=ES&appId=cod_bde";
+
+        var $divModal = $("#modalRecuperar");
+
+        $divModal.modal({
+            keyboard: false,
+            backdrop: 'static'
+        })
+
+        $divModal.on('shown.bs.modal', function (e) {
+            $(this).find('iframe').attr('src', urlLogin)
+        })
+
+        $divModal.on('hidden.bs.modal', function (e) {
+            $(this).find('iframe').attr('src', "about:blank");
+        });
+    }
+
+    function GetCambiaPass(user, tmp)
+    {
+        DialogClose();
+        var urlBase = "https://si3.bcentral.cl/ACuser/Account/Modificar?idioma=ES&appId=cod_bde";
+        var urlLogin = urlBase + "&userKey=" + user + "&forgot=1&tmp=0";
+
+        var $divModal = $("#modalCambiaPass");
+
+        $divModal.modal({
+            keyboard: false,
+            backdrop: 'static'
+        })
+
+        $divModal.on('shown.bs.modal', function (e) {
+            $(this).find('iframe').attr('src', urlLogin)
+        })
+
+        $divModal.on('hidden.bs.modal', function (e) {
+            $(this).find('iframe').attr('src', "about:blank");
+        });
+    }
+
+
+    function LogoutSSO() {
+
+        $.removeCookie('AccesoCentral_Token', { path: '/' });
+        $('#frmLogout').submit();
+    }
+
+</script>
+
+<style>
+
+    .frameSSO {
+        display: block;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100% !important;
+        border: 0;
+    }
+
+    .frameModificar {
+        position: relative;
+/*        top: 0;
+        left: 0;*/
+        height: 100%;
+        width: 100% !important;
+        border: 0;
+    }
+
+    .holds-the-iframe {
+        background: url(https://si3.bcentral.cl/siete//Includes/css/images/ajax-loader_2.gif) center center no-repeat;
+        min-height: 200px;
+        height: 100%;
+    }
+
+    .modal-login .modal-body {
+        position: relative;
+        overflow-y: auto;
+        height: min(400px, calc(100vh - 120px));
+    }
+
+    .modal-register .modal-body {
+        position: relative;
+        overflow-y: auto;
+        min-height: 300px;
+        height: min(calc(100vh - 120px), 670px);
+    }
+
+    .modal-recover-password .modal-body {
+        position: relative;
+        overflow-y: auto;
+        height: min(400px, calc(100vh - 120px));
+    }
+
+    .modal-change-password .modal-body {
+        position: relative;
+        overflow-y: auto;
+        min-height: 520px !important;
+        max-height: 600px !important;
+    }
+
+    @media (max-height: 400px) {
+        .modal-dialog.modal-register {
+            align-items: flex-start !important;
+            margin: 0.5rem auto;
+        }
+
+        .modal-register .modal-body {
+            height: auto !important;
+            min-height: 200px;
+        }
+    }
+</style>
+
+<div class="modal fade" id="modalLogin" tabindex="-1" role="dialog" aria-labelledby="lblmodalLogin" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-login modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-primary">
+                <h5 class="modal-title" id="lblmodalLogin">Usuario Registrado</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding:0">
+
+                <div class="holds-the-iframe">
+                    <iframe id="iframeLogin" class="frameSSO" src="" style="" frameborder="0" allowfullscreen></iframe>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="modalRegister" tabindex="-1" role="dialog" aria-labelledby="lblmodalRegister" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-register modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-primary">
+                <h5 class="modal-title" id="lblmodalRegister">Registrarse</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding:0;">
+
+                <div class="holds-the-iframe">
+                    <iframe id="iframeRegister" class="frameSSO" src="" style="" frameborder="0" allowfullscreen></iframe>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalRecuperar" tabindex="-1" role="dialog" aria-labelledby="lblmodalRecuperar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-recover-password modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-primary">
+                <h5 class="modal-title" id="lblmodalRecuperar">Recuperar Contrase&#241;a</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding:0">
+
+                <div class="holds-the-iframe">
+                    <iframe id="iframeRecuperar" class="frameSSO" src="" style="" frameborder="0" allowfullscreen></iframe>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalCambiaPass" tabindex="-1" role="dialog" aria-labelledby="lblmodalCambiaPass" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-change-password modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-primary">
+                <h5 class="modal-title" id="lblmodalCambiaPass">Cambiar Contrase&#241;a</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding:0">
+
+                <div class="holds-the-iframe">
+                    <iframe id="iframeCambiaPass" class="frameSSO" src="" style="" frameborder="0" allowfullscreen></iframe>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<form action="https://si3.bcentral.cl/ACuser/Account/Logout/" id="frmLogout" method="get">
+    <input type="hidden" name="appId" value="cod_bde" />
+    <input type="hidden" name="referer" value="https://si3.bcentral.cl/siete/ES" />
+</form>
+
+
+</body>
+
+
+</html>
+
