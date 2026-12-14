@@ -91,6 +91,28 @@ def descargar(f: dict) -> dict:
     return fila
 
 
+def descubrir(f: dict) -> list[dict]:
+    """Para entradas con `descubrir` (regex): baja la página índice y devuelve una entrada por cada enlace
+    que calce con el patrón, solo dentro de los dominios permitidos."""
+    import re
+    try:
+        r = get_seguro(f["url"])
+        html = r.content.decode("utf-8", errors="ignore") if r.status_code == 200 else ""
+    except Exception:  # noqa: BLE001
+        html = ""
+    enlaces = []
+    for h in re.findall(r'href=["\']([^"\']+)["\']', html):
+        u = urljoin(f["url"], h)
+        if re.search(f["descubrir"], u, re.I) and permitido(u) and u not in enlaces:
+            enlaces.append(u)
+    out = []
+    for u in enlaces[: f.get("max", 100)]:
+        nombre = re.sub(r"[^\w.\-]+", "_", u.rsplit("/", 1)[-1])[:120]
+        out.append({"id": f"{f['id']}:{nombre}", "paquete": f["paquete"], "url": u, "archivo": nombre,
+                    "min_bytes": f.get("min_bytes_hijos", 1000)})
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--paquete", default="")
@@ -99,11 +121,14 @@ def main() -> int:
     a = ap.parse_args()
     cfg = yaml.safe_load(MANIFIESTO.read_text(encoding="utf-8"))
     DOMINIOS.update(cfg["dominios_permitidos"])
-    fuentes = cfg["fuentes"]
     a.paquete, a.id = a.paquete.strip(), a.id.strip()
-    if a.paquete:
+    base = cfg["fuentes"]
+    if a.paquete:  # se filtra antes de descubrir enlaces, para no consultar páginas que no se pidieron
         quiere = set(a.paquete.split(","))
-        fuentes = [f for f in fuentes if f["paquete"] in quiere]
+        base = [f for f in base if f["paquete"] in quiere]
+    fuentes = []
+    for f in base:
+        fuentes.extend(descubrir(f) if f.get("descubrir") else [f])
     if a.id:
         ids = set(a.id.split(","))
         fuentes = [f for f in fuentes if f["id"] in ids]
