@@ -76,24 +76,20 @@ def main():
     print(v.tail(12).to_string()); print(cv.to_string())
 
 
-WGI = {"VoiceandAccountability": "voz_y_rendicion_de_cuentas", "Political StabilityNoViolence": "estabilidad_politica",
-       "GovernmentEffectiveness": "efectividad_del_gobierno", "RegulatoryQuality": "calidad_regulatoria",
-       "RuleofLaw": "estado_de_derecho", "ControlofCorruption": "control_de_corrupcion"}
+WGI = {"va": "voz_y_rendicion_de_cuentas", "pv": "estabilidad_politica", "ge": "efectividad_del_gobierno",
+       "rq": "calidad_regulatoria", "rl": "estado_de_derecho", "cc": "control_de_corrupcion"}
 
 
-def wgi(anios=(2012, 2022)):
-    """Percentil (0-100) de los Worldwide Governance Indicators (Banco Mundial, actualización 2023, datos 1996-2022)."""
-    filas = []
-    for hoja, nombre in WGI.items():
-        d = pd.read_excel(X.RAW / "N" / "wgidataset.xlsx", hoja, header=None)
-        anio, var = d.iloc[13], d.iloc[14]
-        for a in anios:
-            col = [j for j in range(d.shape[1]) if anio.iat[j] == a and var.iat[j] == "Rank"][0]
-            for i in range(15, len(d)):
-                if d.iat[i, 1] in COMP:
-                    filas.append((nombre, a, d.iat[i, 1], NOMBRE[d.iat[i, 1]], d.iat[i, col]))
-    t = pd.DataFrame(filas, columns=["indicador", "anio", "pais", "nombre", "percentil"])
-    t.to_csv(OUT / "N4_wgi_percentil.csv", index=False)
+def wgi(anios=(2012, 2022, 2025)):
+    """WGI revisión 2025 (Banco Mundial). Percentil calculado: % de economías con estimación menor, por dimensión y año."""
+    d = pd.read_csv("data/externo/wgi/wgi_revision2025.csv").dropna(subset=["estimacion"])
+    d["percentil"] = d.groupby(["dimension", "anio"]).estimacion.rank(method="min").sub(1).div(
+        d.groupby(["dimension", "anio"]).estimacion.transform("count") - 1).mul(100)
+    t = d[d.pais.isin(COMP) & d.anio.isin(anios)].copy()
+    t["indicador"] = t.dimension.map(WGI)
+    t["nombre"] = t.pais.map(NOMBRE)
+    t = t[["indicador", "anio", "pais", "nombre", "estimacion", "puntaje_0_100", "percentil"]].sort_values(["indicador", "anio", "pais"])
+    t.round(2).to_csv(OUT / "N4_wgi.csv", index=False)
     return t.pivot_table(index=["indicador", "anio"], columns="nombre", values="percentil")
 
 
