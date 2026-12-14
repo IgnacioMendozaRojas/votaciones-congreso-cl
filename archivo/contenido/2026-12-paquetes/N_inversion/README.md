@@ -16,4 +16,10 @@ Script: `src/congreso/paquete_n.py`. Fecha de corte: 14-dic-2026. Último trimes
 ## Huecos
 - Catastro de la Corporación de Bienes de Capital (anunciado frente a ejecutado): la página del CBC respondió 404 y el catastro puede ser de pago.
 - SEIA (proyectos ingresados y aprobados por trimestre y monto): la página de estadísticas del SEA respondió 404. Sin estas dos fuentes **no se puede separar la inversión decidida antes del cambio de gobierno**.
-- Datos incómodos del Banco Mundial (indicadores de gobernanza, WGI): la API devolvió respuestas vacías; hay que reintentar con el código de indicador actual.
+
+
+## Datos incómodos: gobernanza (`N4_wgi_percentil.csv`)
+Fuente: Banco Mundial, *Worldwide Governance Indicators*, actualización 2023 (datos hasta 2022), archivo `wgidataset.xlsx`. Percentil entre todos los países (0 a 100), en 2012 y 2022, para los mismos 7 países.
+- Entre 2012 y 2022, Chile baja en los 6 indicadores. Por ejemplo, efectividad del gobierno pasa de 84,4 a 69,3 y estado de derecho de 86,9 a 72,6.
+- En 2022, Uruguay supera a Chile en 4 de los 6 indicadores.
+- Hay una actualización más nueva de los WGI (datos 2023 y 2024) que no se descargó; queda en la lista por subir.

@@ -76,5 +76,27 @@ def main():
     print(v.tail(12).to_string()); print(cv.to_string())
 
 
+WGI = {"VoiceandAccountability": "voz_y_rendicion_de_cuentas", "Political StabilityNoViolence": "estabilidad_politica",
+       "GovernmentEffectiveness": "efectividad_del_gobierno", "RegulatoryQuality": "calidad_regulatoria",
+       "RuleofLaw": "estado_de_derecho", "ControlofCorruption": "control_de_corrupcion"}
+
+
+def wgi(anios=(2012, 2022)):
+    """Percentil (0-100) de los Worldwide Governance Indicators (Banco Mundial, actualización 2023, datos 1996-2022)."""
+    filas = []
+    for hoja, nombre in WGI.items():
+        d = pd.read_excel(X.RAW / "N" / "wgidataset.xlsx", hoja, header=None)
+        anio, var = d.iloc[13], d.iloc[14]
+        for a in anios:
+            col = [j for j in range(d.shape[1]) if anio.iat[j] == a and var.iat[j] == "Rank"][0]
+            for i in range(15, len(d)):
+                if d.iat[i, 1] in COMP:
+                    filas.append((nombre, a, d.iat[i, 1], NOMBRE[d.iat[i, 1]], d.iat[i, col]))
+    t = pd.DataFrame(filas, columns=["indicador", "anio", "pais", "nombre", "percentil"])
+    t.to_csv(OUT / "N4_wgi_percentil.csv", index=False)
+    return t.pivot_table(index=["indicador", "anio"], columns="nombre", values="percentil")
+
+
 if __name__ == "__main__":
     main()
+    print(wgi().round(1).to_string())
