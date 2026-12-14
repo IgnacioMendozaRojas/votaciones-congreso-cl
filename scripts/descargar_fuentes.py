@@ -121,13 +121,14 @@ def main() -> int:
     a = ap.parse_args()
     cfg = yaml.safe_load(MANIFIESTO.read_text(encoding="utf-8"))
     DOMINIOS.update(cfg["dominios_permitidos"])
-    fuentes = []
-    for f in cfg["fuentes"]:
-        fuentes.extend(descubrir(f) if f.get("descubrir") else [f])
     a.paquete, a.id = a.paquete.strip(), a.id.strip()
-    if a.paquete:
+    base = cfg["fuentes"]
+    if a.paquete:  # se filtra antes de descubrir enlaces, para no consultar páginas que no se pidieron
         quiere = set(a.paquete.split(","))
-        fuentes = [f for f in fuentes if f["paquete"] in quiere]
+        base = [f for f in base if f["paquete"] in quiere]
+    fuentes = []
+    for f in base:
+        fuentes.extend(descubrir(f) if f.get("descubrir") else [f])
     if a.id:
         ids = set(a.id.split(","))
         fuentes = [f for f in fuentes if f["id"] in ids]
