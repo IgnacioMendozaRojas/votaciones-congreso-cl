@@ -23,6 +23,7 @@ dominios_permitidos:
 - www.rug.nl
 - www.sea.gob.cl
 - www.servel.cl
+- www.tcd.ie
 fuentes:
 - id: dipres_efp_2000_2009
   paquete: K
@@ -535,3 +536,8 @@ fuentes:
   paquete: K
   url: https://cfachile.cl/publicaciones
   archivo: idx_cfa_publicaciones.html
+- id: gallagher_election_indices
+  paquete: O
+  url: https://www.tcd.ie/Political_Science/about/people/michael_gallagher/ElSystems/Docts/ElectionIndices.pdf
+  archivo: gallagher_election_indices.pdf
+  min_bytes: 100000
