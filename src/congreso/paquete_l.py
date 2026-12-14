@@ -10,7 +10,7 @@ RAW = Path("data/externo/raw/L")
 OUT = Path("archivo/contenido/2026-12-paquetes/L_umbral")
 ARCH = {2021: "tricel_diputados_2021_distrito_{:02d}.xlsx", 2025: "Distrito-{:02d}.xlsx"}
 UMBRALES = [0.0, -1.0, 3.0, 4.0, 5.0]  # 0 = resultado real; -1 = algoritmo sin umbral (base de comparación)
-N_EXCEPCION = 4  # supuesto: el partido conserva sus escaños si eligió al menos 4 diputados en el resultado real
+N_EXCEPCIONES = [4, 8]  # variantes: el partido conserva sus escaños si eligió al menos N diputados en el resultado real
 # Bloques 2025 (orden fijo de Cívico) según la lista con la que se presentó cada partido.
 BLOQUE_2025 = [("CAMBIO POR CHILE", "Cambio por Chile"), ("CHILE GRANDE Y UNIDO", "Chile Grande y Unido"),
                ("PARTIDO DE LA GENTE", "Partido de la Gente"), ("UNIDAD POR CHILE", "Unidad por Chile"),
@@ -97,16 +97,14 @@ def main():
         validacion.append((a, int(real.sum()), int(base.sum()), int((real - base).abs().sum())))
         lista_de = g.groupby("partido").lista.agg(lambda s: s.value_counts().index[0])
         for u in UMBRALES:
-            for exc in (False, True):
-                if u == 0 and exc:
-                    continue
-                if u == -1 and exc:
+            for exc in [0] + N_EXCEPCIONES:
+                if u <= 0 and exc:
                     continue
                 excl = {p for p in nac.index if pct[p] < u and not p.startswith("INDEPENDIENTE")
-                        and not (exc and real[p] >= N_EXCEPCION)}
+                        and not (exc and real[p] >= exc)}
                 sim = (real if u == 0 else asignar(g, excl).groupby("partido").escanos.sum().reindex(nac.index, fill_value=0))
                 nombre = ("real" if u == 0 else "sin umbral (algoritmo)" if u == -1
-                          else f"{u:g}%" + (f" (excepción ≥{N_EXCEPCION} electos)" if exc else ""))
+                          else f"{u:g}%" + (f" (excepción ≥{exc} electos)" if exc else ""))
                 for p in nac.index:
                     escenarios.append((a, nombre, p, lista_de[p], bloque(lista_de[p]) if a == 2025 else "",
                                        int(nac[p]), round(pct[p], 2), int(real[p]), int(sim[p]), p in excl))
