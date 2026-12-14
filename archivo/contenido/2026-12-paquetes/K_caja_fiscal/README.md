@@ -30,7 +30,7 @@ Los retiros los ejecuta el Ministerio de Hacienda dentro del marco de la Ley de 
 `otros_activos_tesoro_musd` es el subtotal OATP del reporte de activos del Tesoro (DIPRES). Es la medida oficial que se usa en el debate como «caja fiscal».
 
 ## 2009
-FEES y FRP desde el Informe Anual de Fondos Soberanos 2009. Deuda neta 2009 = −(posición financiera neta del Gobierno Central Consolidado, +3 % del PIB) según comunicado DIPRES: cobertura y redondeo distintos a la serie 2010–2025; se verificará con la descarga del flujo.
+FEES y FRP: Informe Anual de Fondos Soberanos 2009. Deuda neta 2009: −11,1 % del PIB, según las *Estadísticas de las Finanzas Públicas 2000–2009* de DIPRES (posición acreedora neta del Gobierno Central). **Corrección:** antes se usaba −3,0 %, tomado de un comunicado que se refería al Gobierno Central *consolidado con el Banco Central*. Esa cobertura no es la misma que la del resto de la serie. El mismo documento da una deuda bruta de 5,1 % del PIB (con el PIB de la época), frente al 5,8 % de la serie actual con el PIB revisado.
 
 ## Prueba de estrés (`K4_prueba_estres.csv`)
 Usa solo sensibilidades publicadas por DIPRES:

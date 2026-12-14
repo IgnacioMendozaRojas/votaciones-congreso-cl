@@ -32,6 +32,9 @@ ATP_FEB26 = ("DIPRES, Reporte mensual Activos Consolidados del Tesoro Público f
 
 FS_IA09 = ("Hacienda, Informe Anual Fondos Soberanos 2009 (mar-2010), Resumen; "
            "https://cms.hacienda.cl/hacienda/assets/documento/descargar/468fae1192ae5/1587712286")
+EFP09 = ("DIPRES, Estadísticas de las Finanzas Públicas 2000-2009, cap. Deuda, sección 'Deuda Neta del Gobierno Central': "
+         "posición acreedora neta del Gobierno Central de 11,1% del PIB a dic-2009 (deuda bruta 5,1% del PIB con el PIB de la época); "
+         "https://www.dipres.gob.cl/598/articles-63318_doc_pdf.pdf; transcrita")
 PFN09 = ("DIPRES, comunicado 'Ejecución Presupuestaria 2009 y estado de Activos y Fondos Financieros' "
          "(29-ene-2010): posición financiera neta del Gobierno Central Consolidado +3% del PIB 2009 "
          "(deuda neta = -PFN); https://www.dipres.gob.cl/598/articles-59567_doc_pdf.pdf")
@@ -73,7 +76,7 @@ D = [
     (2014, "2013", "meta_estructural_pct_pib", -1.0, "% PIB", REGLA),
     (2018, "2017", "meta_estructural_pct_pib", -1.7, "% PIB", REGLA),
     # 2009 (cambio de mando 2010)
-    (2010, "2009-12-31", "deuda_neta_pct_pib", -3.0, "% PIB", PFN09),
+    (2010, "2009-12-31", "deuda_neta_pct_pib", -11.1, "% PIB", EFP09),
     (2010, "2009-12-31", "fees_musd", 11285, "MUS$", FS_IA09),
     (2010, "2009-12-31", "frp_musd", 3421, "MUS$", FS_IA09),
     (2010, "2009-12-31", "fees_mas_frp_musd", 14706, "MUS$", FS_IA09),
@@ -99,7 +102,7 @@ D = [
 ]
 
 FALTA = [
-    (2010, "deuda_neta_pct_pib", "Cifra de 2009 viene de un comunicado DIPRES (Gobierno Central Consolidado, redondeada); verificar con Estadísticas de las Finanzas Públicas 2000-2009 (descarga por el flujo)"),
+    (2010, "deuda_neta_pct_pib", "Cifra de 2009 calculada con el PIB de la época (la serie 2013-2025 usa PIB revisado); comparar con cautela"),
     (2014, "activos_tesoro_total_musd", "La serie del reporte de activos del Tesoro parte en 2014"),
     (2022, "meta_estructural_pct_pib", "No visible en el extracto del estudio 2022/32"),
     (2026, "meta_estructural_pct_pib", "Decreto de política fiscal vigente para 2025 (por leer)"),
