@@ -32,7 +32,7 @@ jobs:
       - name: Descargar
         env:
           PAQUETE: ${{ github.event.inputs.paquete }}
-        run: python scripts/descargar_fuentes.py --paquete "$PAQUETE"
+        run: python scripts/descargar_fuentes.py --paquete "$PAQUETE"  # solo baja lo nuevo o lo que falló antes
       - name: Guardar en el repo
         env:
           PAQUETE: ${{ github.event.inputs.paquete }}
