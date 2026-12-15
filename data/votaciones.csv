@@ -1901,3 +1901,32 @@ votacion_id,fecha,descripcion,boletin,total_si,total_no,total_abstencion,total_d
 91818,2026-12-02T13:14:50,Proyecto de Resolución N° 155,,62,68,2,0,Quórum Simple,Quórum Simple,Rechazado,Proyecto de Resolución
 91819,2026-12-02T13:15:47,Proyecto de Resolución N° 156,,71,53,4,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Resolución
 91820,2026-12-02T13:17:07,Boletín N° 16397-15,16397-15,134,1,0,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91843,2026-12-14T17:22:15,5-Cambio de Trámite,,67,58,0,0,Quórum Simple,Quórum Simple,Aprobado,Otros
+91844,2026-12-14T17:24:52,3-Creacion Comision Investigadora,,80,42,9,0,2/5,2/5,Aprobado,Otros
+91851,2026-12-14T19:43:02,Boletín N° 18334-10,18334-10,135,0,1,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91854,2026-12-14T19:44:35,Boletín N° 18940-05,18940-05,138,0,0,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91855,2026-12-14T19:46:14,Boletín N° 18940-05,18940-05,93,46,0,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91856,2026-12-14T19:47:23,Boletín N° 18940-05,18940-05,81,54,4,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91857,2026-12-14T19:48:03,Boletín N° 18940-05,18940-05,68,71,0,0,Quórum Simple,Quórum Simple,Rechazado,Proyecto de Ley
+91858,2026-12-14T19:48:57,Boletín N° 18940-05,18940-05,96,4,39,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91859,2026-12-14T19:49:47,Boletín N° 18940-05,18940-05,93,46,0,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91860,2026-12-14T19:50:27,Boletín N° 18940-05,18940-05,92,37,10,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91861,2026-12-14T19:51:13,Boletín N° 18940-05,18940-05,78,60,1,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91862,2026-12-14T19:51:50,Boletín N° 18940-05,18940-05,90,49,0,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91863,2026-12-14T19:52:26,Boletín N° 18940-05,18940-05,94,38,7,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91864,2026-12-14T19:54:40,Boletín N° 18940-05,18940-05,69,70,0,0,Quórum Simple,Quórum Simple,Rechazado,Proyecto de Ley
+91865,2026-12-14T19:56:23,Boletín N° 18940-05,18940-05,57,78,4,0,Quórum Simple,Quórum Simple,Rechazado,Proyecto de Ley
+91866,2026-12-14T19:57:03,Boletín N° 18940-05,18940-05,82,56,1,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91867,2026-12-14T19:57:44,Boletín N° 18940-05,18940-05,105,34,0,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91868,2026-12-14T19:58:34,Boletín N° 18940-05,18940-05,104,34,0,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91869,2026-12-14T19:59:26,Boletín N° 18940-05,18940-05,78,60,0,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91870,2026-12-14T20:01:11,Boletín N° 18940-05,18940-05,55,70,13,0,Quórum Simple,Quórum Simple,Rechazado,Proyecto de Ley
+91871,2026-12-14T20:05:37,Boletín N° 18940-05,18940-05,82,49,6,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91872,2026-12-14T20:06:24,Boletín N° 18940-05,18940-05,85,40,13,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91874,2026-12-14T20:13:07,Boletín N° 18940-05,18940-05,56,72,10,0,Quórum Simple,Quórum Simple,Rechazado,Proyecto de Ley
+91875,2026-12-14T20:16:25,Boletín N° 18940-05,18940-05,55,75,9,0,Quórum Simple,Quórum Simple,Rechazado,Proyecto de Ley
+91876,2026-12-14T20:21:52,Boletín N° 18940-05,18940-05,68,67,4,0,Quórum Simple,Quórum Simple,Rechazado,Proyecto de Ley
+91877,2026-12-14T20:24:37,Boletín N° 18940-05,18940-05,72,64,3,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91878,2026-12-14T20:25:08,Boletín N° 18940-05,18940-05,75,56,8,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91879,2026-12-14T20:30:58,Boletín N° 18940-05,18940-05,77,58,3,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
+91880,2026-12-14T20:31:30,Boletín N° 18940-05,18940-05,81,52,5,0,Quórum Simple,Quórum Simple,Aprobado,Proyecto de Ley
