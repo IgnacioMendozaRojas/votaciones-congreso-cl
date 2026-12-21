@@ -1,0 +1,6 @@
+diputado_id,parlamentario,partido,bloque,participacion,asistencia,mociones,mociones_ley,pct_contra_su_partido,voto_en_votacion_de_la_semana
+1261,Daniel Valenzuela,Indep.,Chile Grande y Unido,0.8894927536231884,0.9629629629629629,1,0,,No
+1220,Leandro Kunstmann,Republicano,Cambio por Chile,0.8900966183574879,0.9629629629629629,1,0,0.007778738115816767,No
+1038,Marcos Ilabaca,PS,Unidad por Chile,0.8671497584541062,0.9523809523809523,3,0,0.04226618705035971,Si
+1209,Matías Fernández,FA,Unidad por Chile,0.981280193236715,1.0,1,0,0.0117096018735363,Si
+1249,Omar Sabat,Indep.,Chile Grande y Unido,0.8900966183574879,0.9722222222222222,1,0,,No
