@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "semana_desde": "2026-12-15",
+  "semana_hasta": "2026-12-21",
+  "cuenta": "@civicocl",
+  "ritmo_sugerido": "1 carrusel 'La votación de la semana' + 1 pieza extra (Ojo al dato o Explicado simple) + historias 3–4 días",
+  "reglas": [
+    "Hechos primero, opinión nunca",
+    "Cifras concretas, no adjetivos",
+    "Fuente visible en la pieza",
+    "Votos completos: a favor, en contra, abstención, no votó",
+    "Mismo formato para todos los sectores",
+    "Votos y sectores en escala neutra de grises (a favor = mayor contraste), siempre rotulados",
+    "El único tono en un gráfico es 'foco' (rosa), para UNA persona o ítem, nunca un sector",
+    "Oxblood solo en bloques (portadas, chips, resaltador), nunca dentro de los datos",
+    "Máx. ~40 palabras por lámina",
+    "Cerrar con una pregunta"
+  ],
+  "piezas": [
+    {
+      "id": "P1",
+      "pilar": "La votación de la semana",
+      "formato": "carrusel 6 láminas",
+      "titular": "Rechazado 54 a 63",
+      "laminas": [
+        {
+          "n": 1,
+          "rol": "portada",
+          "antetitulo": "VOTACIÓN · CÁMARA · 15 DE DICIEMBRE DE 2026",
+          "titular": "Rechazado 54 a 63",
+          "bajada": "Familia: Fortalece el ejercicio de la responsabilidad parental"
+        },
+        {
+          "n": 2,
+          "rol": "qué se votó",
+          "texto": "La Cámara votó el proyecto «Fortalece el ejercicio de la responsabilidad parental» (boletín 18378-18). En simple: primer paso: se vota en la cámara donde ingresó."
+        },
+        {
+          "n": 3,
+          "rol": "el resultado",
+          "texto": "54 a favor, 63 en contra, 13 abstenciones y 25 que no votaron. Resultado: rechazado.",
+          "grafico": "barra de votación o hemiciclo con los 4 estados en escala neutra (componentes BarraVotacion / Hemiciclo del sistema de diseño)"
+        },
+        {
+          "n": 4,
+          "rol": "quién votó qué",
+          "texto": "Así votó cada partido.",
+          "datos": "P1_votacion_por_partido.csv",
+          "grafico": "una barra por partido (a favor · en contra · abstención · ausente), mismo orden y escala para todos"
+        },
+        {
+          "n": 5,
+          "rol": "qué sigue",
+          "texto": "El proyecto sigue su tramitación. Revisa en qué va en la ficha oficial.",
+          "nota_editorial": "Completar con el paso siguiente real leyendo la tramitación (ver fuente)."
+        },
+        {
+          "n": 6,
+          "rol": "tu turno",
+          "texto": "¿Tú cómo habrías votado y por qué? Te leemos en los comentarios."
+        }
+      ],
+      "caption": "Rechazado 54 a 63: Fortalece el ejercicio de la responsabilidad parental.\n\nVotaron a favor en mayoría: DC, FA, Indep., PC, PL, PPD, PR, PS, FRVS, Humanistas. En contra en mayoría: PNL, Republicano, Demócratas, Evópoli, RN, UDI, PCCH.\n\n¿Tú cómo habrías votado y por qué?\n\nFuente: camara.cl · 15 de diciembre de 2026\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "cifras": {
+        "a_favor": 54,
+        "en_contra": 63,
+        "abstencion": 13,
+        "ausente_o_no_voto": 25,
+        "resultado": "Rechazado",
+        "quorum": "Quórum Simple",
+        "boletin": "18378-18",
+        "votacion_id": 91924,
+        "fecha": "2026-12-15"
+      },
+      "datos": [
+        "P1_votacion_por_partido.csv"
+      ],
+      "fuente": [
+        "https://www.camara.cl/legislacion/sala_sesiones/votacion_detalle.aspx?prmIdVotacion=91924",
+        "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=18378-18"
+      ],
+      "advertencias": [
+        "El nombre del proyecto viene de la API: reescríbelo en lenguaje simple después de leer la ficha.",
+        "Mostrar los 4 estados del voto (a favor, en contra, abstención, ausente) para todos los partidos.",
+        "Lámina 'qué sigue': confirmar el próximo paso en la tramitación oficial antes de publicar."
+      ]
+    },
+    {
+      "id": "P2a",
+      "pilar": "Ojo al dato",
+      "formato": "post único",
+      "titular": "Felix Elliot Bugueño (FA) votó distinto a su partido 13 veces",
+      "cifra_protagonista": "13",
+      "contexto": "59% de sus votos en votaciones disputadas del periodo",
+      "laminas": [
+        {
+          "n": 1,
+          "antetitulo": "OJO AL DATO · 21 DE DICIEMBRE DE 2026",
+          "cifra": "13",
+          "texto": "Felix Elliot Bugueño (FA) votó distinto a su partido 13 veces",
+          "nota": "59% de sus votos en votaciones disputadas del periodo"
+        }
+      ],
+      "caption": "Felix Elliot Bugueño (FA) votó distinto a su partido 13 veces.\n\n59% de sus votos en votaciones disputadas del periodo\n\n¿Te sorprende? Cuéntanos por qué.\n\nFuente: camara.cl\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "tipo_hallazgo": "voto_contra_partido",
+      "datos": [],
+      "fuente": [
+        "camara.cl",
+        "sitio: diputado/1114.html"
+      ],
+      "advertencias": [
+        "Hallazgo automático: verifica la cifra en la fuente enlazada antes de publicar.",
+        "Dar contexto: un dato aislado puede sugerir más de lo que muestra."
+      ]
+    },
+    {
+      "id": "P2b",
+      "pilar": "Ojo al dato",
+      "formato": "post único",
+      "titular": "Chile Grande y U. se dividió: 4 votaron a favor y 5 en contra en Proyecto de Resolución N° 158",
+      "cifra_protagonista": "4",
+      "contexto": "Cohesión del bloque en esa votación: 0.11",
+      "laminas": [
+        {
+          "n": 1,
+          "antetitulo": "OJO AL DATO · 21 DE DICIEMBRE DE 2026",
+          "cifra": "4",
+          "texto": "Chile Grande y U. se dividió: 4 votaron a favor y 5 en contra en Proyecto de Resolución N° 158",
+          "nota": "Cohesión del bloque en esa votación: 0.11"
+        }
+      ],
+      "caption": "Chile Grande y U. se dividió: 4 votaron a favor y 5 en contra en Proyecto de Resolución N° 158.\n\nCohesión del bloque en esa votación: 0.11\n\n¿Te sorprende? Cuéntanos por qué.\n\nFuente: camara.cl\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "tipo_hallazgo": "bloque_dividido",
+      "datos": [],
+      "fuente": [
+        "camara.cl",
+        "sitio: hallazgos.html"
+      ],
+      "advertencias": [
+        "Hallazgo automático: verifica la cifra en la fuente enlazada antes de publicar.",
+        "Dar contexto: un dato aislado puede sugerir más de lo que muestra."
+      ]
+    },
+    {
+      "id": "P2c",
+      "pilar": "Ojo al dato",
+      "formato": "post único o carrusel corto",
+      "titular": "Un proyecto tarda 311 días en llegar a votarse",
+      "cifra_protagonista": "311 días",
+      "contexto": "Es la mediana entre que un proyecto ingresa y su primera votación en la Sala de la Cámara. El tema más lento: Defensa (1721 días).",
+      "laminas": [
+        {
+          "n": 1,
+          "antetitulo": "OJO AL DATO · TRAMITACIÓN",
+          "cifra": "311",
+          "texto": "días tarda, en mediana, un proyecto en llegar a votarse en la Sala."
+        },
+        {
+          "n": 2,
+          "texto": "Por tema:",
+          "datos": "P2c_dias_a_sala_por_tema.csv",
+          "grafico": "barras horizontales, misma escala"
+        }
+      ],
+      "caption": "311 días: eso tarda, en mediana, un proyecto desde que ingresa hasta que la Sala lo vota por primera vez. El tema más lento es Defensa.\n\n¿Qué proyecto crees que debería avanzar más rápido?\n\nFuente: camara.cl\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "datos": [
+        "P2c_dias_a_sala_por_tema.csv"
+      ],
+      "fuente": [
+        "camara.cl (proyectos y votaciones)"
+      ],
+      "advertencias": [
+        "Solo cuenta proyectos que ya tuvieron votación en Sala: los que nunca llegan no están (el tiempo real es mayor).",
+        "Mediana, no promedio: explicar 'la mitad tarda más'."
+      ]
+    },
+    {
+      "id": "P3",
+      "pilar": "¿Y mi diputado?",
+      "formato": "carrusel o historia",
+      "titular": "Distrito 25: así votan tus diputados",
+      "laminas": [
+        {
+          "n": 1,
+          "antetitulo": "¿Y MI DIPUTADO? · DISTRITO 25",
+          "titular": "Distrito 25",
+          "bajada": "Los Lagos. Fresia, Frutillar, Llanquihue, Los Muermos, Osorno, Puerto Octay, Puerto Varas, Purranque, Puyehue, Río Negro, San Juan de la Costa, San Pablo"
+        },
+        {
+          "n": 2,
+          "texto": "Son 4 diputados. Su participación en votaciones, asistencia y cuántas veces votaron distinto a su partido.",
+          "datos": "P3_distrito.csv",
+          "grafico": "tabla o barras, mismas métricas y escala para cada uno"
+        },
+        {
+          "n": 3,
+          "texto": "¿Cómo votó cada uno en la votación de la semana?",
+          "datos": "P3_distrito.csv (columna voto_en_votacion_de_la_semana)"
+        },
+        {
+          "n": 4,
+          "texto": "¿Es tu distrito? Revisa la ficha completa de tus diputados en el link de la bio."
+        }
+      ],
+      "caption": "Distrito 25 (Los Lagos): 4 diputados. Participación, asistencia y cómo votaron esta semana.\n\nCada semana revisamos un distrito distinto, con las mismas métricas para todos.\n\n¿Quieres que revisemos el tuyo?\n\nFuente: camara.cl\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "cifras": {
+        "distrito": 25,
+        "region": "Los Lagos",
+        "diputados": 4
+      },
+      "datos": [
+        "P3_distrito.csv"
+      ],
+      "fuente": [
+        "camara.cl (votaciones, asistencia, fichas)"
+      ],
+      "advertencias": [
+        "Mismo formato y escala para todos los diputados del distrito (regla de imparcialidad).",
+        "Si se destaca a un diputado, usar 'foco' (rosa) solo para él; el resto en la escala neutra.",
+        "Sin fotos de parlamentarios: nombre, partido y distrito en texto.",
+        "Una ausencia puede estar justificada (licencia, misión oficial): no presentarla como falta sin ese matiz."
+      ]
+    },
+    {
+      "id": "P4",
+      "pilar": "Explicado simple",
+      "formato": "carrusel",
+      "titular": "¿Qué es el proyecto de constitución y justicia que se votó esta semana?",
+      "laminas": [
+        {
+          "n": 1,
+          "antetitulo": "EXPLICADO SIMPLE · BOLETÍN 15589-07",
+          "titular": "Modifica la ley N°20.084, que establece un sistema de responsabilidad de los adolescentes por infracciones a…"
+        },
+        {
+          "n": 2,
+          "texto": "Lo presentó 10 diputados (moción) de 2 bloques distintos. Tema: Constitución y justicia."
+        },
+        {
+          "n": 3,
+          "texto": "Ingresó hace tiempo: tardó 1463 días en llegar a votarse en la Sala."
+        },
+        {
+          "n": 4,
+          "texto": "Lleva 14 votaciones en la Sala. Estado: en tramitación.",
+          "datos": "P4_votaciones_proyecto.csv"
+        },
+        {
+          "n": 5,
+          "rol": "qué cambia para ti",
+          "texto": "[COMPLETAR leyendo el proyecto: qué cambia en la vida diaria y a quién afecta]"
+        }
+      ],
+      "caption": "Modifica la ley N°20.084, que establece un sistema de responsabilidad de los adolescentes por infracciones a…: qué es, quién lo presentó y en qué va.\n\n¿Qué otro proyecto quieres que expliquemos?\n\nFuente: camara.cl · senado.cl\n#CongresoChile #civicocl #DatosAbiertos #Chile",
+      "cifras": {
+        "boletin": "15589-07",
+        "votaciones": 14,
+        "dias_a_sala": 1463,
+        "iniciativa": "Moción",
+        "estado": "en tramitación"
+      },
+      "datos": [
+        "P4_votaciones_proyecto.csv"
+      ],
+      "fuente": [
+        "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=15589-07",
+        "https://www.bcn.cl/leyfacil (si ya es ley)"
+      ],
+      "advertencias": [
+        "La lámina 'qué cambia para ti' NO se puede generar con datos: requiere leer el proyecto.",
+        "Explicar sin evaluar: qué hace, no si es bueno o malo."
+      ]
+    },
+    {
+      "id": "P5",
+      "pilar": "Tu turno",
+      "formato": "historias con encuesta",
+      "titular": "¿Tú cómo habrías votado?",
+      "encuestas": [
+        {
+          "pregunta": "¿Tú cómo habrías votado? Familia: Fortalece el ejercicio de la responsabilidad parental",
+          "opciones": [
+            "A favor",
+            "En contra"
+          ],
+          "respuesta_real": "Rechazado 54–63"
+        },
+        {
+          "pregunta": "¿Lo sabías?",
+          "opciones": [
+            "Sí",
+            "No"
+          ],
+          "dato": "Felix Elliot Bugueño (FA) votó distinto a su partido 13 veces"
+        }
+      ],
+      "datos": [],
+      "fuente": [
+        "camara.cl"
+      ],
+      "advertencias": [
+        "Publicar la respuesta real en la historia siguiente, con la fuente."
+      ]
+    }
+  ]
+}
