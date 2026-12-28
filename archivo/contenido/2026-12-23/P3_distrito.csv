@@ -1,0 +1,5 @@
+diputado_id,parlamentario,partido,bloque,participacion,asistencia,mociones,mociones_ley,pct_contra_su_partido,voto_en_votacion_de_la_semana
+1140,Daniel Lilayu,UDI,Chile Grande y Unido,0.7160349854227406,0.9312977099236641,2,0,0.025906735751295335,Si
+1056,Emilia Nuyado,PS,Unidad por Chile,0.9346938775510204,1.0,7,0,0.035003977724741446,No
+1105,Hector Alejandro Barría,DC,Unidad por Chile,0.8763848396501458,0.9389312977099237,3,0,0.0338123415046492,No
+1228,Paulina Muñoz,PNL,Cambio por Chile,0.9574344023323615,1.0,1,0,0.01156515034695451,No
